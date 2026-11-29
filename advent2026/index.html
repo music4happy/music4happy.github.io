@@ -88,6 +88,17 @@ a{color:inherit}
 .bigbtn{display:block;width:100%;border:0;border-radius:18px;padding:18px 10px;font-size:19px;font-weight:900;letter-spacing:-.02em;background:var(--purple);color:#fff;box-shadow:0 4px 0 var(--deep);transition:transform .08s,box-shadow .08s}
 .bigbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--deep)}
 .bigbtn.done{background:var(--gold);color:var(--deep);box-shadow:0 4px 0 var(--gold-d)}
+.bigbtn.closed{background:#d8cfe0;color:#7d6a92;box-shadow:none;cursor:default}
+.bigbtn.closed:active{transform:none}
+.dots.miss span{border-color:#d8cfe0}
+.deadline{display:inline-block;margin-top:2px;font-size:12.5px;font-weight:700;color:#b3352a}
+.remind{display:none;margin:14px 16px 0;background:#fff4e0;border:1.5px solid var(--gold);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5;color:#5a4214;word-break:keep-all}
+.remind.show{display:block}
+.remind button{margin-top:8px;border:0;background:var(--gold);color:var(--deep);border-radius:10px;padding:9px 14px;font-size:14px;font-weight:700}
+.row.miss .st path{stroke:#ddd3e6;stroke-dasharray:4 4}
+.row .lt{font-size:10px;border-radius:6px;padding:1px 4px;flex:none}
+.row .lt.ms{color:#9b8cab;border:1px solid #cfc3da}
+.row .lt.op{color:#fff;background:#b3352a}
 .bigbtn small{display:block;font-size:12px;font-weight:500;opacity:.85;margin-top:2px}
 .dots{display:flex;gap:10px;justify-content:center;margin-top:14px}
 .dots span{width:16px;height:16px;border-radius:50%;border:2.5px solid var(--purple);transition:all .2s}
@@ -236,6 +247,8 @@ a{color:inherit}
     <button id="certBtn">완주 카드 저장하기</button>
   </section>
 
+  <div class="remind" id="remind"></div>
+
   <main class="card" id="card">
     <div class="week" id="wkName"></div>
     <div class="dayline"><span class="d" id="dDate"></span><span class="tag" id="dTag"></span></div>
@@ -292,7 +305,7 @@ a{color:inherit}
 
   <section class="sect">
     <h2>26일 별 달력</h2>
-    <p class="hint">날짜를 누르면 그날 선포로 가요. 놓친 날도 채울 수 있어요.</p>
+    <p class="hint">선포는 그날 0시부터 <b>다음날 낮 12시까지(36시간)</b> 열려요. 시간이 지나면 그날 별은 더 이상 칠할 수 없어요.</p>
     <div id="cal"></div>
   </section>
 
@@ -328,7 +341,7 @@ const WEEKS = [
 ];
 /* 담임목사님께 보내기: 카카오톡 채널(1:1 채팅) 또는 오픈채팅 주소를 넣으면 바로 그 채팅으로 연결됩니다.
    비워 두면 휴대폰 공유창(카카오톡, 문자 등)이 열려 받는 사람을 고를 수 있습니다. */
-const PASTOR = { name: "정진 목사", kakao: "" };
+const PASTOR = { name: "정진 목사", kakao: "https://pf.kakao.com/_nlwxmj/chat" };
 const GOAL = 5, KEY = "gn_advent2026";
 const $ = id => document.getElementById(id);
 const STAR = '<svg class="st" viewBox="0 0 100 100"><path d="M50 6l12.9 28.6 31.1 3.3-23.3 21 6.6 30.7L50 73.9 22.7 89.6l6.6-30.7L6 37.9l31.1-3.3z"/></svg>';
@@ -350,7 +363,15 @@ function todayIdx(){
   return i >= 0 ? i : 99;                    // 끝난 뒤
 }
 const TI = todayIdx();
-const unlocked = i => TI === 99 || i <= Math.max(TI, 0);
+/* 선포 시간: 그날 0시 ~ 다음날 낮 12시 (한국 시간, 36시간) */
+const OPEN_HOURS = 36;
+const nowK = () => Date.now() + 9 * 3600e3;
+const startOf = i => Date.UTC(2026, DAYS[i].m - 1, DAYS[i].dd);
+const endOf = i => startOf(i) + OPEN_HOURS * 3600e3;
+function status(i){ const n = nowK(); return n < startOf(i) ? "future" : n < endOf(i) ? "open" : "closed"; }
+const unlocked = i => status(i) !== "future";
+const canShout = i => status(i) === "open";
+function deadlineTxt(i){ const e = new Date(endOf(i) - 1); const dw = ["일","월","화","수","목","금","토"][e.getUTCDay()]; return `${e.getUTCMonth()+1}/${e.getUTCDate()}(${dw}) 낮 12시`; }
 let cur = (() => {
   const q = new URLSearchParams(location.search).get("day");
   if (q && +q >= 1 && +q <= 26 && unlocked(+q - 1)) return +q - 1;
@@ -406,23 +427,48 @@ function renderDay(){
   $("prevBtn").disabled = cur === 0;
   $("nextBtn").disabled = cur === 25 || !unlocked(cur+1);
   $("todayBtn").disabled = TI < 0 || TI === 99 || cur === TI;
-  renderHeader(); renderCal(); renderDiary();
+  renderHeader(); renderCal(); renderDiary(); renderRemind();
 }
 
+let shownStatus = null;
 function renderShout(anim){
-  const c = cnt(cur), done = c >= GOAL;
+  const c = cnt(cur), done = c >= GOAL, st = status(cur), open = st === "open";
+  shownStatus = st;
   const b = $("shoutBtn");
-  b.className = "bigbtn" + (done ? " done" : "");
-  b.innerHTML = done ? `아멘! 한 번 더 선포하기<small>${c}번 선포했어요</small>`
+  b.disabled = !open;
+  b.className = "bigbtn" + (!open ? " closed" : done ? " done" : "");
+  if (!open) b.innerHTML = done ? `아멘! ${c}번 선포한 날이에요<small>선포 시간이 끝났어요</small>` : `선포 시간이 지났어요<small>${deadlineTxt(cur)}에 닫혔어요</small>`;
+  else b.innerHTML = done ? `아멘! 한 번 더 선포하기<small>${c}번 선포했어요</small>`
                      : `소리 내어 선포하기 (${c}/${GOAL})<small>외친 다음 눌러요</small>`;
+  $("guide").innerHTML = open
+    ? `선포문을 큰 소리로 외치고, 한 번 외칠 때마다 버튼을 눌러요<br><span class="deadline">${deadlineTxt(cur)}까지 열려 있어요</span>`
+    : (done ? "이날의 별을 색칠했어요" : "이날은 선포 시간이 지나 별을 칠할 수 없어요. 말씀은 읽을 수 있어요.");
+  $("dots").className = "dots" + (!open && !done ? " miss" : "");
   $("dots").innerHTML = Array.from({length:GOAL},(_,i)=>`<span class="${i<c?'on':''}"></span>`).join("");
   $("extra").textContent = c > GOAL ? `+${c-GOAL}번 더 선포!` : "";
   const s = $("bigstar"); s.classList.toggle("on", done);
   if (anim && c === GOAL) { s.classList.remove("pop"); void s.offsetWidth; s.classList.add("pop"); burst(); }
-  $("donemsg").textContent = done ? "오늘의 별을 색칠했어요!" : "";
+  $("donemsg").textContent = done ? "별을 색칠했어요!" : (!open ? "오늘 선포는 꼭 함께해요!" : "");
 }
 
+/* 어제 선포를 아직 안 했고, 아직 낮 12시 전이면 알려 줌 */
+function renderRemind(){
+  const r = $("remind");
+  const y = DAYS.findIndex((d,i) => canShout(i) && !isDone(i) && i !== TI && i < (TI === 99 ? 26 : TI));
+  if (y < 0 || y === cur) { r.classList.remove("show"); return; }
+  r.innerHTML = `어제(${DAYS[y].m}/${DAYS[y].dd}) 선포를 아직 못 하셨어요.<br><b>${deadlineTxt(y)}까지</b>는 별을 칠할 수 있어요!<br><button id="goY">어제 선포하러 가기</button>`;
+  r.classList.add("show");
+  $("goY").onclick = () => { cur = y; renderDay(); scrollCard(); };
+}
+
+/* 페이지를 열어 둔 채로 시간이 지나도 닫힘/열림이 바로 반영되도록 */
+setInterval(() => {
+  if (status(cur) !== shownStatus) { renderShout(false); renderCal(); renderRemind(); }
+  if (todayIdx() !== TI) location.reload();
+}, 30000);
+
 $("shoutBtn").addEventListener("click", () => {
+  if (!canShout(cur)) { renderShout(false); toast("선포 시간이 지났어요"); return; }
   const k = DAYS[cur].key;
   store.counts[k] = (store.counts[k] || 0) + 1; save();
   if (navigator.vibrate) navigator.vibrate(store.counts[k] === GOAL ? [60,40,120] : 30);
@@ -488,8 +534,9 @@ function renderCal(){
     const ok = ds.filter(([d,i])=>isDone(i)).length;
     return `<div class="wk"><div class="wk-h"><div><b>${w.n}주</b> <span>${w.theme}</span></div><div class="cnt">${ok}/${ds.length}</div></div>` +
       ds.map(([d,i]) => {
-        const lk = !unlocked(i);
-        return `<button class="row${d.dow==="주일"?" sun":""}${isDone(i)?" ok":""}${i===cur?" cur":""}${lk?" lock":""}" data-i="${i}" ${lk?'aria-disabled="true"':''}>${STAR}<span class="dt">${d.m}/${d.dd} ${d.dow}</span><span class="tx"><small>${d.ref}</small>${esc(d.decl)}</span>${hasNote(d.key)?'<span class="nt">노트</span>':''}${VIDEOS[d.key]?'<span class="vd">영상</span>':''}</button>`;
+        const lk = !unlocked(i), st = status(i), miss = st === "closed" && !isDone(i);
+        const lt = miss ? '<span class="lt ms">지남</span>' : (st === "open" && !isDone(i) && i !== TI) ? '<span class="lt op">정오까지</span>' : "";
+        return `<button class="row${d.dow==="주일"?" sun":""}${isDone(i)?" ok":""}${miss?" miss":""}${i===cur?" cur":""}${lk?" lock":""}" data-i="${i}">${STAR}<span class="dt">${d.m}/${d.dd} ${d.dow}</span><span class="tx"><small>${d.ref}</small>${esc(d.decl)}</span>${lt}${hasNote(d.key)?'<span class="nt">노트</span>':''}${VIDEOS[d.key]?'<span class="vd">영상</span>':''}</button>`;
       }).join("") + `</div>`;
   }).join("");
 }
@@ -574,7 +621,7 @@ $("shGo").onclick = async () => {
   $("sheetBg").classList.remove("on");
   if (PASTOR.kakao) {
     try { await navigator.clipboard.writeText(msg); } catch(e) {}
-    toast("내용을 복사했어요. 채팅창에 붙여넣어 보내 주세요");
+    toast("내용을 복사했어요. 착한이웃교회 채널 채팅창에 붙여넣어 보내 주세요");
     setTimeout(() => { location.href = PASTOR.kakao; }, 900);
     return;
   }
