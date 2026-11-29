@@ -146,6 +146,55 @@ a{color:inherit}
 .finish p{font-size:14px;line-height:1.7;color:#e6dcef;margin:0 0 14px;word-break:keep-all}
 .finish button{border:0;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:700;background:var(--gold);color:var(--deep)}
 
+/* 이름 인사 */
+.hello{display:none;align-items:center;gap:10px;width:100%}
+.hello b.nm{font-size:17px;color:var(--deep)}
+.hello .chg{background:none;border:0;color:#a0731a;font-size:12px;text-decoration:underline;padding:4px}
+.namebar.saved .hello{display:flex}
+.namebar.saved .ask{display:none}
+.ask{display:flex;align-items:center;gap:8px;width:100%;flex-wrap:wrap}
+.ask span{flex:1 1 160px}
+.ask .nmsave{border:0;background:var(--purple);color:#fff;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:700}
+.whose{font-size:13px;color:var(--purple);font-weight:700;margin-top:12px}
+
+/* 기다림 노트 */
+.note{margin-top:22px;border-top:1px dashed var(--line);padding-top:18px}
+.note h3{margin:0 0 2px;font-size:17px;letter-spacing:-.02em}
+.note .hint{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.note label{display:block;font-size:14px;font-weight:700;margin:12px 0 6px;color:var(--deep)}
+.note label small{font-weight:400;color:var(--muted);font-size:12px}
+.note textarea{width:100%;min-height:76px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;line-height:1.6;color:var(--deep);background:#fcfaff;resize:vertical;outline:none}
+.note textarea:focus{border-color:var(--purple);background:#fff}
+.saved-ind{font-size:12px;color:var(--muted);text-align:right;margin-top:6px;min-height:16px}
+.sendrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.sendrow button{flex:1 1 140px;word-break:keep-all;line-height:1.35;border:0;border-radius:12px;padding:13px 8px;font-size:14.5px;font-weight:700}
+.sendrow .pr{background:var(--deep);color:#fff}
+.sendrow .qs{background:#efe3c8;color:#5a4214}
+
+/* 보내기 시트 */
+.sheet-bg{position:fixed;inset:0;background:rgba(30,18,48,.55);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.sheet-bg.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 4px;font-size:18px}
+.sheet p{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.6;word-break:keep-all}
+.sheet textarea{width:100%;min-height:150px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;line-height:1.6;color:var(--deep);outline:none}
+.sheet .opt{display:flex;align-items:center;gap:6px;font-size:13.5px;margin:10px 0 0}
+.sheet .btns{display:flex;gap:8px;margin-top:14px}
+.sheet .btns button{flex:1;border:0;border-radius:12px;padding:14px;font-size:15px;font-weight:700}
+.sheet .go{background:var(--purple);color:#fff}
+.sheet .cancel{background:var(--bg);color:var(--deep)}
+
+/* 모아보기 */
+.diary{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 14px}
+.diary .it{padding:12px 0;border-top:1px solid #f0e9f4}
+.diary .it:first-child{border-top:0}
+.diary .it .h{font-size:12.5px;font-weight:700;color:var(--gold-d)}
+.diary .it .dc{font-size:13.5px;font-weight:700;margin:2px 0 6px}
+.diary .it p{margin:2px 0;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:keep-all}
+.diary .it p b{color:var(--purple);font-size:12.5px;margin-right:4px}
+.diary .empty{padding:16px 0;font-size:13.5px;color:var(--muted);text-align:center}
+.row .nt{font-size:10px;color:#a0731a;border:1px solid #a0731a;border-radius:6px;padding:1px 4px;flex:none}
+
 .foot{margin:28px 16px 0;text-align:center;font-size:13px;color:var(--muted);line-height:1.7}
 .foot b{display:block;color:var(--deep);font-size:15px;margin-top:10px}
 .foot .small{font-size:11px;margin-top:14px}
@@ -168,9 +217,16 @@ a{color:inherit}
     <div class="progtxt"><span id="progL"></span><span>별 <b id="starCnt">0</b> / 26</span></div>
   </header>
 
-  <div class="namebar">
-    <span>매일 <b>한 문장</b>을 <b>5번 이상</b> 소리 내어 선포하고 ☆에 색칠해요</span>
-    <input id="name" placeholder="이름" maxlength="10" aria-label="이름">
+  <div class="namebar" id="namebar">
+    <div class="ask">
+      <span>매일 <b>한 문장</b>을 <b>5번 이상</b> 소리 내어 선포하고 ☆에 색칠해요</span>
+      <input id="name" placeholder="내 이름" maxlength="10" aria-label="이름">
+      <button class="nmsave" id="nameSave">저장</button>
+    </div>
+    <div class="hello">
+      <span style="flex:1;line-height:1.45"><b class="nm" id="helloName"></b>님, 오늘도 함께 선포해요!<br><small style="color:#7a5a20">한 문장을 <b>5번 이상</b> 소리 내어 선포하고 ☆에 색칠해요</small></span>
+      <button class="chg" id="nameChange">이름 바꾸기</button>
+    </div>
   </div>
 
   <section class="finish" id="finish">
@@ -183,7 +239,8 @@ a{color:inherit}
   <main class="card" id="card">
     <div class="week" id="wkName"></div>
     <div class="dayline"><span class="d" id="dDate"></span><span class="tag" id="dTag"></span></div>
-    <div class="decl" id="decl"></div>
+    <div class="whose" id="whose"></div>
+    <div class="decl" id="decl" style="margin-top:4px"></div>
 
     <div class="verse">
       <div class="ref"><span id="vRef"></span><small>개역개정</small></div>
@@ -205,6 +262,20 @@ a{color:inherit}
 
     <div class="video" id="video"><h3>오늘의 묵상 영상</h3><div class="frame" id="vframe"></div></div>
 
+    <div class="note" id="noteBox">
+      <h3>나의 기다림 노트</h3>
+      <p class="hint" id="noteHint">매일 짧게 적어요. 이 휴대폰에만 저장돼요.</p>
+      <label for="nWait">오늘 내가 기다리는 일 <small>무엇을 기다리고 있나요?</small></label>
+      <textarea id="nWait" placeholder="예) 아픈 어머니가 회복되기를 기다려요"></textarea>
+      <label for="nPray">오늘의 기도</label>
+      <textarea id="nPray" placeholder="예) 주님, 기다리는 동안에도 함께 계심을 믿게 해 주세요"></textarea>
+      <div class="saved-ind" id="savedInd"></div>
+      <div class="sendrow">
+        <button class="pr" id="sendPray">기도제목 담임목사님께 보내기</button>
+        <button class="qs" id="sendQ">질문 담임목사님께 보내기</button>
+      </div>
+    </div>
+
     <div class="navrow">
       <button id="prevBtn">◀ 어제</button>
       <button id="todayBtn">오늘</button>
@@ -212,6 +283,12 @@ a{color:inherit}
     </div>
     <button class="share" id="shareBtn">오늘의 선포 함께 나누기</button>
   </main>
+
+  <section class="sect">
+    <h2>나의 기다림 노트 모아보기</h2>
+    <p class="hint">날마다 적은 기다림과 기도가 여기 쌓여요. 성탄에 돌아보면 응답이 보일 거예요.</p>
+    <div class="diary" id="diary"></div>
+  </section>
 
   <section class="sect">
     <h2>26일 별 달력</h2>
@@ -227,6 +304,15 @@ a{color:inherit}
   </footer>
 </div>
 <div class="toast" id="toast"></div>
+<div class="sheet-bg" id="sheetBg">
+  <div class="sheet" role="dialog" aria-label="담임목사님께 보내기">
+    <h3 id="shTitle">기도제목 보내기</h3>
+    <p id="shDesc"></p>
+    <textarea id="shText"></textarea>
+    <label class="opt"><input type="checkbox" id="shName" checked> 내 이름 함께 보내기</label>
+    <div class="btns"><button class="cancel" id="shCancel">닫기</button><button class="go" id="shGo">보내기</button></div>
+  </div>
+</div>
 
 <script>
 const DAYS = [{"key":"11-29","m":11,"dd":29,"dow":"주일","week":1,"ref":"사 64:4","refFull":"이사야 64:4","decl":"나는 예수님이 먼저 찾아오신 사람입니다!","verse":"주 외에는 자기를 앙망하는 자를 위하여 이런 일을 행한 신을 옛부터 들은 자도 없고 귀로 들은 자도 없고 눈으로 본 자도 없었나이다"},{"key":"11-30","m":11,"dd":30,"dow":"월","week":1,"ref":"민 9:18","refFull":"민수기 9:18","decl":"나는 기다리는 동안에도 하나님과 함께 있는 사람입니다!","verse":"이스라엘 자손이 여호와의 명령을 따라 행진하였고 여호와의 명령을 따라 진을 쳤으며 구름이 성막 위에 머무는 동안에는 그들이 진영에 머물렀고"},{"key":"12-01","m":12,"dd":1,"dow":"화","week":1,"ref":"눅 19:10","refFull":"누가복음 19:10","decl":"나는 예수님이 찾아내신 한 사람입니다!","verse":"인자가 온 것은 잃어버린 자를 찾아 구원하려 함이니라"},{"key":"12-02","m":12,"dd":2,"dow":"수","week":1,"ref":"마 1:23","refFull":"마태복음 1:23","decl":"나는 임마누엘 하나님과 함께 사는 사람입니다!","verse":"보라 처녀가 잉태하여 아들을 낳을 것이요 그의 이름은 임마누엘이라 하리라 하셨으니 이를 번역한즉 하나님이 우리와 함께 계시다 함이라"},{"key":"12-03","m":12,"dd":3,"dow":"목","week":1,"ref":"사 40:31","refFull":"이사야 40:31","decl":"나는 여호와를 앙망하여 새 힘을 얻는 사람입니다!","verse":"오직 여호와를 앙망하는 자는 새 힘을 얻으리니 독수리가 날개치며 올라감 같을 것이요 달음박질하여도 곤비하지 아니하겠고 걸어가도 피곤하지 아니하리로다"},{"key":"12-04","m":12,"dd":4,"dow":"금","week":1,"ref":"막 13:33","refFull":"마가복음 13:33","decl":"나는 깨어 주님을 기다리는 사람입니다!","verse":"주의하라 깨어 있으라 그 때가 언제인지 알지 못함이라"},{"key":"12-05","m":12,"dd":5,"dow":"토","week":1,"ref":"막 13:34","refFull":"마가복음 13:34","decl":"나는 기다리며 오늘 내 자리를 지키는 사람입니다!","verse":"가령 사람이 집을 떠나 타국으로 갈 때에 그 종들에게 권한을 주어 각각 사무를 맡기며 문지기에게 깨어 있으라 명함과 같으니"},{"key":"12-06","m":12,"dd":6,"dow":"주일","week":2,"ref":"마 11:28","refFull":"마태복음 11:28","decl":"나는 예수님 안에서 참 쉼을 얻는 사람입니다!","verse":"수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라"},{"key":"12-07","m":12,"dd":7,"dow":"월","week":2,"ref":"민 10:33","refFull":"민수기 10:33","decl":"나는 하나님이 앞서 가시는 길을 걷는 사람입니다!","verse":"그들이 여호와의 산에서 떠나 삼 일 길을 갈 때에 여호와의 언약궤가 그 삼 일 길에 앞서 가며 그들의 쉴 곳을 찾았고"},{"key":"12-08","m":12,"dd":8,"dow":"화","week":2,"ref":"시 23:1~2","refFull":"시편 23:1~2","decl":"나는 선한 목자의 인도를 받는 사람입니다!","verse":"여호와는 나의 목자시니 내게 부족함이 없으리로다 그가 나를 푸른 풀밭에 누이시며 쉴 만한 물 가로 인도하시는도다"},{"key":"12-09","m":12,"dd":9,"dow":"수","week":2,"ref":"사 40:3","refFull":"이사야 40:3","decl":"나는 주의 길을 예비하는 사람입니다!","verse":"외치는 자의 소리여 이르되 너희는 광야에서 여호와의 길을 예비하라 사막에서 우리 하나님의 대로를 평탄하게 하라"},{"key":"12-10","m":12,"dd":10,"dow":"목","week":2,"ref":"벧전 5:7","refFull":"베드로전서 5:7","decl":"나는 내 염려를 주께 맡기는 사람입니다!","verse":"너희 염려를 다 주께 맡기라 이는 그가 너희를 돌보심이라"},{"key":"12-11","m":12,"dd":11,"dow":"금","week":2,"ref":"민 10:29","refFull":"민수기 10:29","decl":"나는 이웃을 초대해 함께 걷는 사람입니다!","verse":"모세가 모세의 장인 미디안 사람 르우엘의 아들 호밥에게 이르되 여호와께서 주마 하신 곳으로 우리가 행진하나니 우리와 동행하자 그리하면 선대하리라 여호와께서 이스라엘에게 복을 내리리라 하셨느니라"},{"key":"12-12","m":12,"dd":12,"dow":"토","week":2,"ref":"요 14:27","refFull":"요한복음 14:27","decl":"나는 주님이 주시는 평안을 누리는 사람입니다!","verse":"평안을 너희에게 끼치노니 곧 나의 평안을 너희에게 주노라 내가 너희에게 주는 것은 세상이 주는 것과 같지 아니하니라 너희는 마음에 근심하지도 말고 두려워하지도 말라"},{"key":"12-13","m":12,"dd":13,"dow":"주일","week":3,"ref":"요 3:14~15","refFull":"요한복음 3:14~15","decl":"나는 예수님을 바라보아 살아난 사람입니다!","verse":"모세가 광야에서 뱀을 든 것 같이 인자도 들려야 하리니 이는 그를 믿는 자마다 영생을 얻게 하려 하심이니라"},{"key":"12-14","m":12,"dd":14,"dow":"월","week":3,"ref":"요 3:16","refFull":"요한복음 3:16","decl":"나는 하나님이 이처럼 사랑하시는 사람입니다!","verse":"하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 그를 믿는 자마다 멸망하지 않고 영생을 얻게 하려 하심이라"},{"key":"12-15","m":12,"dd":15,"dow":"화","week":3,"ref":"사 53:5","refFull":"이사야 53:5","decl":"나는 예수님의 상처로 나음을 얻은 사람입니다!","verse":"그가 찔림은 우리의 허물 때문이요 그가 상함은 우리의 죄악 때문이라 그가 징계를 받으므로 우리는 평화를 누리고 그가 채찍에 맞으므로 우리는 나음을 받았도다"},{"key":"12-16","m":12,"dd":16,"dow":"수","week":3,"ref":"히 12:2","refFull":"히브리서 12:2","decl":"나는 믿음의 주 예수님을 바라보는 사람입니다!","verse":"믿음의 주요 또 온전하게 하시는 이인 예수를 바라보자 그는 그 앞에 있는 기쁨을 위하여 십자가를 참으사 부끄러움을 개의치 아니하시더니 하나님 보좌 우편에 앉으셨느니라"},{"key":"12-17","m":12,"dd":17,"dow":"목","week":3,"ref":"요 5:24","refFull":"요한복음 5:24","decl":"나는 영생을 얻은 사람입니다!","verse":"내가 진실로 진실로 너희에게 이르노니 내 말을 듣고 또 나 보내신 이를 믿는 자는 영생을 얻었고 심판에 이르지 아니하나니 사망에서 생명으로 옮겼느니라"},{"key":"12-18","m":12,"dd":18,"dow":"금","week":3,"ref":"요 1:12","refFull":"요한복음 1:12","decl":"나는 하나님의 자녀가 된 사람입니다!","verse":"영접하는 자 곧 그 이름을 믿는 자들에게는 하나님의 자녀가 되는 권세를 주셨으니"},{"key":"12-19","m":12,"dd":19,"dow":"토","week":3,"ref":"요일 4:11","refFull":"요한1서 4:11","decl":"나는 사랑받았기에 사랑하는 사람입니다!","verse":"사랑하는 자들아 하나님이 이같이 우리를 사랑하셨은즉 우리도 서로 사랑하는 것이 마땅하도다"},{"key":"12-20","m":12,"dd":20,"dow":"주일","week":4,"ref":"민 24:17","refFull":"민수기 24:17","decl":"나는 약속의 별, 예수님을 따라가는 사람입니다!","verse":"내가 그를 보아도 이 때의 일이 아니며 내가 그를 바라보아도 가까운 일이 아니로다 한 별이 야곱에게서 나오며 한 규가 이스라엘에게서 일어나서 모압을 이쪽에서 저쪽까지 쳐서 무찌르고 또 셋의 자식들을 다 멸하리로다"},{"key":"12-21","m":12,"dd":21,"dow":"월","week":4,"ref":"마 2:10","refFull":"마태복음 2:10","decl":"나는 별을 보고 크게 기뻐하는 사람입니다!","verse":"그들이 별을 보고 매우 크게 기뻐하고 기뻐하더라"},{"key":"12-22","m":12,"dd":22,"dow":"화","week":4,"ref":"사 9:2","refFull":"이사야 9:2","decl":"나는 어둠 속에서 큰 빛을 본 사람입니다!","verse":"흑암에 행하던 백성이 큰 빛을 보고 사망의 그늘진 땅에 거주하던 자에게 빛이 비치도다"},{"key":"12-23","m":12,"dd":23,"dow":"수","week":4,"ref":"눅 2:10","refFull":"누가복음 2:10","decl":"나는 큰 기쁨의 좋은 소식을 받은 사람입니다!","verse":"천사가 이르되 무서워하지 말라 보라 내가 온 백성에게 미칠 큰 기쁨의 좋은 소식을 너희에게 전하노라"},{"key":"12-24","m":12,"dd":24,"dow":"목","week":4,"ref":"눅 2:11","refFull":"누가복음 2:11","decl":"나는 구주 예수님을 맞이하는 사람입니다!","verse":"오늘 다윗의 동네에 너희를 위하여 구주가 나셨으니 곧 그리스도 주시니라"}];
@@ -240,6 +326,9 @@ const WEEKS = [
   {n:3, range:"12.13 – 12.19", theme:"예수님을 바라보면 삽니다"},
   {n:4, range:"12.20 – 12.24", theme:"약속의 별, 예수님"}
 ];
+/* 담임목사님께 보내기: 카카오톡 채널(1:1 채팅) 또는 오픈채팅 주소를 넣으면 바로 그 채팅으로 연결됩니다.
+   비워 두면 휴대폰 공유창(카카오톡, 문자 등)이 열려 받는 사람을 고를 수 있습니다. */
+const PASTOR = { name: "정진 목사", kakao: "" };
 const GOAL = 5, KEY = "gn_advent2026";
 const $ = id => document.getElementById(id);
 const STAR = '<svg class="st" viewBox="0 0 100 100"><path d="M50 6l12.9 28.6 31.1 3.3-23.3 21 6.6 30.7L50 73.9 22.7 89.6l6.6-30.7L6 37.9l31.1-3.3z"/></svg>';
@@ -247,6 +336,7 @@ const STAR = '<svg class="st" viewBox="0 0 100 100"><path d="M50 6l12.9 28.6 31.
 let store = {};
 try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
 store.counts = store.counts || {};
+store.notes = store.notes || {};
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} };
 
 function seoulToday(){
@@ -297,6 +387,10 @@ function renderDay(){
   $("dDate").className = "d" + (d.dow === "주일" ? " sun" : "");
   $("dTag").textContent = `Day ${cur+1} / 26` + (cur === TI ? " · 오늘" : "");
   $("decl").textContent = d.decl;
+  $("whose").textContent = store.name ? `${store.name}님의 오늘 선포` : "오늘의 선포";
+  const nt = store.notes[d.key] || {};
+  $("nWait").value = nt.wait || ""; $("nPray").value = nt.pray || "";
+  $("savedInd").textContent = nt.at ? "저장됨" : "";
   $("vRef").textContent = d.refFull;
   words($("vText"), d.verse);
   renderShout(false);
@@ -312,7 +406,7 @@ function renderDay(){
   $("prevBtn").disabled = cur === 0;
   $("nextBtn").disabled = cur === 25 || !unlocked(cur+1);
   $("todayBtn").disabled = TI < 0 || TI === 99 || cur === TI;
-  renderHeader(); renderCal();
+  renderHeader(); renderCal(); renderDiary();
 }
 
 function renderShout(anim){
@@ -395,7 +489,7 @@ function renderCal(){
     return `<div class="wk"><div class="wk-h"><div><b>${w.n}주</b> <span>${w.theme}</span></div><div class="cnt">${ok}/${ds.length}</div></div>` +
       ds.map(([d,i]) => {
         const lk = !unlocked(i);
-        return `<button class="row${d.dow==="주일"?" sun":""}${isDone(i)?" ok":""}${i===cur?" cur":""}${lk?" lock":""}" data-i="${i}" ${lk?'aria-disabled="true"':''}>${STAR}<span class="dt">${d.m}/${d.dd} ${d.dow}</span><span class="tx"><small>${d.ref}</small>${esc(d.decl)}</span>${VIDEOS[d.key]?'<span class="vd">영상</span>':''}</button>`;
+        return `<button class="row${d.dow==="주일"?" sun":""}${isDone(i)?" ok":""}${i===cur?" cur":""}${lk?" lock":""}" data-i="${i}" ${lk?'aria-disabled="true"':''}>${STAR}<span class="dt">${d.m}/${d.dd} ${d.dow}</span><span class="tx"><small>${d.ref}</small>${esc(d.decl)}</span>${hasNote(d.key)?'<span class="nt">노트</span>':''}${VIDEOS[d.key]?'<span class="vd">영상</span>':''}</button>`;
       }).join("") + `</div>`;
   }).join("");
 }
@@ -406,8 +500,90 @@ $("cal").addEventListener("click", e => {
   cur = i; renderDay(); scrollCard();
 });
 
-$("name").value = store.name || "";
-$("name").addEventListener("input", e => { store.name = e.target.value.trim(); save(); renderHeader(); });
+/* 이름 */
+function renderName(){
+  $("namebar").classList.toggle("saved", !!store.name);
+  $("helloName").textContent = store.name || "";
+  $("name").value = store.name || "";
+  $("whose").textContent = store.name ? `${store.name}님의 오늘 선포` : "오늘의 선포";
+}
+function saveName(){
+  const v = $("name").value.trim();
+  if (!v) { toast("이름을 적어 주세요"); $("name").focus(); return; }
+  store.name = v; save(); renderName(); renderHeader(); toast(`${v}님, 반가워요! 매일 이 화면에서 만나요`);
+}
+$("nameSave").onclick = saveName;
+$("name").addEventListener("keydown", e => { if (e.key === "Enter") saveName(); });
+$("nameChange").onclick = () => { $("namebar").classList.remove("saved"); $("name").focus(); $("name").select(); };
+renderName();
+
+/* 기다림 노트 */
+function hasNote(k){ const n = store.notes[k]; return !!(n && (n.wait || n.pray)); }
+let noteT = null;
+function onNote(){
+  const k = DAYS[cur].key;
+  store.notes[k] = { wait: $("nWait").value, pray: $("nPray").value, at: Date.now() };
+  if (!hasNote(k)) delete store.notes[k];
+  $("savedInd").textContent = "저장 중...";
+  clearTimeout(noteT);
+  noteT = setTimeout(() => { save(); $("savedInd").textContent = hasNote(k) ? "저장됨" : ""; renderDiary(); renderCal(); }, 600);
+}
+$("nWait").addEventListener("input", onNote);
+$("nPray").addEventListener("input", onNote);
+
+function renderDiary(){
+  const items = DAYS.map((d,i)=>[d,i]).filter(([d]) => hasNote(d.key)).reverse();
+  $("diary").innerHTML = items.length ? items.map(([d,i]) => {
+    const n = store.notes[d.key];
+    return `<div class="it"><div class="h">${d.m}/${d.dd} ${d.dow} · Day ${i+1}</div><div class="dc">${esc(d.decl)}</div>` +
+      (n.wait ? `<p><b>기다리는 일</b>${esc(n.wait)}</p>` : "") + (n.pray ? `<p><b>기도</b>${esc(n.pray)}</p>` : "") + `</div>`;
+  }).join("") : `<div class="empty">아직 적은 노트가 없어요. 오늘의 기다림부터 적어 보세요.</div>`;
+}
+
+/* 담임목사님께 보내기 */
+let shMode = "pray";
+function openSheet(mode){
+  shMode = mode;
+  const d = DAYS[cur];
+  $("shTitle").textContent = mode === "pray" ? "기도제목 담임목사님께 보내기" : "질문 담임목사님께 보내기";
+  $("shDesc").textContent = mode === "pray"
+    ? "오늘 적은 기다림과 기도를 담았어요. 고쳐서 보내도 돼요. 목사님이 함께 기도하실게요."
+    : "말씀이나 신앙에 대해 궁금한 것을 편하게 적어 주세요.";
+  if (mode === "pray") {
+    const w = $("nWait").value.trim(), p = $("nPray").value.trim();
+    $("shText").value = [w && `기다리는 일: ${w}`, p && `기도제목: ${p}`].filter(Boolean).join("\n");
+    $("shText").placeholder = "함께 기도해 주셨으면 하는 제목을 적어 주세요";
+  } else {
+    $("shText").value = "";
+    $("shText").placeholder = `예) 오늘 말씀 ${d.refFull}에서 궁금한 점이 있어요...`;
+  }
+  $("shName").checked = true;
+  $("sheetBg").classList.add("on");
+  setTimeout(() => $("shText").focus(), 50);
+}
+$("sendPray").onclick = () => openSheet("pray");
+$("sendQ").onclick = () => openSheet("q");
+$("shCancel").onclick = () => $("sheetBg").classList.remove("on");
+$("sheetBg").addEventListener("click", e => { if (e.target === $("sheetBg")) $("sheetBg").classList.remove("on"); });
+$("shGo").onclick = async () => {
+  const body = $("shText").value.trim();
+  if (!body) { toast("내용을 적어 주세요"); return; }
+  const d = DAYS[cur];
+  const who = $("shName").checked && store.name ? store.name : "(이름 없이)";
+  const msg = `[대림절 말씀선포 · ${shMode === "pray" ? "기도제목" : "질문"}]\n보낸 사람: ${who}\n날짜: ${d.m}/${d.dd} ${d.dow} (Day ${cur+1}) · ${d.refFull}\n\n${body}`;
+  $("sheetBg").classList.remove("on");
+  if (PASTOR.kakao) {
+    try { await navigator.clipboard.writeText(msg); } catch(e) {}
+    toast("내용을 복사했어요. 채팅창에 붙여넣어 보내 주세요");
+    setTimeout(() => { location.href = PASTOR.kakao; }, 900);
+    return;
+  }
+  if (navigator.share) {
+    try { await navigator.share({ title: `${PASTOR.name}님께`, text: msg }); toast("카카오톡에서 정진 목사님을 골라 보내 주세요"); return; } catch(e) { if (e && e.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(msg); toast("복사했어요. 카카오톡이나 문자로 정진 목사님께 붙여넣어 보내 주세요"); }
+  catch(e) { prompt("아래 내용을 복사해서 정진 목사님께 보내 주세요", msg); }
+};
 
 $("shareBtn").onclick = async () => {
   const d = DAYS[cur];
@@ -417,7 +593,7 @@ $("shareBtn").onclick = async () => {
   else { try { await navigator.clipboard.writeText(text + "\n" + url); toast("복사했어요. 카톡에 붙여넣어 나눠요"); } catch(e) { prompt("아래 내용을 복사해 나눠요", text + "\n" + url); } }
 };
 
-$("resetBtn").onclick = () => { if (confirm("이 휴대폰의 선포 기록과 별을 모두 지울까요?")) { store = {counts:{}}; save(); $("name").value=""; renderDay(); toast("기록을 지웠어요"); } };
+$("resetBtn").onclick = () => { if (confirm("이 휴대폰의 선포 기록과 별을 모두 지울까요?")) { store = {counts:{}, notes:{}}; save(); renderName(); renderDay(); toast("기록을 지웠어요"); } };
 
 /* 완주 카드 이미지 */
 $("certBtn").onclick = async () => {
