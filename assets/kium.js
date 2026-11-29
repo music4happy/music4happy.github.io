@@ -1,7 +1,7 @@
 /* 키움스쿨 공통 동작: 미션 체크, 퀴즈, 카톡 보내기, 인쇄, 소리로 듣기 */
 (function () {
   var K = window.KIUM || {};
-  var KAKAO = ''; // 키움스쿨 선생님 카카오톡 채널(1:1 채팅) 또는 오픈채팅 주소. 넣으면 '선생님께 보내기'가 바로 연결됩니다.
+  var KAKAO = 'https://pf.kakao.com/_nlwxmj/chat'; // 키움스쿨 선생님 카카오톡 채널(1:1 채팅) 또는 오픈채팅 주소. 넣으면 '선생님께 보내기'가 바로 연결됩니다.
   function $(s) { return document.querySelector(s); }
   function toast(t) { var el = $('#ktoast'); if (!el) return; el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove('on'); }, 2600); }
   function nameOf() { var n = ($('#kname') && $('#kname').value.trim()) || ''; try { if (n) localStorage.setItem('kium_name', n); } catch (e) {} return n || '키움이'; }
