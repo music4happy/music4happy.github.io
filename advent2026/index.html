@@ -305,7 +305,7 @@ a{color:inherit}
 
   <section class="sect">
     <h2>26일 별 달력</h2>
-    <p class="hint">선포는 그날 0시부터 <b>다음날 낮 12시까지(36시간)</b> 열려요. 시간이 지나면 그날 별은 더 이상 칠할 수 없어요.</p>
+    <p class="hint"><b>오늘 말씀은 다음날 오전까지 열리고 닫힙니다.</b> (그날 0시 ~ 다음날 낮 12시) 시간이 지나면 그날 별은 칠할 수 없어요.</p>
     <div id="cal"></div>
   </section>
 
@@ -441,7 +441,7 @@ function renderShout(anim){
   else b.innerHTML = done ? `아멘! 한 번 더 선포하기<small>${c}번 선포했어요</small>`
                      : `소리 내어 선포하기 (${c}/${GOAL})<small>외친 다음 눌러요</small>`;
   $("guide").innerHTML = open
-    ? `선포문을 큰 소리로 외치고, 한 번 외칠 때마다 버튼을 눌러요<br><span class="deadline">${deadlineTxt(cur)}까지 열려 있어요</span>`
+    ? `선포문을 큰 소리로 외치고, 한 번 외칠 때마다 버튼을 눌러요<br><span class="deadline">${cur === TI ? "오늘 말씀은 다음날 오전까지 열리고 닫힙니다" : "이 말씀은 오늘 오전까지 열리고 닫힙니다"}</span><br><small style="color:var(--muted)">마감: ${deadlineTxt(cur)}</small>`
     : (done ? "이날의 별을 색칠했어요" : "이날은 선포 시간이 지나 별을 칠할 수 없어요. 말씀은 읽을 수 있어요.");
   $("dots").className = "dots" + (!open && !done ? " miss" : "");
   $("dots").innerHTML = Array.from({length:GOAL},(_,i)=>`<span class="${i<c?'on':''}"></span>`).join("");
