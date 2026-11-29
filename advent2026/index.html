@@ -51,9 +51,12 @@ a{color:inherit}
 .candle.lit::before{content:"";position:absolute;left:50%;top:-11px;width:7px;height:10px;margin-left:-3.5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:flick 1.6s ease-in-out infinite alternate}
 @keyframes flick{from{transform:scale(1)}to{transform:scale(.85) translateY(1px)}}
 .prog{display:flex;gap:3px;margin-top:16px}
-.prog i{flex:1;height:7px;border-radius:4px;background:rgba(255,255,255,.18)}
-.prog i.on{background:var(--gold)}
-.prog i.today{outline:2px solid #fff;outline-offset:1px}
+.prog{gap:1px;align-items:center}
+.prog svg{flex:1;min-width:0;max-width:18px;height:auto;aspect-ratio:1}
+.prog .s-fut path{fill:none;stroke:rgba(255,255,255,.28);stroke-width:7}
+.prog .s-ok path{fill:var(--gold);stroke:var(--gold);stroke-width:5}
+.prog .s-open path{fill:none;stroke:#fff;stroke-width:9}
+.prog .s-miss line{stroke:#ff5a4e;stroke-width:16;stroke-linecap:round}
 .progtxt{display:flex;justify-content:space-between;font-size:12px;color:#d9cbe8;margin-top:8px}
 .progtxt b{color:var(--gold)}
 
@@ -206,6 +209,60 @@ a{color:inherit}
 .diary .empty{padding:16px 0;font-size:13.5px;color:var(--muted);text-align:center}
 .row .nt{font-size:10px;color:#a0731a;border:1px solid #a0731a;border-radius:6px;padding:1px 4px;flex:none}
 
+/* 처음 화면 */
+#play[hidden],#intro[hidden]{display:none}
+.sum{margin:14px 16px 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 18px;text-align:center}
+.sum .who{font-size:14px;color:var(--muted)}
+.sum .who b{color:var(--deep)}
+.sum .big{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 2px}
+.sum .big svg{width:46px;height:46px}
+.sum .big svg path{fill:var(--gold);stroke:var(--gold-d);stroke-width:3;stroke-linejoin:round}
+.sum .big .num{font-size:52px;font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--deep)}
+.sum .big .of{font-size:18px;color:var(--muted);font-weight:500;align-self:flex-end;margin-bottom:6px}
+.sum .stat{display:flex;justify-content:center;gap:14px;font-size:13px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.sum .stat b{color:var(--deep)}
+.sum .stat .x{color:#d63a2f}
+.sum .today{margin-top:14px;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.55;word-break:keep-all}
+.sum .today .dl{display:block;font-size:12.5px;color:#b3352a;font-weight:700;margin-top:2px}
+.how{margin:14px 16px 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}
+.how h2{margin:0 0 10px;font-size:16px}
+.how ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.how li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.55;margin-bottom:9px;word-break:keep-all}
+.how li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;background:var(--purple);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.how .rule{margin-top:6px;background:#fff1ef;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.6;color:#8a2a22;word-break:keep-all}
+.how .rule b{color:#b3352a}
+.legend{display:flex;gap:14px;justify-content:center;margin-top:10px;font-size:12px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend svg{width:16px;height:16px}
+.legend .s-ok path{fill:var(--gold);stroke:var(--gold-d);stroke-width:5}
+.legend .s-open path{fill:none;stroke:var(--purple);stroke-width:8}
+.legend .s-miss line{stroke:#d63a2f;stroke-width:14;stroke-linecap:round}
+.startbar{position:sticky;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,rgba(246,241,248,0));margin-top:10px;z-index:5}
+.startbar .bigbtn{font-size:20px}
+.startbar .sub2{display:block;width:100%;margin-top:8px;border:1.5px solid var(--gold-d);background:#fff4e0;color:#5a4214;border-radius:14px;padding:12px;font-size:15px;font-weight:700}
+.backbar{margin:12px 16px 0}
+.backbar button{border:0;background:#fff;border:1px solid var(--line);color:var(--deep);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700}
+.row .st.xm line{stroke:#d63a2f;stroke-width:14;stroke-linecap:round}
+
+/* 시크릿 선물 */
+.gift{margin:14px 16px 0;background:var(--deep);border-radius:18px;padding:16px 16px 14px;color:#fff}
+.gift h2{margin:0;font-size:16px;letter-spacing:-.02em}
+.gift h2 em{font-style:normal;color:var(--gold)}
+.gift .gsub{font-size:12.5px;color:#d9cbe8;margin:3px 0 12px;word-break:keep-all}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tier{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 6px 10px;text-align:center;border:1.5px solid transparent;position:relative}
+.tier .gi{font-size:26px;line-height:1;color:#8f7bab}
+.tier .tn{font-size:13px;font-weight:700;margin-top:6px}
+.tier .tp{font-size:11.5px;color:#cbb8de;margin-top:2px}
+.tier .bar{height:5px;border-radius:3px;background:rgba(255,255,255,.15);margin:8px 6px 0;overflow:hidden}
+.tier .bar i{display:block;height:100%;background:var(--gold);border-radius:3px}
+.tier.got{border-color:var(--gold);background:rgba(227,181,74,.16)}
+.tier.got .gi{color:var(--gold);animation:wob 2.4s ease-in-out infinite}
+.tier.got .tp{color:var(--gold);font-weight:700}
+@keyframes wob{0%,100%{transform:rotate(0)}10%{transform:rotate(-12deg)}20%{transform:rotate(10deg)}30%{transform:rotate(0)}}
+.gift .gnote{font-size:12px;color:#d9cbe8;margin-top:10px;text-align:center;word-break:keep-all}
+.gift .gnote b{color:var(--gold)}
+
 .foot{margin:28px 16px 0;text-align:center;font-size:13px;color:var(--muted);line-height:1.7}
 .foot b{display:block;color:var(--deep);font-size:15px;margin-top:10px}
 .foot .small{font-size:11px;margin-top:14px}
@@ -228,6 +285,7 @@ a{color:inherit}
     <div class="progtxt"><span id="progL"></span><span>별 <b id="starCnt">0</b> / 26</span></div>
   </header>
 
+  <div id="intro">
   <div class="namebar" id="namebar">
     <div class="ask">
       <span>매일 <b>한 문장</b>을 <b>5번 이상</b> 소리 내어 선포하고 ☆에 색칠해요</span>
@@ -235,10 +293,31 @@ a{color:inherit}
       <button class="nmsave" id="nameSave">저장</button>
     </div>
     <div class="hello">
-      <span style="flex:1;line-height:1.45"><b class="nm" id="helloName"></b>님, 오늘도 함께 선포해요!<br><small style="color:#7a5a20">한 문장을 <b>5번 이상</b> 소리 내어 선포하고 ☆에 색칠해요</small></span>
+      <span style="flex:1;line-height:1.45"><b class="nm" id="helloName"></b>님, 오늘도 함께 선포해요!</span>
       <button class="chg" id="nameChange">이름 바꾸기</button>
     </div>
   </div>
+
+  <section class="sum" id="sum"></section>
+
+  <section class="how">
+    <h2>이렇게 해요</h2>
+    <ol>
+      <li>오늘의 말씀을 읽고 [따라 읽기]로 함께 읽어요</li>
+      <li>선포문을 큰 소리로 5번 외치며 버튼을 눌러요</li>
+      <li>5번을 채우면 오늘의 별이 금색으로 칠해져요</li>
+      <li>기다림 노트에 기다리는 일과 기도를 적어요</li>
+    </ol>
+    <div class="rule"><b>오늘 말씀은 다음날 오전까지 열리고 닫힙니다.</b><br>(그날 0시 ~ 다음날 낮 12시) 놓친 날은 빨간 X로 남아요.</div>
+    <div class="legend"><span><svg class="s-ok" viewBox="0 0 100 100" style=""><path d="M50 6l12.9 28.6 31.1 3.3-23.3 21 6.6 30.7L50 73.9 22.7 89.6l6.6-30.7L6 37.9l31.1-3.3z"/></svg>선포 완료</span><span><svg class="s-miss" viewBox="0 0 100 100" style=""><line x1="22" y1="22" x2="78" y2="78"/><line x1="78" y1="22" x2="22" y2="78"/></svg>놓친 날</span><span><svg class="s-open" viewBox="0 0 100 100" style=""><path d="M50 6l12.9 28.6 31.1 3.3-23.3 21 6.6 30.7L50 73.9 22.7 89.6l6.6-30.7L6 37.9l31.1-3.3z"/></svg>열려 있음</span></div>
+  </section>
+
+  <section class="gift" id="gift">
+    <h2>별을 모으면 <em>크리스마스 시크릿 선물</em></h2>
+    <div class="gsub">별을 모은 만큼 어메이징한 선물이 기다려요. 무엇인지는 성탄까지 비밀!</div>
+    <div class="tiers" id="tiers"></div>
+    <div class="gnote" id="gnote"></div>
+  </section>
 
   <section class="finish" id="finish">
     <div style="font-size:30px;color:var(--gold)">★</div>
@@ -246,6 +325,12 @@ a{color:inherit}
     <p id="finishTxt">기다림의 길 끝에 별이 떴습니다.<br>나는 구주 예수님을 맞이하는 사람입니다!</p>
     <button id="certBtn">완주 카드 저장하기</button>
   </section>
+
+  <div class="startbar" id="startbar"></div>
+  </div><!-- /intro -->
+
+  <div id="play" hidden>
+  <div class="backbar"><button id="backBtn">← 처음 화면 (내 별 보기)</button></div>
 
   <div class="remind" id="remind"></div>
 
@@ -308,6 +393,7 @@ a{color:inherit}
     <p class="hint"><b>오늘 말씀은 다음날 오전까지 열리고 닫힙니다.</b> (그날 0시 ~ 다음날 낮 12시) 시간이 지나면 그날 별은 칠할 수 없어요.</p>
     <div id="cal"></div>
   </section>
+  </div><!-- /play -->
 
   <footer class="foot">
     우리는 기다리는 동안에도 하나님과 함께 있는 사람들입니다
@@ -344,7 +430,12 @@ const WEEKS = [
 const PASTOR = { name: "정진 목사", kakao: "https://pf.kakao.com/_nlwxmj/chat" };
 const GOAL = 5, KEY = "gn_advent2026";
 const $ = id => document.getElementById(id);
-const STAR = '<svg class="st" viewBox="0 0 100 100"><path d="M50 6l12.9 28.6 31.1 3.3-23.3 21 6.6 30.7L50 73.9 22.7 89.6l6.6-30.7L6 37.9l31.1-3.3z"/></svg>';
+const SP = 'M50 6l12.9 28.6 31.1 3.3-23.3 21 6.6 30.7L50 73.9 22.7 89.6l6.6-30.7L6 37.9l31.1-3.3z';
+const STAR = `<svg class="st" viewBox="0 0 100 100"><path d="${SP}"/></svg>`;
+const XMARK = '<svg class="st xm" viewBox="0 0 100 100"><line x1="22" y1="22" x2="78" y2="78"/><line x1="78" y1="22" x2="22" y2="78"/></svg>';
+/* 상태별 아이콘: 완료=노란 별, 놓침=빨간 X, 열림=흰 테두리 별, 앞으로=회색 별 */
+function dayState(i){ return isDone(i) ? "ok" : status(i) === "closed" ? "miss" : status(i) === "open" ? "open" : "fut"; }
+function icon(st){ return st === "miss" ? `<svg class="s-miss" viewBox="0 0 100 100"><line x1="22" y1="22" x2="78" y2="78"/><line x1="78" y1="22" x2="22" y2="78"/></svg>` : `<svg class="s-${st}" viewBox="0 0 100 100"><path d="${SP}"/></svg>`; }
 
 let store = {};
 try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
@@ -384,15 +475,63 @@ const doneCount = () => DAYS.filter((d,i) => isDone(i)).length;
 function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove("show"),2200); }
 
 function renderHeader(){
-  const p = $("prog"); p.innerHTML = "";
-  DAYS.forEach((d,i) => { const e=document.createElement("i"); if(isDone(i)) e.className="on"; if(i===cur) e.classList.add("today"); p.appendChild(e); });
+  $("prog").innerHTML = DAYS.map((d,i) => icon(dayState(i))).join("");
   const n = doneCount();
+  renderIntro(n);
   $("starCnt").textContent = n;
   const wk = TI < 0 ? 0 : (TI === 99 ? 4 : DAYS[TI].week);
   document.querySelectorAll(".candle").forEach((c,i)=>c.classList.toggle("lit", i < wk));
   $("progL").textContent = TI < 0 ? "11월 29일 주일에 시작해요" : TI === 99 ? "대림절 여정을 마쳤어요" : `오늘은 Day ${TI+1} · 대림절 ${DAYS[TI].week}주`;
   $("finish").classList.toggle("show", n === 26);
+  renderGift(n);
   if (n === 26) $("finishTxt").innerHTML = `${store.name ? esc(store.name)+"님, " : ""}기다림의 길 끝에 별이 떴습니다.<br>나는 구주 예수님을 맞이하는 사람입니다!`;
+}
+/* 처음 화면: 지금까지 별 + 시작 버튼 */
+function renderIntro(n){
+  const miss = DAYS.filter((d,i) => dayState(i) === "miss").length;
+  const passed = DAYS.filter((d,i) => unlocked(i)).length;
+  let today = "";
+  if (TI < 0) today = "대림절 말씀선포는 11월 29일 주일에 시작해요.";
+  else if (TI === 99) today = "26일의 대림절 여정이 끝났어요. 함께해 주셔서 고마워요!";
+  else { const d = DAYS[TI];
+    today = isDone(TI) ? `오늘(${d.m}/${d.dd}) 선포 완료! 아멘!` : `오늘(${d.m}/${d.dd}) 선포를 기다리고 있어요<span class="dl">마감: ${deadlineTxt(TI)}</span>`; }
+  $("sum").innerHTML =
+    `<div class="who">${store.name ? `<b>${esc(store.name)}</b>님이` : "지금까지"} 모은 별</div>` +
+    `<div class="big"><svg viewBox="0 0 100 100"><path d="${SP}"/></svg><span class="num">${n}</span><span class="of">/ 26</span></div>` +
+    `<div class="stat"><span>지난 날 <b>${passed}</b>일</span><span>선포 <b>${n}</b>일</span><span class="x">놓친 날 <b class="x">${miss}</b>일</span></div>` +
+    `<div class="today">${today}</div>`;
+  // 시작 버튼
+  const y = DAYS.findIndex((d,i) => canShout(i) && !isDone(i) && i !== TI && i < (TI === 99 ? 26 : TI));
+  let main;
+  if (TI < 0) main = `<button class="bigbtn" disabled style="opacity:.6">11/29 주일에 시작해요</button>`;
+  else if (TI === 99) main = `<button class="bigbtn" data-go="25">말씀 다시 보기</button>`;
+  else main = `<button class="bigbtn${isDone(TI)?" done":""}" data-go="${TI}">${isDone(TI) ? "오늘 말씀 다시 보기" : "오늘의 챌린지 시작하기"}<small>Day ${TI+1} · ${DAYS[TI].ref}</small></button>`;
+  $("startbar").innerHTML = main + (y >= 0 ? `<button class="sub2" data-go="${y}">어제(${DAYS[y].m}/${DAYS[y].dd}) 선포 먼저 하기 · 낮 12시 마감</button>` : "");
+}
+function show(view, push){
+  $("intro").hidden = view !== "intro";
+  $("play").hidden = view !== "play";
+  if (push) history.pushState({v:view}, "", view === "play" ? "#play" : location.pathname + location.search);
+  window.scrollTo(0, 0);
+}
+$("startbar").addEventListener("click", e => {
+  const b = e.target.closest("[data-go]"); if (!b) return;
+  cur = +b.dataset.go; renderDay(); show("play", true);
+});
+$("backBtn").onclick = () => { if (history.state && history.state.v === "play") history.back(); else { renderHeader(); show("intro", false); history.replaceState(null, "", location.pathname + location.search); } };
+window.addEventListener("popstate", () => { renderHeader(); show(location.hash === "#play" ? "play" : "intro", false); });
+
+const TIERS = [{n:10, name:"별 10개"}, {n:20, name:"별 20개"}, {n:26, name:"별 전부"}];
+function renderGift(n){
+  $("tiers").innerHTML = TIERS.map(t => {
+    const got = n >= t.n, pct = Math.min(100, Math.round(n / t.n * 100));
+    return `<div class="tier${got?" got":""}"><div class="gi">${got?"★":"?"}</div><div class="tn">${t.name}</div><div class="tp">${got?"달성!":`${n} / ${t.n}`}</div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+  }).join("");
+  const next = TIERS.find(t => n < t.n);
+  const got = TIERS.filter(t => n >= t.n).length;
+  $("gnote").innerHTML = got
+    ? `<b>${store.name ? esc(store.name)+"님, " : ""}선물 ${got}단계 달성!</b> 성탄 주일에 이 화면을 보여 주세요.` + (next ? ` 다음 선물까지 별 ${next.n - n}개!` : "")
+    : `첫 선물까지 별 <b>${next.n - n}개</b> 남았어요`;
 }
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 
@@ -475,8 +614,9 @@ $("shoutBtn").addEventListener("click", () => {
   renderShout(true); renderHeader(); renderCal();
   if (store.counts[k] === GOAL) {
     const n = doneCount();
-    toast(n === 26 ? "26개의 별을 모두 채웠어요! 완주를 축하해요" : `별 ${n}개째! ${DAYS[cur].decl}`);
-    if (n === 26) setTimeout(()=>$("finish").scrollIntoView({behavior:"smooth"}), 900);
+    toast(n === 26 ? "26개의 별을 모두 채웠어요! 시크릿 선물 전부 달성!" : (n === 10 || n === 20) ? `별 ${n}개! 크리스마스 시크릿 선물 ${n/10}단계 달성!` : `별 ${n}개째! ${DAYS[cur].decl}`);
+
+    if (n === 26) setTimeout(()=>{ renderHeader(); show("intro", false); history.replaceState(null, "", location.pathname); }, 1500);
   }
 });
 
@@ -536,7 +676,7 @@ function renderCal(){
       ds.map(([d,i]) => {
         const lk = !unlocked(i), st = status(i), miss = st === "closed" && !isDone(i);
         const lt = miss ? '<span class="lt ms">지남</span>' : (st === "open" && !isDone(i) && i !== TI) ? '<span class="lt op">정오까지</span>' : "";
-        return `<button class="row${d.dow==="주일"?" sun":""}${isDone(i)?" ok":""}${miss?" miss":""}${i===cur?" cur":""}${lk?" lock":""}" data-i="${i}">${STAR}<span class="dt">${d.m}/${d.dd} ${d.dow}</span><span class="tx"><small>${d.ref}</small>${esc(d.decl)}</span>${lt}${hasNote(d.key)?'<span class="nt">노트</span>':''}${VIDEOS[d.key]?'<span class="vd">영상</span>':''}</button>`;
+        return `<button class="row${d.dow==="주일"?" sun":""}${isDone(i)?" ok":""}${miss?" miss":""}${i===cur?" cur":""}${lk?" lock":""}" data-i="${i}">${miss ? XMARK : STAR}<span class="dt">${d.m}/${d.dd} ${d.dow}</span><span class="tx"><small>${d.ref}</small>${esc(d.decl)}</span>${lt}${hasNote(d.key)?'<span class="nt">노트</span>':''}${VIDEOS[d.key]?'<span class="vd">영상</span>':''}</button>`;
       }).join("") + `</div>`;
   }).join("");
 }
@@ -621,7 +761,7 @@ $("shGo").onclick = async () => {
   $("sheetBg").classList.remove("on");
   if (PASTOR.kakao) {
     try { await navigator.clipboard.writeText(msg); } catch(e) {}
-    toast("내용을 복사했어요. 착한이웃교회 채널 채팅창에 붙여넣어 보내 주세요");
+    toast("내용을 복사했어요. 채팅창에 붙여넣어 보내 주세요");
     setTimeout(() => { location.href = PASTOR.kakao; }, 900);
     return;
   }
@@ -666,6 +806,7 @@ $("certBtn").onclick = async () => {
 };
 
 renderDay();
+show((location.hash === "#play" || new URLSearchParams(location.search).get("day")) ? "play" : "intro", false);
 </script>
 </body>
 </html>
