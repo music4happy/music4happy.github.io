@@ -42,3 +42,26 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () { prompt('계좌번호를 복사해 주세요', t); }); else prompt('계좌번호를 복사해 주세요', t);
   });
 })();
+
+/* 대림절 말씀선포 (2026.11.29 ~ 12.24): 메뉴 링크 + 홈 배너 */
+(function () {
+  var END = '2026-12-27';
+  var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+  if (today > END) return;
+  var ul = document.querySelector('.gnb ul');
+  if (ul && !ul.querySelector('a[href="/advent2026/"]')) {
+    var li = document.createElement('li');
+    li.innerHTML = '<a href="/advent2026/" style="color:#e3b54a">대림절 말씀선포<small>Advent</small></a>';
+    var after = ul.querySelector('a[href="/goodneighbor-after/"]');
+    if (after) after.parentNode.after(li); else ul.insertBefore(li, ul.firstChild);
+  }
+  var path = location.pathname;
+  var hero = document.querySelector('section.hero');
+  if ((path === '/' || path === '/index.html') && hero && !document.getElementById('adventBanner')) {
+    var a = document.createElement('a');
+    a.id = 'adventBanner'; a.href = '/advent2026/';
+    a.setAttribute('style', 'display:flex;align-items:center;gap:14px;max-width:1080px;margin:16px auto 0;padding:16px 20px;border-radius:16px;background:#3a2457;color:#fff;text-decoration:none;box-sizing:border-box;width:calc(100% - 32px)');
+    a.innerHTML = '<span style="font-size:30px;color:#e3b54a;line-height:1">★</span><span style="flex:1;line-height:1.45"><small style="display:block;color:#e3b54a;font-size:12px">11/29 ~ 12/24 · 매일 한 문장</small><b style="font-size:17px">2026 착한이웃 대림절 말씀선포</b><span style="display:block;font-size:13px;color:#d9cbe8">오늘의 말씀을 다섯 번 선포하고 별을 색칠해요</span></span><span style="font-size:14px;font-weight:700;color:#e3b54a;white-space:nowrap">시작하기 →</span>';
+    hero.after(a);
+  }
+})();
