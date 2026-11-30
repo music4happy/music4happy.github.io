@@ -460,11 +460,14 @@ const TI = todayIdx();
 const OPEN_HOURS = 36;
 const nowK = () => Date.now() + 9 * 3600e3;
 const startOf = i => Date.UTC(2026, DAYS[i].m - 1, DAYS[i].dd);
-const endOf = i => startOf(i) + OPEN_HOURS * 3600e3;
+/* 특별 연장: 홍보 기간이라 첫째 날(11/29)은 11/30 밤 12시까지 엽니다 */
+const EXTEND_HOURS = { "11-29": 48 };
+const isExt = i => !!EXTEND_HOURS[DAYS[i].key];
+const endOf = i => startOf(i) + (EXTEND_HOURS[DAYS[i].key] || OPEN_HOURS) * 3600e3;
 function status(i){ const n = nowK(); return n < startOf(i) ? "future" : n < endOf(i) ? "open" : "closed"; }
 const unlocked = i => status(i) !== "future";
 const canShout = i => status(i) === "open";
-function deadlineTxt(i){ const e = new Date(endOf(i) - 1); const dw = ["일","월","화","수","목","금","토"][e.getUTCDay()]; return `${e.getUTCMonth()+1}/${e.getUTCDate()}(${dw}) 낮 12시`; }
+function deadlineTxt(i){ const e = new Date(endOf(i) - 1); const dw = ["일","월","화","수","목","금","토"][e.getUTCDay()]; return `${e.getUTCMonth()+1}/${e.getUTCDate()}(${dw}) ${new Date(endOf(i)).getUTCHours() === 12 ? "낮 12시" : "밤 12시"}`; }
 let cur = (() => {
   const q = new URLSearchParams(location.search).get("day");
   if (q && +q >= 1 && +q <= 26 && unlocked(+q - 1)) return +q - 1;
@@ -522,7 +525,7 @@ function renderIntro(n){
   if (TI < 0) main = `<button class="bigbtn" disabled style="opacity:.6">11/29 주일에 시작해요</button>`;
   else if (TI === 99) main = `<button class="bigbtn" data-go="25">말씀 다시 보기</button>`;
   else main = `<button class="bigbtn${isDone(TI)?" done":""}" data-go="${TI}">${isDone(TI) ? "오늘 말씀 다시 보기" : "오늘의 챌린지 시작하기"}<small>Day ${TI+1} · ${DAYS[TI].ref}</small></button>`;
-  $("startbar").innerHTML = main + (y >= 0 ? `<button class="sub2" data-go="${y}">어제(${DAYS[y].m}/${DAYS[y].dd}) 선포 먼저 하기 · 낮 12시 마감</button>` : "");
+  $("startbar").innerHTML = main + (y >= 0 ? `<button class="sub2" data-go="${y}">어제(${DAYS[y].m}/${DAYS[y].dd}) 선포 먼저 하기 · ${deadlineTxt(y)} 마감</button>` : "");
 }
 function show(view, push){
   $("intro").hidden = view !== "intro";
@@ -597,7 +600,7 @@ function renderShout(anim){
   else b.innerHTML = done ? `아멘! 한 번 더 선포하기<small>${c}번 선포했어요</small>`
                      : `소리 내어 선포하기 (${c}/${GOAL})<small>외친 다음 눌러요</small>`;
   $("guide").innerHTML = open
-    ? `선포문을 큰 소리로 외치고, 한 번 외칠 때마다 버튼을 눌러요<br><span class="deadline">${cur === TI ? "오늘 말씀은 다음날 오전까지 열리고 닫힙니다" : "이 말씀은 오늘 오전까지 열리고 닫힙니다"}</span><br><small style="color:var(--muted)">마감: ${deadlineTxt(cur)}</small>`
+    ? `선포문을 큰 소리로 외치고, 한 번 외칠 때마다 버튼을 눌러요<br><span class="deadline">${isExt(cur) ? "홍보 기간 특별 연장! 이 말씀은 오늘 밤 12시까지 열려 있어요" : cur === TI ? "오늘 말씀은 다음날 오전까지 열리고 닫힙니다" : "이 말씀은 오늘 오전까지 열리고 닫힙니다"}</span><br><small style="color:var(--muted)">마감: ${deadlineTxt(cur)}</small>`
     : (done ? "이날의 별을 색칠했어요" : "이날은 선포 시간이 지나 별을 칠할 수 없어요. 말씀은 읽을 수 있어요.");
   $("dots").className = "dots" + (!open && !done ? " miss" : "");
   $("dots").innerHTML = Array.from({length:GOAL},(_,i)=>`<span class="${i<c?'on':''}"></span>`).join("");
@@ -694,7 +697,7 @@ function renderCal(){
     return `<div class="wk"><div class="wk-h"><div><b>${w.n}주</b> <span>${w.theme}</span></div><div class="cnt">${ok}/${ds.length}</div></div>` +
       ds.map(([d,i]) => {
         const lk = !unlocked(i), st = status(i), miss = st === "closed" && !isDone(i);
-        const lt = miss ? '<span class="lt ms">지남</span>' : (st === "open" && !isDone(i) && i !== TI) ? '<span class="lt op">정오까지</span>' : "";
+        const lt = miss ? '<span class="lt ms">지남</span>' : (st === "open" && !isDone(i) && i !== TI) ? (isExt(i) ? '<span class="lt op">자정까지</span>' : '<span class="lt op">정오까지</span>') : "";
         return `<button class="row${d.dow==="주일"?" sun":""}${isDone(i)?" ok":""}${miss?" miss":""}${i===cur?" cur":""}${lk?" lock":""}" data-i="${i}">${miss ? XMARK : STAR}<span class="dt">${d.m}/${d.dd} ${d.dow}</span><span class="tx"><small>${d.ref}</small>${esc(d.decl)}</span>${lt}${hasNote(d.key)?'<span class="nt">노트</span>':''}${VIDEOS[d.key]?'<span class="vd">영상</span>':''}</button>`;
       }).join("") + `</div>`;
   }).join("");
