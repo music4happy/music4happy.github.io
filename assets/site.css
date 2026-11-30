@@ -331,3 +331,22 @@ section.block.dark { background: var(--night); color: #F0ECE6; }
   #workbook { padding: 0; background: #fff !important; } body { padding: 0; }
   .wb .card { break-inside: avoid; }
 }
+
+/* v3: 첫 화면 2/3 높이 (대림절 배너가 첫 화면에 보이도록) */
+@media (max-width: 900px) {
+  .slides { min-height: 430px !important;}
+  .slide { gap: 10px; padding: 18px 20px 40px;}
+  .slide .label { font-size: .7em; padding: 2px 12px; margin-bottom: 8px;}
+  .slide h2 { font-size: 1.4em; margin-bottom: 6px;}
+  .slide p { font-size: .88em; line-height: 1.55;}
+  .slide .btn { margin-top: 12px; padding: 10px 18px; font-size: .9em; min-height: 0;}
+  .slide figure img, .slide figure.wide img { width: 170px !important; height: 170px !important; border-radius: 16px;}
+  .dots { bottom: 12px;}
+}
+@media (min-width: 901px) {
+  .slides { min-height: 400px !important;}
+  .slide { padding: 26px 20px;}
+  .slide h2 { font-size: 1.9em;}
+  .slide p { font-size: .95em;}
+  .slide figure img, .slide figure.wide img { width: 290px; height: 290px;}
+}
