@@ -88,6 +88,54 @@
     <details><summary>예배를 영상으로 볼 수 있나요?</summary><p>유튜브 <a href="https://www.youtube.com/@goodpeople-church" target="_blank" rel="noopener">착한이웃TV</a>에서 주일 예배를 보실 수 있습니다.</p></details>
   </div>
 </div></section>
+<section class="block alt" id="newcomer"><div class="wrap">
+  <p class="sec-label">새가족 안내 · New Family</p><h2 class="sec-title" style="margin-bottom:8px">착한이웃의 가족이 되는 길</h2>
+  <p class="lead" style="margin-bottom:18px">“그러므로 그리스도께서 우리를 받아 하나님께 영광을 돌리심과 같이 너희도 서로 받으라” (로마서 15장 7절)</p>
+  <div class="nf-steps">
+    <div><i>1</i><b>첫 만남</b><span>주일 오전 11시 신호등 예배에 오세요. 예배 후 잠시 기다려 주시면 인사드립니다.</span></div>
+    <div><i>2</i><b>새가족 등록</b><span>등록 카드를 적고 담임목사님과 인사를 나눕니다. 아래에서 미리 등록하셔도 됩니다.</span></div>
+    <div><i>3</i><b>새가족 시간</b><span>교회와 신앙의 기초를 함께 알아 갑니다. 일정은 등록 후 담임목사님이 직접 안내해 드립니다.</span></div>
+    <div><i>4</i><b>1:1 양육</b><span>양육자와 1:1로 만나 말씀과 삶을 나눕니다. <a href="/disciple.html">1:1 제자 양육 ›</a></span></div>
+    <div><i>5</i><b>동(소그룹)</b><span>사랑·희락·화평·인내·자비 동 가운데 한 곳에서 함께 기도하며 자랍니다.</span></div>
+  </div>
+  <form class="nf-form" onsubmit="return false">
+    <h3>온라인 새가족 등록</h3>
+    <p class="s">적어 주신 내용은 착한이웃교회 카카오톡 채널로 담임목사님께 전달됩니다. 공개되지 않습니다.</p>
+    <input type="text" id="nfName" placeholder="이름" autocomplete="name">
+    <input type="tel" id="nfPhone" placeholder="연락처 (선택)" autocomplete="tel">
+    <input type="text" id="nfWhen" placeholder="처음 오신 날 또는 오실 예정일 (예: 12월 20일 주일)">
+    <input type="text" id="nfWith" placeholder="함께 오시는 가족 (선택, 예: 아내, 초등학생 아들)">
+    <textarea id="nfMsg" placeholder="목사님께 하고 싶은 말이나 기도제목 (선택)"></textarea>
+    <div class="nf-btns"><button type="button" id="nfSend">등록 내용 보내기</button><a href="tel:0414171225">전화 041-417-1225</a></div>
+    <p class="nf-note">버튼을 누르면 내용이 복사되고 착한이웃교회 카카오톡 채널 채팅이 열립니다. 붙여 넣어 보내 주세요.</p>
+  </form>
+</div></section>
+<style>
+.nf-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.nf-steps>div{background:#fff;border:1px solid #e7e1d3;border-radius:18px;padding:16px}
+.nf-steps i{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#1C1731;color:#fff;font-style:normal;font-weight:700;align-items:center;justify-content:center;margin-bottom:6px}
+.nf-steps b{display:block;font-size:1.05em}.nf-steps span{display:block;font-size:.92em;color:#5b5466;margin-top:4px;line-height:1.65;word-break:keep-all}
+.nf-form{background:#fff;border:1px solid #e7e1d3;border-radius:20px;padding:22px;margin-top:22px;max-width:640px}
+.nf-form h3{margin:0 0 4px}.nf-form .s{margin:0 0 12px;color:#6b6478;font-size:.92em;word-break:keep-all}
+.nf-form input,.nf-form textarea{display:block;width:100%;box-sizing:border-box;border:1.5px solid #e2dccf;border-radius:12px;padding:12px;font:inherit;font-size:1em;margin-bottom:10px;background:#fdfcf9}
+.nf-form textarea{min-height:90px;resize:vertical}
+.nf-btns{display:flex;gap:8px;flex-wrap:wrap}.nf-btns button,.nf-btns a{flex:1 1 180px;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+.nf-btns button{background:#d9a441;color:#1C1731}.nf-btns a{background:#1C1731;color:#fff}
+.nf-note{font-size:.85em;color:#8a8494;margin:10px 0 0;word-break:keep-all}
+</style>
+<script>
+(function(){
+  var b=document.getElementById('nfSend'); if(!b) return;
+  b.addEventListener('click', async function(){
+    var g=function(id){return document.getElementById(id).value.trim();};
+    if(!g('nfName')){ alert('이름을 적어 주세요'); document.getElementById('nfName').focus(); return; }
+    var t='[온라인 새가족 등록]\n이름: '+g('nfName')+(g('nfPhone')?'\n연락처: '+g('nfPhone'):'')+(g('nfWhen')?'\n방문일: '+g('nfWhen'):'')+(g('nfWith')?'\n함께 오는 가족: '+g('nfWith'):'')+(g('nfMsg')?'\n하고 싶은 말: '+g('nfMsg'):'');
+    try{ await navigator.clipboard.writeText(t); }catch(e){ prompt('아래 내용을 복사해 주세요', t); }
+    b.textContent='복사했어요! 채팅창에 붙여 넣어 보내 주세요';
+    setTimeout(function(){ location.href='https://pf.kakao.com/_nlwxmj/chat'; }, 900);
+  });
+})();
+</script>
 <section class="block alt" id="visit"><div class="wrap">
   <p class="sec-label">오시는 길</p><h2 class="sec-title" style="margin-bottom:20px">천안시 서북구 백석3로 131, 6층</h2>
   <div class="visit">
