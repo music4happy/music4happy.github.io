@@ -65,3 +65,13 @@
     hero.after(a);
   }
 })();
+
+/* 예수님 소개 메뉴 링크 (모든 페이지 공통) */
+(function () {
+  var ul = document.querySelector('.gnb ul');
+  if (!ul || ul.querySelector('a[href="/jesus.html"]')) return;
+  var li = document.createElement('li');
+  li.innerHTML = '<a href="/jesus.html">예수님 소개<small>Meet Jesus</small></a>';
+  var about = ul.querySelector('a[href="/about.html"]');
+  if (about) about.parentNode.after(li); else ul.insertBefore(li, ul.firstChild);
+})();
