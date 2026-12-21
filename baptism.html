@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>온라인 세례교육 | 착한이웃교회</title>
+<title>세례자교육 | 착한이웃교회</title>
 <meta name="description" content="착한이웃교회 온라인 세례교육. 기독교대한감리회 신앙을 기준으로 2분 영상 10편을 보고, 마지막 문제에서 80점 이상이면 이수합니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="착한이웃교회">
@@ -56,6 +56,8 @@ section { padding:34px 0; }
 #viewer { scroll-margin-top:70px; }
 .ep-card { background:#fff; border:1px solid var(--line); border-radius:20px; overflow:hidden; box-shadow:0 10px 30px rgba(28,23,49,.07); }
 .video { position:relative; aspect-ratio:16/9; background:var(--night); }
+.video.v916 { aspect-ratio:auto; display:flex; justify-content:center; background:#0F0B24; }
+.video.v916 video { display:block; width:100%; max-width:420px; max-height:78vh; aspect-ratio:9/16; background:#000; }
 .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
 .video .ready { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; padding:20px; }
 .video .ready b { color:var(--gold); font-size:15px; letter-spacing:.2em; }
@@ -118,6 +120,10 @@ footer .motto { color:var(--gold); font-weight:700; margin-top:8px; }
 .confess textarea{width:100%;min-height:130px;font:inherit;font-size:18px;padding:12px;border:1.5px solid #E5DFD0;border-radius:12px;box-sizing:border-box;line-height:1.6}
 .confess .hint{font-size:15px;color:#6B6578;margin:6px 0 14px}
 .cert .myc{font-family:'Noto Serif KR',serif;background:#FBF6EA;border-radius:12px;padding:12px 14px;margin:12px 0;white-space:pre-wrap;text-align:left}
+.epq{margin-top:22px;border-top:2px dashed #E5DFD0;padding-top:18px}
+.epq .eqh{font-weight:900;font-size:19px;color:#B8862B;margin-bottom:10px}
+.epq .q input:disabled+span{opacity:.85}
+#qList{display:none}
 </style>
 </head>
 <body>
@@ -125,9 +131,9 @@ footer .motto { color:var(--gold); font-weight:700; margin-top:8px; }
 
 <header class="hero">
   <p class="lab">착한이웃교회</p>
-  <h1>온라인<br>세례교육</h1>
+  <h1>세례자교육</h1>
   <p class="sub">기독교대한감리회 신앙을 기준으로, 요즘 우리가 실제로 묻는 질문에서 시작합니다. 2분 영상 10편을 보고, 문제를 풀고, 예수님을 나의 구주로 고백하는 데까지 함께 걸어갑니다.</p>
-  <div class="chips"><span>영상 10편 · 1편 2분</span><span>문제 20개</span><span>나의 신앙 고백</span></div>
+  <div class="chips"><span>영상 10편 · 1편 2분 이내</span><span>문제 20개</span><span>나의 신앙 고백</span></div>
 </header>
 
 <div class="progress"><div class="wrap">
@@ -141,8 +147,8 @@ footer .motto { color:var(--gold); font-weight:700; margin-top:8px; }
       <strong>이렇게 진행해요</strong>
       <ol>
         <li>1화부터 차례로 영상을 봅니다. 영상 아래 핵심 정리도 읽어 주세요.</li>
-        <li>다 보시면 <b>“다음 화 ›”</b>를 누르세요. 시청 완료로 표시되고 다음 화가 열립니다.</li>
-        <li>10화까지 마치면 마지막 문제 20개를 풉니다. 한 문제 5점, <b>80점 이상이면 이수</b>입니다.</li>
+        <li>영상 아래 <b>확인 문제 2개</b>를 풀고 “정답 확인하기”를 누르세요. 설명을 읽은 뒤 “다음 화 ›”로 넘어갑니다.</li>
+        <li>10화까지 마치면 이름을 적고 결과를 봅니다. 20문제 중 <b>80점 이상이면</b> 마지막 단계로 갑니다.</li>
         <li>80점을 넘기면 <b>“나의 신앙 고백”</b>을 적습니다. 고백을 마치면 이수증이 나옵니다.</li>
         <li>이수증의 “목사님께 보내기”를 눌러 주세요. 세례식 전에 목사님이 직접 만나 고백을 들으십니다.</li>
       </ol>
@@ -162,6 +168,7 @@ footer .motto { color:var(--gold); font-weight:700; margin-top:8px; }
         <div class="verse" id="epVerse"></div>
         <ul class="points" id="epPoints"></ul>
         <div class="think" id="epThink"></div>
+        <div class="epq" id="epQuiz"></div>
         <div class="nav-btns">
           <button class="btn btn-line" id="btnPrev" type="button">‹ 이전</button>
           <button class="btn btn-main" id="btnNext" type="button">다음 화 ›</button>
@@ -176,12 +183,12 @@ footer .motto { color:var(--gold); font-weight:700; margin-top:8px; }
   <div class="wrap">
     <p class="sec-label">마지막 단계</p>
     <h2 class="sec-title">문제 풀기와 나의 신앙 고백</h2>
-    <div class="lock" id="quizLock">10화까지 모두 보시면 문제가 열립니다.<br><span id="lockLeft"></span></div>
+    <div class="lock" id="quizLock">10화까지 확인 문제를 모두 마치면 결과를 볼 수 있습니다.<br><span id="lockLeft"></span></div>
     <form id="quizForm" hidden novalidate>
-      <p>문제는 20개, 한 문제 5점입니다. 80점을 넘기면 마지막으로 “나의 신앙 고백”을 적습니다. 틀려도 다시 풀 수 있어요.</p>
+      <p>각 화의 확인 문제 20개(한 문제 5점)로 점수를 냅니다. 80점을 넘기면 마지막으로 “나의 신앙 고백”을 적습니다.</p>
       <div class="field"><label for="uName">이름</label><input id="uName" maxlength="30" autocomplete="name" placeholder="세례 받으실 분 성함"></div>
       <div id="qList"></div>
-      <button class="btn btn-gold" type="submit" style="width:100%;font-size:19px">제출하고 점수 보기</button>
+      <button class="btn btn-gold" type="submit" style="width:100%;font-size:19px">결과 보기</button>
     </form>
     <div class="result" id="result"></div>
   </div>
@@ -198,7 +205,7 @@ footer .motto { color:var(--gold); font-weight:700; margin-top:8px; }
 <script>
 (function () {
   /* ============ 영상이 올라오면 여기에 유튜브 영상 ID를 넣습니다 ============ */
-  var VIDEOS = ['', '', '', '', '', '', '', '', '', ''];   // 1화 ~ 10화 (예: 'p5HdtZKMVMA')
+  var VIDEOS = ['bap01','bap02','bap03','bap04','bap05','bap06','bap07','bap08','bap09','bap10'];   // 1화 ~ 10화 (예: 'p5HdtZKMVMA')
   var PLAYLIST = '';                                       // 재생목록 ID (예: 'PLxxxx')
   var PASS = 80;
   /* ======================================================================= */
@@ -284,7 +291,7 @@ footer .motto { color:var(--gold); font-weight:700; margin-top:8px; }
       var li = document.createElement('li');
       if (done.indexOf(i) >= 0) li.className = 'done';
       if (i === cur) li.className += ' cur';
-      li.innerHTML = '<button type="button"><span class="n">' + (done.indexOf(i) >= 0 ? '✓' : (i + 1)) + '</span><span class="t">' + (i + 1) + '화 · ' + e.t + '<small>' + e.s + '</small></span><span class="st">' + (done.indexOf(i) >= 0 ? '시청 완료' : (VIDEOS[i] ? '2분' : '정리 읽기')) + '</span></button>';
+      li.innerHTML = '<button type="button"><span class="n">' + (done.indexOf(i) >= 0 ? '✓' : (i + 1)) + '</span><span class="t">' + (i + 1) + '화 · ' + e.t + '<small>' + e.s + '</small></span><span class="st">' + (done.indexOf(i) >= 0 ? '시청 완료' : (VIDEOS[i] ? '영상' : '정리 읽기')) + '</span></button>';
       li.querySelector('button').addEventListener('click', function () { show(i, true); });
       ul.appendChild(li);
     });
@@ -301,7 +308,10 @@ footer .motto { color:var(--gold); font-weight:700; margin-top:8px; }
   function show(i, scroll) {
     cur = i; var e = EP[i];
     var vid = VIDEOS[i];
-    $('video').innerHTML = vid
+    $('video').className = 'video' + (vid && vid.indexOf('bap') === 0 ? ' v916' : '');
+    $('video').innerHTML = (vid && vid.indexOf('bap') === 0)
+      ? '<video src="/baptism/' + vid + '.mp4" controls playsinline preload="metadata" poster="/baptism/bap-poster.jpg" title="' + (i + 1) + '화 ' + e.t + '"></video>'
+      : vid
       ? '<iframe src="https://www.youtube.com/embed/' + vid + '?rel=0&playsinline=1" title="' + (i + 1) + '화 ' + e.t + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'
       : '<div class="ready"><b>' + (i + 1) + '화</b><strong>' + e.t + '</strong><span>영상은 곧 올라옵니다. 아래 핵심 정리를 먼저 읽어 주세요.</span></div>';
     $('epNo').textContent = (i + 1) + '화 / 10화';
@@ -311,17 +321,28 @@ footer .motto { color:var(--gold); font-weight:700; margin-top:8px; }
     $('epPoints').innerHTML = e.p.map(function (p) { return '<li>' + p + '</li>'; }).join('');
     $('epThink').innerHTML = '<b>생각해 보기</b> · ' + e.q;
     $('btnPrev').disabled = i === 0;
-    $('btnNext').textContent = i === 9 ? '시청 완료 · 문제 풀러 가기 ›' : '다음 화 ›';
+    var qsNow = mountEpQuiz(i); var graded = done.indexOf(i) >= 0;
+    $('btnNext').textContent = graded ? (i === 9 ? '결과 확인하러 가기 ›' : '다음 화 ›') : '정답 확인하기';
     $('playlistLink').innerHTML = PLAYLIST ? '<a href="https://www.youtube.com/playlist?list=' + PLAYLIST + '" target="_blank" rel="noopener">유튜브에서 재생목록 전체 보기 ›</a>' : '';
     renderList();
+    var vEl = $('video').querySelector('video');
+    if (vEl) vEl.addEventListener('ended', function () { toast('영상 끝! 아래 확인 문제를 풀어 주세요.'); $('epQuiz').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     if (scroll) $('viewer').scrollIntoView({ behavior: 'smooth' });
   }
 
   $('btnPrev').addEventListener('click', function () { if (cur > 0) show(cur - 1, true); });
   $('btnNext').addEventListener('click', function () {
-    if (done.indexOf(cur) < 0) { done.push(cur); save(); }
-    if (cur < 9) { toast((cur + 1) + '화 시청 완료! ' + (cur + 2) + '화로 넘어갑니다.'); show(cur + 1, true); }
-    else { renderList(); if (done.length >= 10) { toast('10화까지 마치셨어요. 이제 문제를 풀어 보세요!'); $('quiz').scrollIntoView({ behavior: 'smooth' }); } else { var miss = []; for (var m = 0; m < 10; m++) if (done.indexOf(m) < 0) miss.push(m + 1); toast('아직 안 본 화: ' + miss.join(', ') + '화'); } }
+    var qs = []; Q.forEach(function (q, k) { if (q.e === cur + 1) qs.push(k); });
+    if (done.indexOf(cur) < 0) {
+      var miss = qs.filter(function (k) { return !document.querySelector('input[name="q' + k + '"]:checked'); });
+      if (miss.length) { toast('확인 문제를 모두 골라 주세요.'); $('epQuiz').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      qs.forEach(gradeBox); done.push(cur); save(); renderList();
+      $('btnNext').textContent = cur === 9 ? '결과 확인하러 가기 ›' : '다음 화 ›';
+      toast('설명을 읽어 보시고 ' + (cur === 9 ? '결과 확인으로' : '다음 화로') + ' 넘어가세요.');
+      return;
+    }
+    if (cur < 9) { show(cur + 1, true); }
+    else { renderList(); if (done.length >= 10) { $('quiz').scrollIntoView({ behavior: 'smooth' }); } else { var m2 = []; for (var m = 0; m < 10; m++) if (done.indexOf(m) < 0) m2.push(m + 1); toast('아직 마치지 않은 화: ' + m2.join(', ') + '화'); } }
   });
 
   /* 문제 */
@@ -335,6 +356,26 @@ footer .motto { color:var(--gold); font-weight:700; margin-top:8px; }
         '<div class="exp"></div></div>';
     });
     $('qList').innerHTML = html;
+    var sv = {}; try { sv = JSON.parse(localStorage.getItem('gn_bap_ans') || '{}'); } catch (e) {}
+    Object.keys(sv).forEach(function (k) { var inp = document.querySelector('input[name="q' + k + '"][value="' + sv[k] + '"]'); if (inp) inp.checked = true; });
+    document.querySelectorAll('#qList input[type=radio]').forEach(function (inp) { inp.addEventListener('change', function () { var s = {}; try { s = JSON.parse(localStorage.getItem('gn_bap_ans') || '{}'); } catch (e) {} s[inp.name.slice(1)] = inp.value; try { localStorage.setItem('gn_bap_ans', JSON.stringify(s)); } catch (e) {} }); });
+    Q.forEach(function (q, i) { if (done.indexOf(q.e - 1) >= 0 && sv[i] != null) gradeBox(i); });
+  }
+  function gradeBox(i) {
+    var q = Q[i], box = document.querySelector('.q[data-i="' + i + '"]'), sel = document.querySelector('input[name="q' + i + '"]:checked');
+    if (!box || !sel) return;
+    box.querySelectorAll('label').forEach(function (l) { l.classList.remove('right', 'wrong'); var inp = l.querySelector('input'); inp.disabled = true; if (+inp.value === 0) l.classList.add('right'); });
+    if (+sel.value !== 0) sel.parentNode.classList.add('wrong');
+    box.querySelector('.exp').innerHTML = (+sel.value === 0 ? '<b style="color:#2F9E6A">맞았습니다.</b> ' : '<b style="color:#D2483F">정답을 확인하세요.</b> ') + q.x;
+    box.classList.add('show');
+  }
+  function mountEpQuiz(i) {
+    var hold = $('qList'), box = $('epQuiz');
+    while (box.querySelector('.q')) hold.appendChild(box.querySelector('.q'));
+    var qs = []; Q.forEach(function (q, k) { if (q.e === i + 1) qs.push(k); });
+    box.innerHTML = '<p class="eqh">' + (i + 1) + '화 확인 문제</p>';
+    qs.forEach(function (k) { box.appendChild(document.querySelector('.q[data-i="' + k + '"]')); });
+    return qs;
   }
   buildQuiz();
 
@@ -394,7 +435,7 @@ footer .motto { color:var(--gold); font-weight:700; margin-top:8px; }
     } else {
       r.className = 'result on fail';
       r.innerHTML = '<p class="score" style="color:#D2483F">' + score + '점</p><p>' + PASS + '점 이상이면 이수합니다. 틀린 문제의 설명을 읽고, 아래 화를 한 번 더 보신 뒤 다시 풀어 주세요.</p><p><b>다시 볼 화: ' + wrongEp.sort(function (a, b) { return a - b; }).map(function (n) { return n + '화'; }).join(', ') + '</b></p><div class="btns"><button class="btn btn-gold" id="btnRetry" type="button">문제 다시 풀기</button></div>';
-      $('btnRetry').addEventListener('click', function () { buildQuiz(); r.className = 'result'; r.innerHTML = ''; $('quiz').scrollIntoView({ behavior: 'smooth' }); });
+      $('btnRetry').addEventListener('click', function () { var s = {}; try { s = JSON.parse(localStorage.getItem('gn_bap_ans') || '{}'); } catch (e) {} Q.forEach(function (q, k) { if (s[k] != null && +s[k] !== 0) delete s[k]; }); try { localStorage.setItem('gn_bap_ans', JSON.stringify(s)); } catch (e) {} var eps = wrongEp.slice(); done = done.filter(function (d) { return eps.indexOf(d + 1) < 0; }); save(); buildQuiz(); r.className = 'result'; r.innerHTML = ''; show(Math.min.apply(null, eps) - 1, true); });
     }
     r.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
