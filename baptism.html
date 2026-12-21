@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>온라인 세례교육 | 착한이웃교회</title>
+<meta name="description" content="착한이웃교회 온라인 세례교육. 기독교대한감리회 신앙을 기준으로 2분 영상 10편을 보고, 마지막 문제에서 80점 이상이면 이수합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="착한이웃교회">
+<meta property="og:title" content="착한이웃교회 · 온라인 세례교육">
+<meta property="og:description" content="2분 영상 10편 + 마지막 문제 풀기 · 80점 이상 이수">
+<meta property="og:image" content="https://music4happy.github.io/img/og-home.jpg">
+<meta property="og:url" content="https://music4happy.github.io/baptism.html">
+<link rel="canonical" href="https://music4happy.github.io/baptism.html">
+<meta name="theme-color" content="#1C1731">
+<link rel="icon" type="image/png" href="/img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root { --night:#1C1731; --gold:#E2B95C; --gold2:#B8862B; --cream:#FBF7EF; --line:#E9E1D2; --ink:#221E2E; --muted:#6B6578; --ok:#2F9E6A; --no:#D2483F; }
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+body { margin:0; font-family:'Noto Sans KR',sans-serif; font-size:18px; line-height:1.75; color:var(--ink); background:var(--cream); word-break:keep-all; }
+a { color:inherit; }
+.wrap { max-width:720px; margin:0 auto; padding:0 20px; }
+.home { position:fixed; top:14px; right:14px; z-index:30; display:flex; align-items:center; gap:6px; padding:8px 14px; border-radius:999px; background:rgba(28,23,49,.88); color:#fff; text-decoration:none; font-size:15px; font-weight:700; }
+.home svg { width:18px; height:18px; }
+header.hero { background:radial-gradient(120% 90% at 50% 0%, #3a2f63 0%, var(--night) 62%); color:#fff; text-align:center; padding:74px 20px 44px; }
+.hero .lab { color:var(--gold); letter-spacing:.3em; font-weight:700; font-size:15px; margin:0 0 10px; }
+.hero h1 { font-family:'Noto Serif KR',serif; font-size:40px; line-height:1.3; margin:0 0 14px; }
+.hero p.sub { margin:0 auto; max-width:30em; color:#E7E2F3; font-size:17px; }
+.hero .chips { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:20px; }
+.hero .chips span { border:1px solid rgba(226,185,92,.55); color:#F3DFA9; border-radius:999px; padding:5px 14px; font-size:15px; }
+.progress { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:20; }
+.progress .wrap { padding-top:12px; padding-bottom:12px; padding-right:96px; }
+.bar { height:10px; background:#EFE8DA; border-radius:99px; overflow:hidden; }
+.bar i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--gold2),var(--gold)); transition:width .4s; }
+.progress p { margin:6px 0 0; font-size:15px; color:var(--muted); display:flex; justify-content:space-between; }
+section { padding:34px 0; }
+.sec-label { color:var(--gold2); font-weight:700; font-size:15px; letter-spacing:.08em; margin:0 0 6px; }
+.sec-title { font-family:'Noto Serif KR',serif; font-size:27px; line-height:1.4; margin:0 0 14px; }
+.how { background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 20px; }
+.how ol { margin:6px 0 0; padding-left:22px; }
+.how li { margin:4px 0; }
+.eps { list-style:none; margin:16px 0 0; padding:0; display:grid; gap:10px; }
+.eps button { width:100%; display:flex; align-items:center; gap:14px; text-align:left; background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 16px; font:inherit; color:inherit; cursor:pointer; }
+.eps button:hover { border-color:var(--gold); }
+.eps .n { flex:0 0 44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--night); color:var(--gold); font-weight:700; font-size:18px; }
+.eps .t { flex:1; font-weight:700; line-height:1.45; }
+.eps .t small { display:block; font-weight:400; color:var(--muted); font-size:15px; }
+.eps .st { font-size:14px; color:var(--muted); white-space:nowrap; }
+.eps li.done .n { background:var(--ok); color:#fff; }
+.eps li.done .st { color:var(--ok); font-weight:700; }
+.eps li.cur button { border:2px solid var(--gold2); }
+#viewer { scroll-margin-top:70px; }
+.ep-card { background:#fff; border:1px solid var(--line); border-radius:20px; overflow:hidden; box-shadow:0 10px 30px rgba(28,23,49,.07); }
+.video { position:relative; aspect-ratio:16/9; background:var(--night); }
+.video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.video .ready { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; padding:20px; }
+.video .ready b { color:var(--gold); font-size:15px; letter-spacing:.2em; }
+.video .ready strong { font-family:'Noto Serif KR',serif; font-size:24px; line-height:1.4; margin:8px 0; }
+.video .ready span { font-size:15px; color:#CFC8E3; }
+.ep-body { padding:20px 20px 24px; }
+.ep-no { color:var(--gold2); font-weight:700; font-size:15px; margin:0; }
+.ep-title { font-family:'Noto Serif KR',serif; font-size:25px; line-height:1.4; margin:4px 0 4px; }
+.ep-sub { color:var(--muted); margin:0 0 14px; }
+.verse { background:var(--cream); border-left:4px solid var(--gold); border-radius:10px; padding:14px 16px; font-family:'Noto Serif KR',serif; font-size:18px; }
+.verse small { display:block; margin-top:6px; font-family:'Noto Sans KR',sans-serif; color:var(--gold2); font-weight:700; font-size:15px; }
+.points { margin:16px 0 0; padding:0; list-style:none; }
+.points li { position:relative; padding:0 0 10px 30px; }
+.points li::before { content:'✓'; position:absolute; left:0; top:0; color:var(--gold2); font-weight:700; }
+.think { margin-top:8px; background:#F3EFFA; border-radius:12px; padding:12px 16px; font-size:17px; }
+.think b { color:#5a3fa0; }
+.nav-btns { display:flex; gap:10px; margin-top:18px; }
+.btn { appearance:none; border:0; border-radius:14px; padding:15px 18px; font:inherit; font-weight:700; cursor:pointer; text-align:center; text-decoration:none; display:inline-block; }
+.btn-main { background:var(--night); color:#fff; flex:1; }
+.btn-gold { background:var(--gold); color:var(--night); }
+.btn-line { background:#fff; color:var(--ink); border:1px solid var(--line); }
+.btn:disabled { opacity:.45; cursor:default; }
+.playlist { margin-top:12px; text-align:center; font-size:15px; }
+.playlist a { color:var(--gold2); font-weight:700; }
+#quiz { scroll-margin-top:70px; }
+.lock { background:#fff; border:1px dashed var(--gold2); border-radius:16px; padding:18px; text-align:center; color:var(--muted); }
+.q { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin:12px 0; }
+.q h3 { font-size:18px; margin:0 0 10px; line-height:1.55; }
+.q h3 em { font-style:normal; color:var(--gold2); margin-right:6px; }
+.q label { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:1px solid var(--line); border-radius:12px; margin:7px 0; cursor:pointer; font-size:17px; line-height:1.5; }
+.q input { margin-top:5px; transform:scale(1.25); accent-color:var(--night); }
+.q label.right { border-color:var(--ok); background:#EAF7F0; }
+.q label.wrong { border-color:var(--no); background:#FCEDEC; }
+.q .exp { display:none; margin-top:8px; font-size:16px; background:var(--cream); border-radius:10px; padding:10px 12px; }
+.q.show .exp { display:block; }
+.field { margin:16px 0; }
+.field label { display:block; font-weight:700; margin-bottom:6px; }
+.field input { width:100%; font:inherit; padding:13px 14px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+.result { display:none; border-radius:20px; padding:22px 20px; margin-top:18px; text-align:center; }
+.result.on { display:block; }
+.result.fail { background:#fff; border:2px solid var(--no); }
+.result .score { font-size:46px; font-weight:700; font-family:'Noto Serif KR',serif; }
+.cert { background:linear-gradient(180deg,#fff 0%,#FFF9EA 100%); border:3px double var(--gold2); color:var(--ink); }
+.cert .seal { width:74px; height:74px; margin:0 auto 6px; border-radius:50%; background:var(--night); color:var(--gold); display:grid; place-items:center; font-family:'Noto Serif KR',serif; font-weight:700; font-size:15px; line-height:1.2; }
+.cert h3 { font-family:'Noto Serif KR',serif; font-size:26px; margin:6px 0; }
+.cert .who { font-size:22px; font-weight:700; margin:10px 0 2px; }
+.cert p { margin:4px 0; }
+.result .btns { display:grid; gap:10px; margin-top:16px; }
+.toast { position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px); background:var(--night); color:#fff; padding:12px 20px; border-radius:999px; font-size:16px; opacity:0; transition:.3s; z-index:50; pointer-events:none; max-width:90vw; text-align:center; }
+.toast.on { opacity:1; transform:translateX(-50%) translateY(0); }
+footer { background:var(--night); color:#CFC8E3; text-align:center; padding:30px 20px 40px; font-size:15px; line-height:1.8; }
+footer strong { color:#fff; font-size:17px; }
+footer .motto { color:var(--gold); font-weight:700; margin-top:8px; }
+</style>
+</head>
+<body>
+<a class="home" href="/" aria-label="착한이웃교회 홈으로"><svg viewBox="0 0 24 24" fill="none" stroke="#E2B95C" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</a>
+
+<header class="hero">
+  <p class="lab">착한이웃교회</p>
+  <h1>온라인<br>세례교육</h1>
+  <p class="sub">기독교대한감리회 신앙을 기준으로, 요즘 우리가 실제로 묻는 질문에서 시작합니다. 2분 영상 10편을 보고 마지막 문제를 풀면 이수합니다.</p>
+  <div class="chips"><span>영상 10편 · 1편 2분</span><span>문제 20개</span><span>80점 이상 이수</span></div>
+</header>
+
+<div class="progress"><div class="wrap">
+  <div class="bar"><i id="barFill"></i></div>
+  <p><span id="progText">0 / 10편 시청</span><span id="progQuiz">문제 풀기 전</span></p>
+</div></div>
+
+<section>
+  <div class="wrap">
+    <div class="how">
+      <strong>이렇게 진행해요</strong>
+      <ol>
+        <li>1화부터 차례로 영상을 봅니다. 영상 아래 핵심 정리도 읽어 주세요.</li>
+        <li>다 보시면 <b>“다음 화 ›”</b>를 누르세요. 시청 완료로 표시되고 다음 화가 열립니다.</li>
+        <li>10화까지 마치면 마지막 문제 20개를 풉니다. 한 문제 5점, <b>80점 이상이면 이수</b>입니다.</li>
+        <li>이수증이 나오면 “목사님께 결과 보내기”를 눌러 주세요.</li>
+      </ol>
+    </div>
+    <ul class="eps" id="eps"></ul>
+  </div>
+</section>
+
+<section id="viewer">
+  <div class="wrap">
+    <div class="ep-card">
+      <div class="video" id="video"></div>
+      <div class="ep-body">
+        <p class="ep-no" id="epNo"></p>
+        <h2 class="ep-title" id="epTitle"></h2>
+        <p class="ep-sub" id="epSub"></p>
+        <div class="verse" id="epVerse"></div>
+        <ul class="points" id="epPoints"></ul>
+        <div class="think" id="epThink"></div>
+        <div class="nav-btns">
+          <button class="btn btn-line" id="btnPrev" type="button">‹ 이전</button>
+          <button class="btn btn-main" id="btnNext" type="button">다음 화 ›</button>
+        </div>
+        <p class="playlist" id="playlistLink"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <p class="sec-label">마지막 단계</p>
+    <h2 class="sec-title">세례교육 문제 풀기</h2>
+    <div class="lock" id="quizLock">10화까지 모두 보시면 문제가 열립니다.<br><span id="lockLeft"></span></div>
+    <form id="quizForm" hidden novalidate>
+      <p>문제는 20개, 한 문제 5점입니다. 80점 이상이면 이수합니다. 틀려도 다시 풀 수 있어요.</p>
+      <div class="field"><label for="uName">이름</label><input id="uName" maxlength="30" autocomplete="name" placeholder="세례 받으실 분 성함"></div>
+      <div id="qList"></div>
+      <button class="btn btn-gold" type="submit" style="width:100%;font-size:19px">제출하고 점수 보기</button>
+    </form>
+    <div class="result" id="result"></div>
+  </div>
+</section>
+
+<footer>
+  <strong>착한이웃교회</strong><br>
+  기독교대한감리회 · 담임목사 정 진<br>
+  천안시 서북구 백석3로 131, 6층 · <a href="tel:0414171225">041-417-1225</a>
+  <p class="motto">Love God, Love People!</p>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  /* ============ 영상이 올라오면 여기에 유튜브 영상 ID를 넣습니다 ============ */
+  var VIDEOS = ['', '', '', '', '', '', '', '', '', ''];   // 1화 ~ 10화 (예: 'p5HdtZKMVMA')
+  var PLAYLIST = '';                                       // 재생목록 ID (예: 'PLxxxx')
+  var PASS = 80;
+  /* ======================================================================= */
+
+  var EP = [
+    { t:'교회만 다니면 되지, 꼭 세례를 받아야 하나요?', s:'세례, 예수님의 가족이 되는 공식 고백',
+      v:['그러므로 너희는 가서 모든 민족을 제자로 삼아 아버지와 아들과 성령의 이름으로 세례를 베풀고','마태복음 28장 19절'],
+      p:['세례는 예수님이 직접 명하신 일입니다. 교회가 만든 절차가 아닙니다.','세례는 하나님과 교회 앞에서 “나는 예수님을 따르겠습니다” 하고 고백하는 자리입니다.','감리교회는 예수님이 정하신 두 성례, 세례와 성찬을 지킵니다.'],
+      q:'나는 왜 세례를 받기로 마음먹었나요?' },
+    { t:'과학의 시대에도 하나님을 믿을 수 있나요?', s:'세상을 지으시고 지금도 돌보시는 하나님',
+      v:['태초에 하나님이 천지를 창조하시니라','창세기 1장 1절'],
+      p:['성경은 세상이 우연이 아니라 하나님의 뜻으로 시작되었다고 말합니다.','과학은 세상이 “어떻게” 움직이는지 묻고, 신앙은 “누가, 왜” 지으셨는지 묻습니다. 둘은 서로 싸우지 않습니다.','감리회 교리적 선언 1조는 하나님을 “만물의 창조자시요 섭리자시며 온 인류의 아버지”로 고백합니다.'],
+      q:'요즘 하나님이 내 삶을 돌보신다고 느낀 순간이 있었나요?' },
+    { t:'나는 그렇게 나쁜 사람이 아닌데요?', s:'죄는 남과 비교한 점수가 아닙니다',
+      v:['모든 사람이 죄를 범하였으매 하나님의 영광에 이르지 못하더니','로마서 3장 23절'],
+      p:['죄는 법을 어긴 것만이 아니라, 하나님을 떠나 내 뜻대로 사는 상태입니다.','SNS 속 “괜찮아 보이는 나”와 하나님 앞에 선 나는 다를 수 있습니다.','내 죄를 아는 것은 절망이 아니라 구원의 시작입니다.'],
+      q:'남과 비교하지 않고 하나님 앞에서 나를 보면 무엇이 보이나요?' },
+    { t:'예수님은 좋은 선생님 정도 아닌가요?', s:'스승이요 모범이요 대속자요 구세주',
+      v:['하나님이 세상을 이처럼 사랑하사 독생자를 주셨으니 이는 그를 믿는 자마다 멸망하지 않고 영생을 얻게 하려 하심이라','요한복음 3장 16절'],
+      p:['감리회 교리적 선언 2조는 예수님을 “스승, 모범, 대속자, 구세주”로 고백합니다.','예수님은 좋은 말씀만 남기지 않으셨습니다. 우리가 아직 죄인 되었을 때 우리를 위해 십자가에서 죽으셨습니다(로마서 5장 8절).','그리고 사흘 만에 다시 살아나셔서 지금도 살아 계십니다.'],
+      q:'나에게 예수님은 지금 어떤 분인가요? 스승, 모범, 구세주 중에서 골라 말해 보세요.' },
+    { t:'착하게 살면 구원받는 것 아닌가요?', s:'구원은 점수가 아니라 선물입니다',
+      v:['너희는 그 은혜에 의하여 믿음으로 말미암아 구원을 받았으니 이것은 너희에게서 난 것이 아니요 하나님의 선물이라','에베소서 2장 8절'],
+      p:['구원은 착한 일의 점수로 사는 것이 아니라, 하나님의 은혜를 믿음으로 받는 선물입니다.','감리교회를 시작한 존 웨슬리는 이렇게 가르쳤습니다. 우리가 하나님을 찾기 전에 먼저 찾아오시는 은혜(선행은총), 믿음으로 의롭다 하심, 그리고 거듭남.','1738년 5월 24일 런던 올더스게이트 거리의 모임에서 웨슬리는 “마음이 이상하게 뜨거워지는” 경험을 했고, 그리스도만 의지한다는 확신을 얻었습니다.'],
+      q:'내가 하나님을 찾기 전에 하나님이 먼저 나를 찾아오셨던 순간이 있나요?' },
+    { t:'감정이 식으면 믿음도 식는 걸까요?', s:'늘 함께 계시는 성령님',
+      v:['내가 아버지께 구하겠으니 그가 또 다른 보혜사를 너희에게 주사 영원토록 너희와 함께 있게 하리니','요한복음 14장 16절'],
+      p:['감리회 교리적 선언 3조: 성신(성령)은 “우리와 같이 계시사 우리의 지도와 위안과 힘”이 되십니다.','믿음은 기분이 아니라, 함께 계시는 분을 신뢰하는 것입니다. 마음이 식은 날에도 성령님은 떠나지 않으십니다.','성령님은 우리를 날마다 하나님과 이웃을 더 사랑하는 사람으로 자라게 하십니다. 이것을 성화라고 합니다.'],
+      q:'믿음이 식었다고 느낄 때 나는 무엇을 하면 좋을까요?' },
+    { t:'성경, 너무 오래된 책 아닌가요?', s:'지금도 말씀하시는 하나님의 말씀',
+      v:['모든 성경은 하나님의 감동으로 된 것으로 교훈과 책망과 바르게 함과 의로 교육하기에 유익하니','디모데후서 3장 16절'],
+      p:['감리회 교리적 선언 5조: 구약과 신약의 하나님 말씀은 “신앙과 실행의 충분한 표준”입니다.','감리교회는 성경을 가장 먼저 두고, 교회의 전통과 이성과 경험으로 함께 살피며 읽습니다.','유튜브 영상은 하루에도 수십 개를 봅니다. 말씀은 하루 한 장부터 시작해 보세요. 교회 홈페이지의 「내 영혼의 말씀」이 도와 드립니다.'],
+      q:'하루 중 언제 말씀을 읽으면 꾸준히 할 수 있을까요?' },
+    { t:'세례와 성찬, 어떻게 하는 건가요?', s:'눈에 보이는 은혜의 표',
+      v:['그러므로 우리가 그의 죽으심과 합하여 세례를 받음으로 그와 함께 장사되었나니 이는 아버지의 영광으로 말미암아 그리스도를 죽은 자 가운데서 살리심과 같이 우리로 또한 새 생명 가운데서 행하게 하려 함이라','로마서 6장 4절'],
+      p:['세례는 그리스도와 함께 옛사람이 죽고 새 생명으로 사는 표입니다. 감리교회는 보통 물을 머리에 뿌리거나 부어 세례를 베풉니다.','어려서 유아세례를 받은 분은 자라서 입교를 통해 스스로 신앙을 고백합니다.','성찬은 “주의 죽으심을 그가 오실 때까지 전하는 것”입니다(고린도전서 11장 26절). 세례 받은 성도는 성찬에 함께 참여합니다.'],
+      q:'세례 받는 날, 하나님께 어떤 고백을 드리고 싶나요?' },
+    { t:'온라인 예배로도 충분하지 않나요?', s:'함께 모여 자라는 교회',
+      v:['그들이 사도의 가르침을 받아 서로 교제하고 떡을 떼며 오로지 기도하기를 힘쓰니라','사도행전 2장 42절'],
+      p:['감리회 교리적 선언 6조: 교회는 주 안에서 하나 된 사람들이 “예배와 봉사를 목적하여 단결한” 공동체입니다.','온라인 예배는 고마운 다리입니다. 그러나 함께 밥 먹고, 기도하고, 서로의 짐을 지는 일은 얼굴을 맞대야 할 수 있습니다. 웨슬리 때부터 감리교회는 작은 모임으로 서로 돌보며 자랐습니다.','1885년 부활절에 아펜젤러 선교사가 제물포에 도착했고, 1930년 한국 감리교회는 하나 되어 교리적 선언을 고백했습니다. 착한이웃교회도 그 감리교회의 한 가족입니다.'],
+      q:'교회에서 내가 함께 걷고 싶은 한 사람은 누구인가요?' },
+    { t:'세례 받은 뒤, 무엇이 달라지나요?', s:'Love God, Love People!',
+      v:['네 마음을 다하고 목숨을 다하고 뜻을 다하여 주 너의 하나님을 사랑하라 … 네 이웃을 네 자신 같이 사랑하라','마태복음 22장 37~39절'],
+      p:['착한이웃교회의 표어 “Love God, Love People!”은 이 말씀에서 왔습니다. 하나님을 사랑하고 이웃을 사랑하는 것이 세례 받은 사람의 삶입니다.','2027년 우리 교회는 “너희가 짐을 서로 지라”(갈라디아서 6장 2절) 말씀을 붙잡고 서로의 짐을 함께 집니다.','감리회 교리적 선언 8조는 “의의 최후 승리와 영생”을 고백합니다. 세례는 끝이 아니라 그 길의 첫걸음입니다. 이제 마지막 문제를 풀어 보세요.'],
+      q:'세례 받은 뒤 이번 달에 해 볼 “이웃 사랑” 한 가지는 무엇인가요?' }
+  ];
+
+  var Q = [
+    { e:1, q:'예수님은 어떤 이름으로 세례를 베풀라고 하셨나요?', a:['아버지와 아들과 성령의 이름으로','모세와 엘리야의 이름으로','교회의 이름으로','세례를 주는 목사님의 이름으로'], x:'마태복음 28장 19절, “아버지와 아들과 성령의 이름으로 세례를 베풀고.”' },
+    { e:1, q:'감리교회가 지키는 두 가지 성례는 무엇인가요?', a:['세례와 성찬','세례와 결혼','성찬과 안수','예배와 헌금'], x:'감리교회는 예수님이 정하신 두 성례, 세례와 성찬을 지킵니다.' },
+    { e:2, q:'감리회 교리적 선언 1조는 하나님을 어떻게 고백하나요?', a:['만물의 창조자시요 섭리자시며 온 인류의 아버지','여러 신 가운데 한 분','세상을 만드시고 멀리서 구경만 하시는 분','사람이 만들어 낸 생각'], x:'하나님은 세상을 지으시고(창조) 지금도 돌보시는(섭리) 분입니다.' },
+    { e:2, q:'창세기 1장 1절, “태초에 하나님이 ( )를 창조하시니라.” 빈칸에 알맞은 말은?', a:['천지','사람','교회','이스라엘'], x:'“태초에 하나님이 천지를 창조하시니라.”' },
+    { e:3, q:'로마서 3장 23절이 말하는 사람의 모습은 무엇인가요?', a:['모든 사람이 죄를 범하여 하나님의 영광에 이르지 못함','착한 사람에게는 죄가 없음','남보다 나쁘지 않으면 괜찮음','노력하면 스스로 죄를 없앨 수 있음'], x:'“모든 사람이 죄를 범하였으매 하나님의 영광에 이르지 못하더니.”' },
+    { e:3, q:'성경이 말하는 죄의 뜻과 가장 가까운 것은?', a:['하나님을 떠나 내 뜻대로 사는 것','법을 어기는 것만을 말함','남보다 성공하지 못한 것','어쩌다 한 실수일 뿐인 것'], x:'죄는 남과 비교한 점수가 아니라 하나님을 떠난 상태입니다.' },
+    { e:4, q:'감리회 교리적 선언 2조는 예수님을 무엇으로 고백하나요?', a:['스승, 모범, 대속자, 구세주','위대한 철학자일 뿐','천사 가운데 한 분','옛날 이야기 속 인물'], x:'“우리의 스승이 되시고 모범이 되시며 대속자가 되시고 구세주가 되시는 예수 그리스도.”' },
+    { e:4, q:'로마서 5장 8절에 따르면 하나님은 언제 우리를 향한 사랑을 확증하셨나요?', a:['우리가 아직 죄인 되었을 때 그리스도께서 우리를 위해 죽으심으로','우리가 착한 사람이 된 뒤에','우리가 교회에 오래 다닌 뒤에','우리가 헌금을 많이 드린 뒤에'], x:'“우리가 아직 죄인 되었을 때에 그리스도께서 우리를 위하여 죽으심으로 하나님께서 우리에 대한 자기의 사랑을 확증하셨느니라.”' },
+    { e:5, q:'에베소서 2장 8절에 따르면 우리는 어떻게 구원을 받나요?', a:['하나님의 은혜에 의하여 믿음으로, 하나님의 선물로','착한 일을 많이 해서 받은 점수로','교회에 다닌 기간만큼','헌금과 봉사의 양으로'], x:'“너희는 그 은혜에 의하여 믿음으로 말미암아 구원을 받았으니 … 하나님의 선물이라.”' },
+    { e:5, q:'우리가 하나님을 찾기 전에 하나님이 먼저 찾아오시는 은혜를 웨슬리는 무엇이라고 했나요?', a:['선행은총','행운','공로','보상'], x:'선행은총은 “먼저 찾아오는 은혜”라는 뜻입니다.' },
+    { e:5, q:'1738년 5월 24일 올더스게이트에서 존 웨슬리에게 일어난 일은?', a:['마음이 이상하게 뜨거워지며 그리스도만 의지한다는 확신을 얻었다','처음으로 미국에 건너갔다','성경을 영어로 처음 번역했다','큰 예배당을 지었다'], x:'웨슬리는 그날 “마음이 이상하게 뜨거워졌다”고 기록했습니다.' },
+    { e:6, q:'감리회 교리적 선언 3조는 성신(성령)을 어떻게 고백하나요?', a:['우리와 같이 계시사 우리의 지도와 위안과 힘이 되시는 분','특별한 사람에게만 가끔 오시는 분','감정이 좋을 때만 계시는 분','옛날 사도들에게만 계셨던 분'], x:'성령님은 늘 우리와 함께 계시며 지도하시고 위로하시고 힘을 주십니다.' },
+    { e:6, q:'“성화”의 뜻으로 가장 알맞은 것은?', a:['성령의 도우심으로 날마다 하나님과 이웃을 더 사랑하는 사람으로 자라가는 것','한 번 크게 감동받는 것','완벽한 사람만 교회에 올 수 있다는 것','혼자 수양해서 스스로 거룩해지는 것'], x:'성화는 하루아침이 아니라 날마다 사랑 안에서 자라가는 길입니다.' },
+    { e:7, q:'감리회 교리적 선언 5조는 성경을 무엇이라고 고백하나요?', a:['신앙과 실행의 충분한 표준','참고할 만한 옛 문학 작품','목회자만 읽는 책','시대가 지나 쓸모없어진 책'], x:'“구약과 신약에 있는 하나님의 말씀이 신앙과 실행의 충분한 표준이 됨을 믿으며.”' },
+    { e:7, q:'디모데후서 3장 16절은 성경이 어떻게 된 것이라고 말하나요?', a:['하나님의 감동으로 된 것','한 사람이 혼자 상상해서 쓴 것','교회 회의에서 새로 만든 것','오래된 전설을 모은 것'], x:'“모든 성경은 하나님의 감동으로 된 것으로 … 유익하니.”' },
+    { e:8, q:'로마서 6장 4절이 말하는 세례의 뜻은?', a:['그리스도와 함께 죽고 새 생명 가운데 행하는 것','몸을 깨끗이 씻는 것','이름을 새로 바꾸는 것','교회 회원증을 받는 것'], x:'세례는 옛사람이 그리스도와 함께 장사되고 새 생명으로 사는 표입니다.' },
+    { e:8, q:'고린도전서 11장 26절에 따르면 성찬은 무엇을 전하는 것인가요?', a:['주의 죽으심을 그가 오실 때까지','교회의 역사','좋은 음식을 나누는 기쁨','명절의 풍습'], x:'“주의 죽으심을 그가 오실 때까지 전하는 것이니라.”' },
+    { e:9, q:'사도행전 2장 42절, 초대교회 성도들이 힘쓴 일이 아닌 것은?', a:['각자 따로 집에서만 신앙생활하기','사도의 가르침 받기','서로 교제하고 떡을 떼기','기도하기'], x:'초대교회는 함께 가르침을 받고, 교제하고, 떡을 떼고, 기도했습니다.' },
+    { e:9, q:'한국 감리교회의 시작과 관계있는 것은?', a:['1885년 부활절, 아펜젤러 선교사가 제물포에 도착','1517년, 루터가 95개 조 반박문을 붙임','1945년, 광복','2000년, 새천년'], x:'1885년 부활절에 아펜젤러 선교사가 제물포(인천)에 도착했습니다.' },
+    { e:10, q:'착한이웃교회 표어 “Love God, Love People!”의 바탕이 되는 말씀은?', a:['하나님을 사랑하고 이웃을 네 자신 같이 사랑하라 (마태복음 22장 37~39절)','눈에는 눈, 이에는 이','먼저 너 자신을 사랑하라','일하기 싫거든 먹지도 말라'], x:'예수님이 가장 크다고 하신 두 계명, 하나님 사랑과 이웃 사랑입니다.' }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function toast(t) { var el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove('on'); }, 2600); }
+  var KEY = 'gn_bap_done', done = [];
+  try { done = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  var cur = 0;
+  for (var k = 0; k < 10; k++) { if (done.indexOf(k) < 0) { cur = k; break; } cur = 9; }
+
+  function renderList() {
+    var ul = $('eps'); ul.innerHTML = '';
+    EP.forEach(function (e, i) {
+      var li = document.createElement('li');
+      if (done.indexOf(i) >= 0) li.className = 'done';
+      if (i === cur) li.className += ' cur';
+      li.innerHTML = '<button type="button"><span class="n">' + (done.indexOf(i) >= 0 ? '✓' : (i + 1)) + '</span><span class="t">' + (i + 1) + '화 · ' + e.t + '<small>' + e.s + '</small></span><span class="st">' + (done.indexOf(i) >= 0 ? '시청 완료' : (VIDEOS[i] ? '2분' : '정리 읽기')) + '</span></button>';
+      li.querySelector('button').addEventListener('click', function () { show(i, true); });
+      ul.appendChild(li);
+    });
+    var n = done.length;
+    $('barFill').style.width = (n * 10) + '%';
+    $('progText').textContent = n + ' / 10편 시청';
+    var unlocked = n >= 10;
+    $('quizLock').hidden = unlocked; $('quizForm').hidden = !unlocked;
+    $('lockLeft').textContent = unlocked ? '' : '앞으로 ' + (10 - n) + '편 남았습니다.';
+    var best = null; try { best = localStorage.getItem('gn_bap_best'); } catch (e) {}
+    $('progQuiz').textContent = best ? '최고 ' + best + '점' + (+best >= PASS ? ' · 이수' : '') : (unlocked ? '문제 풀기 가능' : '문제 풀기 전');
+  }
+
+  function show(i, scroll) {
+    cur = i; var e = EP[i];
+    var vid = VIDEOS[i];
+    $('video').innerHTML = vid
+      ? '<iframe src="https://www.youtube.com/embed/' + vid + '?rel=0&playsinline=1" title="' + (i + 1) + '화 ' + e.t + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'
+      : '<div class="ready"><b>' + (i + 1) + '화</b><strong>' + e.t + '</strong><span>영상은 곧 올라옵니다. 아래 핵심 정리를 먼저 읽어 주세요.</span></div>';
+    $('epNo').textContent = (i + 1) + '화 / 10화';
+    $('epTitle').textContent = e.t;
+    $('epSub').textContent = e.s;
+    $('epVerse').innerHTML = '“' + e.v[0] + '”<small>' + e.v[1] + '</small>';
+    $('epPoints').innerHTML = e.p.map(function (p) { return '<li>' + p + '</li>'; }).join('');
+    $('epThink').innerHTML = '<b>생각해 보기</b> · ' + e.q;
+    $('btnPrev').disabled = i === 0;
+    $('btnNext').textContent = i === 9 ? '시청 완료 · 문제 풀러 가기 ›' : '다음 화 ›';
+    $('playlistLink').innerHTML = PLAYLIST ? '<a href="https://www.youtube.com/playlist?list=' + PLAYLIST + '" target="_blank" rel="noopener">유튜브에서 재생목록 전체 보기 ›</a>' : '';
+    renderList();
+    if (scroll) $('viewer').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  $('btnPrev').addEventListener('click', function () { if (cur > 0) show(cur - 1, true); });
+  $('btnNext').addEventListener('click', function () {
+    if (done.indexOf(cur) < 0) { done.push(cur); save(); }
+    if (cur < 9) { toast((cur + 1) + '화 시청 완료! ' + (cur + 2) + '화로 넘어갑니다.'); show(cur + 1, true); }
+    else { renderList(); if (done.length >= 10) { toast('10화까지 마치셨어요. 이제 문제를 풀어 보세요!'); $('quiz').scrollIntoView({ behavior: 'smooth' }); } else { var miss = []; for (var m = 0; m < 10; m++) if (done.indexOf(m) < 0) miss.push(m + 1); toast('아직 안 본 화: ' + miss.join(', ') + '화'); } }
+  });
+
+  /* 문제 */
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function buildQuiz() {
+    var html = '';
+    Q.forEach(function (q, i) {
+      var order = shuffle([0, 1, 2, 3]);
+      html += '<div class="q" data-i="' + i + '"><h3><em>' + (i + 1) + '.</em>' + q.q + '</h3>' +
+        order.map(function (o) { return '<label><input type="radio" name="q' + i + '" value="' + o + '"><span>' + q.a[o] + '</span></label>'; }).join('') +
+        '<div class="exp"></div></div>';
+    });
+    $('qList').innerHTML = html;
+  }
+  buildQuiz();
+
+  $('quizForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var name = $('uName').value.trim();
+    if (!name) { toast('이름을 적어 주세요.'); $('uName').focus(); return; }
+    var empty = [];
+    Q.forEach(function (q, i) { if (!document.querySelector('input[name="q' + i + '"]:checked')) empty.push(i + 1); });
+    if (empty.length) { toast('아직 고르지 않은 문제: ' + empty.join(', ') + '번'); return; }
+    var right = 0, wrongEp = [];
+    Q.forEach(function (q, i) {
+      var box = document.querySelector('.q[data-i="' + i + '"]');
+      var sel = document.querySelector('input[name="q' + i + '"]:checked');
+      box.querySelectorAll('label').forEach(function (l) { l.classList.remove('right', 'wrong'); var v = +l.querySelector('input').value; if (v === 0) l.classList.add('right'); });
+      if (+sel.value === 0) right++;
+      else { sel.parentNode.classList.add('wrong'); if (wrongEp.indexOf(q.e) < 0) wrongEp.push(q.e); }
+      box.querySelector('.exp').innerHTML = (+sel.value === 0 ? '<b style="color:#2F9E6A">맞았습니다.</b> ' : '<b style="color:#D2483F">다시 보세요.</b> ') + q.x + ' <span style="color:#6B6578">(' + q.e + '화)</span>';
+      box.classList.add('show');
+    });
+    var score = right * 5;
+    try { var b = +(localStorage.getItem('gn_bap_best') || 0); if (score > b) localStorage.setItem('gn_bap_best', score); } catch (e) {}
+    renderList();
+    var d = new Date(), ds = d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+    var r = $('result');
+    if (score >= PASS) {
+      var msg = '[착한이웃교회 온라인 세례교육 이수]\n이름: ' + name + '\n점수: ' + score + '점 (20문제 중 ' + right + '개)\n이수일: ' + ds;
+      r.className = 'result on cert';
+      r.innerHTML = '<div class="seal">착한<br>이웃</div><h3>온라인 세례교육 이수증</h3><p class="who">' + name.replace(/</g, '&lt;') + ' 님</p><p>위 성도는 착한이웃교회 온라인 세례교육 10편을 마치고<br>마지막 문제에서 <b>' + score + '점</b>을 받아 이수하였음을 확인합니다.</p><p style="margin-top:10px">' + ds + '<br><b>착한이웃교회 · 기독교대한감리회</b></p><p style="margin-top:12px;font-family:Noto Serif KR,serif">“그러므로 누구든지 그리스도 안에 있으면 새로운 피조물이라 이전 것은 지나갔으니 보라 새 것이 되었도다”<br><small style="color:#B8862B">고린도후서 5장 17절</small></p><div class="btns"><button class="btn btn-main" id="btnSend" type="button">목사님께 결과 보내기</button><button class="btn btn-line" id="btnCopy" type="button">결과 복사하기</button></div><p class="muted" style="font-size:15px;color:#6B6578;margin-top:10px">이 화면을 캡처해 두셔도 좋습니다. 세례식 날짜와 서약은 목사님께서 따로 안내해 주십니다.</p>';
+      $('btnSend').addEventListener('click', function () {
+        if (navigator.share) navigator.share({ title: '온라인 세례교육 이수', text: msg }).catch(function () {});
+        else copyText(msg);
+      });
+      $('btnCopy').addEventListener('click', function () { copyText(msg); });
+      toast('축하합니다! 온라인 세례교육을 이수하셨습니다.');
+    } else {
+      r.className = 'result on fail';
+      r.innerHTML = '<p class="score" style="color:#D2483F">' + score + '점</p><p>' + PASS + '점 이상이면 이수합니다. 틀린 문제의 설명을 읽고, 아래 화를 한 번 더 보신 뒤 다시 풀어 주세요.</p><p><b>다시 볼 화: ' + wrongEp.sort(function (a, b) { return a - b; }).map(function (n) { return n + '화'; }).join(', ') + '</b></p><div class="btns"><button class="btn btn-gold" id="btnRetry" type="button">문제 다시 풀기</button></div>';
+      $('btnRetry').addEventListener('click', function () { buildQuiz(); r.className = 'result'; r.innerHTML = ''; $('quiz').scrollIntoView({ behavior: 'smooth' }); });
+    }
+    r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { toast('복사했어요. 목사님 카톡에 붙여 넣어 주세요.'); }, function () { prompt('아래 내용을 복사해 주세요', t); });
+    else prompt('아래 내용을 복사해 주세요', t);
+  }
+
+  var hashEp = /^#ep(\d+)$/.exec(location.hash);
+  show(hashEp ? Math.min(9, Math.max(0, +hashEp[1] - 1)) : cur, !!hashEp);
+})();
+</script>
+</body>
+</html>
