@@ -9,7 +9,7 @@
 <label for="q">질문 한 가지</label><textarea id="q" placeholder="영상을 보고 궁금한 점을 한 가지 적어 주세요."></textarea>
 <label for="t">생각해 볼 것 한 가지</label><textarea id="t" placeholder="영상을 보고 나에게 적용해 볼 생각을 한 가지 적어 주세요."></textarea>
 <button class="big send" id="send">담임목사에게 보내기</button><div class="msg" id="sm"></div>
-<p class="note">보내기를 누르면 메일 앱이 열리고 내용이 채워집니다. 메일 앱에서 전송을 한 번 더 눌러야 전달됩니다.</p></div>
+<p class="note">보내기를 누르면 공유 창이 열립니다. 카카오톡을 선택해 담임목사님께 전송해 주세요. 공유 창이 열리지 않으면 내용이 복사되니, 카카오톡에서 붙여넣기 해 주세요.</p></div>
 <div class="card lock"><h2>2주차</h2><span class="tag">아직 열리지 않았습니다</span></div>
 <div class="card lock"><h2>3주차</h2><span class="tag">아직 열리지 않았습니다</span></div>
 <div class="card lock"><h2>4주차</h2><span class="tag">아직 열리지 않았습니다</span></div>
@@ -24,8 +24,8 @@ function show(){$('need').style.display='none';$('app').style.display='block';['
 function paint(){var a=ls(P+'_1_1')==='1',b=ls(P+'_1_2')==='1';$('d1').style.display=a?'block':'none';$('d2').style.display=b?'block':'none';var all=a&&b;$('star').style.display=all?'inline':'none';$('wd').style.display=all?'block':'none'}
 $('send').onclick=function(){var n=$('nm').value.trim(),q=$('q').value.trim(),t=$('t').value.trim();if(!n||!q||!t){$('sm').style.color='#D2483F';$('sm').textContent='이름, 질문, 생각해 볼 것을 모두 적어 주세요.';return}
  var body='[착한이웃교회 '+ROLE+' 보수교육 1주차]\n이름: '+n+'\n\n질문:\n'+q+'\n\n생각해 볼 것:\n'+t+'\n\n영상 시청: 1편 '+(ls(P+'_1_1')==='1'?'완료':'미완료')+' / 2편 '+(ls(P+'_1_2')==='1'?'완료':'미완료');
- $('sm').style.color='#2F9E6A';$('sm').textContent='메일 앱이 열립니다. 전송을 눌러 주세요.';
- location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(ROLE+' 보수교육 1주차 - '+n)+'&body='+encodeURIComponent(body)};
+ function copyFb(){var done=function(){$('sm').style.color='#2F9E6A';$('sm').textContent='내용이 복사되었습니다. 카카오톡을 열어 담임목사님께 붙여넣기 해 주세요.'};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(body).then(done,function(){ta()})}else ta();function ta(){var x=document.createElement('textarea');x.value=body;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(x);done()}}
+ if(navigator.share){navigator.share({title:ROLE+' 보수교육 1주차',text:body}).then(function(){$('sm').style.color='#2F9E6A';$('sm').textContent='공유 창에서 카카오톡을 선택해 전송해 주세요.'}).catch(function(e){if(e&&e.name==='AbortError')return;copyFb()})}else copyFb()};
 async function chk(pw){return (await sha(SALT+pw))===H}
 async function go(){if(await chk($('pw').value.trim())){ls=ls;try{sessionStorage.setItem(KEY,H)}catch(e){}$('md').classList.remove('on');show()}else $('er').textContent='비밀번호가 맞지 않습니다.'}
 $('open').onclick=function(){$('mt').textContent=ROLE+' 보수교육 비밀번호';$('md').classList.add('on');$('pw').focus()};
