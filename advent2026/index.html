@@ -270,6 +270,7 @@ a{color:inherit}
 .foot{margin:28px 16px 0;text-align:center;font-size:13px;color:var(--muted);line-height:1.7}
 .foot b{display:block;color:var(--deep);font-size:15px;margin-top:10px}
 .foot .small{font-size:11px;margin-top:14px}
+.foot .restore{display:block;margin:14px auto 4px;background:#fff6d8;border:1.5px solid #e2b95c;color:#7a5a12;font-weight:700;font-size:14px;border-radius:999px;padding:10px 18px}
 .foot .reset{background:none;border:0;color:#b9a8ca;font-size:11px;text-decoration:underline;margin-top:6px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--deep);color:#fff;padding:10px 16px;border-radius:20px;font-size:13.5px;transition:transform .3s;z-index:9;max-width:90%;text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0)}
@@ -401,6 +402,7 @@ a{color:inherit}
     우리는 기다리는 동안에도 하나님과 함께 있는 사람들입니다
     <b>착한이웃교회</b>LOVE GOD, LOVE PEOPLE!
     <div class="small">별을 칠한 기록(이름, 날짜)은 교회로 전달되고, 기다림 노트는 이 휴대폰에만 저장돼요.<br>성경 본문: 개역개정판 (대한성서공회)</div>
+    <button class="restore" id="restoreBtn">⭐ 별이 사라졌나요? 교회 기록으로 별 복구</button>
     <button class="reset" id="resetBtn">기록 초기화</button>
   </footer>
 </div>
@@ -804,6 +806,23 @@ $("shareBtn").onclick = async () => {
   const text = `[착한이웃 대림절 말씀선포 Day ${cur+1}]\n${d.decl}\n(${d.refFull})\n\n오늘 함께 다섯 번 선포해요!`;
   if (navigator.share) { try { await navigator.share({title:"2026 착한이웃 대림절 말씀선포", text, url}); } catch(e) {} }
   else { try { await navigator.clipboard.writeText(text + "\n" + url); toast("복사했어요. 카톡에 붙여넣어 나눠요"); } catch(e) { prompt("아래 내용을 복사해 나눠요", text + "\n" + url); } }
+};
+
+$("restoreBtn").onclick = async () => {
+  const nm = (prompt("별을 칠할 때 쓰던 이름을 그대로 적어 주세요", store.name || "") || "").trim();
+  if (!nm) return;
+  toast("교회 기록을 찾고 있어요…");
+  try {
+    const r = await fetch(RECORD_URL + "?restore=1&name=" + encodeURIComponent(nm), { credentials: "omit" });
+    const j = await r.json();
+    const days = (j && j.days) || [];
+    if (!days.length) { toast(nm + "님 이름으로 된 기록이 없어요. 이름을 확인해 주세요"); return; }
+    let added = 0;
+    days.forEach(k => { if (!DAYS.some(d => d.key === k)) return; if ((store.counts[k] || 0) < GOAL) { store.counts[k] = GOAL; added++; } store.sent[k] = 1; });
+    if (!store.name) store.name = nm;
+    save(); renderName(); renderDay();
+    toast(added ? "별 " + added + "개를 되찾았어요! (교회 기록 " + days.length + "일)" : "이미 별이 모두 채워져 있어요");
+  } catch (e) { toast("인터넷 연결을 확인하고 다시 눌러 주세요"); }
 };
 
 $("resetBtn").onclick = () => { if (confirm("이 휴대폰의 선포 기록과 별을 모두 지울까요?")) { store = {counts:{}, notes:{}}; save(); renderName(); renderDay(); toast("기록을 지웠어요"); } };
