@@ -3,29 +3,34 @@
 <div class="card" id="w1"><h2>1주차 <span class="star" id="star" style="display:none">★</span></h2><p class="done" id="wd" style="display:none">1주차 영상을 모두 시청했습니다.</p>
 <p class="vt">1편 · 섬기는 사람 집사</p><video class="vid" id="v1" controls playsinline preload="metadata" data-src="/bosu/deacon-1-1.mp4"></video><div class="done" id="d1" style="display:none">★ 시청 완료</div>
 <p class="vt">2편 · 성품과 섬김의 본</p><video class="vid" id="v2" controls playsinline preload="metadata" data-src="/bosu/deacon-1-2.mp4"></video><div class="done" id="d2" style="display:none">★ 시청 완료</div>
-<hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
-<h2 style="font-size:20px">영상을 보고 나누기</h2>
+</div>
+<div class="card" id="w2" style="display:none"><h2>2주차 <span class="star" id="star2" style="display:none">★</span></h2><p class="done" id="wd2" style="display:none">2주차 영상을 모두 시청했습니다.</p>
+<p class="vt">3편 · 교회 살림을 내 일로</p><video class="vid" id="v3" controls playsinline preload="metadata" data-src="/bosu/deacon-2-1.mp4"></video><div class="done" id="d3" style="display:none">★ 시청 완료</div>
+<p class="vt">4편 · 정직한 살림</p><video class="vid" id="v4" controls playsinline preload="metadata" data-src="/bosu/deacon-2-2.mp4"></video><div class="done" id="d4" style="display:none">★ 시청 완료</div></div>
+<div class="card lock" id="w2lock"><h2>2주차</h2><span class="tag">12월 27일(주일) 0시에 열립니다</span></div>
+<div class="card" id="share"><h2 style="font-size:20px">영상을 보고 나누기 <span id="wkl" style="font-size:15px;color:var(--ink-3,#777)"></span></h2>
 <label for="nm">이름</label><input type="text" id="nm" placeholder="이름을 적어 주세요" autocomplete="name">
 <label for="q">질문 한 가지</label><textarea id="q" placeholder="영상을 보고 궁금한 점을 한 가지 적어 주세요."></textarea>
 <label for="t">생각해 볼 것 한 가지</label><textarea id="t" placeholder="영상을 보고 나에게 적용해 볼 생각을 한 가지 적어 주세요."></textarea>
 <button class="big send" id="send">담임목사에게 보내기</button><div class="msg" id="sm"></div>
-<p class="note">보내기를 누르면 공유 창이 열립니다. 카카오톡을 선택해 담임목사님께 전송해 주세요. 공유 창이 열리지 않으면 내용이 복사되니, 카카오톡에서 붙여넣기 해 주세요.</p></div>
-<div class="card lock"><h2>2주차</h2><span class="tag">아직 열리지 않았습니다</span></div>
-<div class="card lock"><h2>3주차</h2><span class="tag">아직 열리지 않았습니다</span></div>
+<p class="note">보내기를 누르면 공유 창이 열립니다. 카카오톡을 선택해 담임목사님께 전송해 주세요. 공유 창이 열리지 않으면 내용이 복사되니, 카카오톡에서 붙여넣기 해 주세요.</p></div><div class="card lock"><h2>3주차</h2><span class="tag">아직 열리지 않았습니다</span></div>
 <div class="card lock"><h2>4주차</h2><span class="tag">아직 열리지 않았습니다</span></div>
 <p class="note"><a href="/bosu.html">‹ 보수교육으로</a></p></div>
 <div id="need" style="text-align:center;padding:30px 0"><p>비밀번호를 입력해야 볼 수 있습니다.</p><button class="big gold" id="open">비밀번호 입력</button><p class="note"><a href="/bosu.html">‹ 보수교육으로</a></p></div>
 </div></main><div class="modal" id="md"><div class="box"><b id="mt">비밀번호</b><input type="text" id="pw" inputmode="numeric" maxlength="8" autocomplete="off"><div class="err" id="er"></div><button class="big gold" id="ok" style="font-size:20px;padding:14px">확인</button><button class="big" id="cn" style="font-size:16px;padding:10px;margin-top:8px;background:#999">취소</button></div></div><script>async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 var H='2452bb8a057deda8d9af120b18289ae65b1153274d4ae63f9e855dc2f3e38c64',SALT='gn-bosu-deacon:',KEY='bosu_'+location.pathname,P='deacon',ROLE='집사',MAIL='wmelord@hanmail.net',$=function(i){return document.getElementById(i)};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var OPEN2=Date.parse('2026-12-27T00:00:00+09:00');function open2(){return Date.now()>=OPEN2}function fk(id){return P+'_'+(id!=='nm'&&open2()?'w2_':'')+id}
 function show(){$('need').style.display='none';$('app').style.display='block';['v1','v2'].forEach(function(id){var v=$(id);if(!v.src)v.src=v.dataset.src});
+ if(open2()){$('w2').style.display='block';$('w2lock').style.display='none';['v3','v4'].forEach(function(id){var v=$(id);if(!v.src)v.src=v.dataset.src})}else{var ms=OPEN2-Date.now();if(ms<864e5)setTimeout(function(){location.reload()},ms+1500)}
+ ['3','4'].forEach(function(n){$('v'+n).addEventListener('ended',function(){ls(P+'_2_'+n,'1');paint()})});
  ['1','2'].forEach(function(n){$('v'+n).addEventListener('ended',function(){ls(P+'_1_'+n,'1');paint()})});
- ['nm','q','t'].forEach(function(id){$(id).value=ls(P+'_'+id)||'';$(id).addEventListener('input',function(){ls(P+'_'+id,$(id).value)})});paint()}
-function paint(){var a=ls(P+'_1_1')==='1',b=ls(P+'_1_2')==='1';$('d1').style.display=a?'block':'none';$('d2').style.display=b?'block':'none';var all=a&&b;$('star').style.display=all?'inline':'none';$('wd').style.display=all?'block':'none'}
+ ['nm','q','t'].forEach(function(id){$(id).value=ls(fk(id))||'';$(id).addEventListener('input',function(){ls(fk(id),$(id).value)})});paint()}
+function paint(){var a=ls(P+'_1_1')==='1',b=ls(P+'_1_2')==='1';$('d1').style.display=a?'block':'none';$('d2').style.display=b?'block':'none';var all=a&&b;$('star').style.display=all?'inline':'none';$('wd').style.display=all?'block':'none';var c=ls(P+'_2_3')==='1',d=ls(P+'_2_4')==='1';$('d3').style.display=c?'block':'none';$('d4').style.display=d?'block':'none';var all2=c&&d;$('star2').style.display=all2?'inline':'none';$('wd2').style.display=all2?'block':'none';$('wkl').textContent=open2()?'(2주차)':'(1주차)'}
 $('send').onclick=function(){var n=$('nm').value.trim(),q=$('q').value.trim(),t=$('t').value.trim();if(!n||!q||!t){$('sm').style.color='#D2483F';$('sm').textContent='이름, 질문, 생각해 볼 것을 모두 적어 주세요.';return}
- var body='[착한이웃교회 '+ROLE+' 보수교육 1주차]\n이름: '+n+'\n\n질문:\n'+q+'\n\n생각해 볼 것:\n'+t+'\n\n영상 시청: 1편 '+(ls(P+'_1_1')==='1'?'완료':'미완료')+' / 2편 '+(ls(P+'_1_2')==='1'?'완료':'미완료');
+ var W2=open2(),WK=W2?2:1,st=function(k){return ls(k)==='1'?'완료':'미완료'};var body='[착한이웃교회 '+ROLE+' 보수교육 '+WK+'주차]\n이름: '+n+'\n\n질문:\n'+q+'\n\n생각해 볼 것:\n'+t+'\n\n영상 시청: '+(W2?'3편 '+st(P+'_2_3')+' / 4편 '+st(P+'_2_4')+' (1주차 1편 '+st(P+'_1_1')+' / 2편 '+st(P+'_1_2')+')':'1편 '+st(P+'_1_1')+' / 2편 '+st(P+'_1_2'));
  function copyFb(){var done=function(){$('sm').style.color='#2F9E6A';$('sm').textContent='내용이 복사되었습니다. 카카오톡을 열어 담임목사님께 붙여넣기 해 주세요.'};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(body).then(done,function(){ta()})}else ta();function ta(){var x=document.createElement('textarea');x.value=body;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(x);done()}}
- if(navigator.share){navigator.share({title:ROLE+' 보수교육 1주차',text:body}).then(function(){$('sm').style.color='#2F9E6A';$('sm').textContent='공유 창에서 카카오톡을 선택해 전송해 주세요.'}).catch(function(e){if(e&&e.name==='AbortError')return;copyFb()})}else copyFb()};
+ if(navigator.share){navigator.share({title:ROLE+' 보수교육 '+WK+'주차',text:body}).then(function(){$('sm').style.color='#2F9E6A';$('sm').textContent='공유 창에서 카카오톡을 선택해 전송해 주세요.'}).catch(function(e){if(e&&e.name==='AbortError')return;copyFb()})}else copyFb()};
 async function chk(pw){return (await sha(SALT+pw))===H}
 async function go(){if(await chk($('pw').value.trim())){ls=ls;try{sessionStorage.setItem(KEY,H)}catch(e){}$('md').classList.remove('on');show()}else $('er').textContent='비밀번호가 맞지 않습니다.'}
 $('open').onclick=function(){$('mt').textContent=ROLE+' 보수교육 비밀번호';$('md').classList.add('on');$('pw').focus()};
