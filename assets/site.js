@@ -66,6 +66,30 @@
   }
 })();
 
+/* 2027 호담완애 말씀선포 (2027.1.3 ~ 1.30): 메뉴 링크 + 홈 배너. 1/3 0시 오픈 전에는 '오픈 예정'으로 보입니다 */
+(function () {
+  var END = '2027-02-06';
+  var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+  if (today > END) return;
+  var before = today < '2027-01-03';
+  var ul = document.querySelector('.gnb ul');
+  if (ul && !ul.querySelector('a[href="/hodam2027/"]')) {
+    var li = document.createElement('li');
+    li.innerHTML = '<a href="/hodam2027/" style="color:#e5566b">호담완애 말씀선포<small>' + (before ? '1/3 0시 오픈' : 'Declare') + '</small></a>';
+    var after = ul.querySelector('a[href="/goodneighbor-after/"]');
+    if (after) after.parentNode.after(li); else ul.insertBefore(li, ul.firstChild);
+  }
+  var path = location.pathname;
+  var hero = document.querySelector('section.hero');
+  if ((path === '/' || path === '/index.html') && hero && !document.getElementById('hodamBanner')) {
+    var a = document.createElement('a');
+    a.id = 'hodamBanner'; a.href = '/hodam2027/';
+    a.setAttribute('style', 'display:flex;align-items:center;gap:14px;max-width:1080px;margin:16px auto 0;padding:16px 20px;border-radius:16px;background:#1b2347;color:#fff;text-decoration:none;box-sizing:border-box;width:calc(100% - 32px)');
+    a.innerHTML = '<span style="font-size:32px;color:#e5566b;line-height:1">♥</span><span style="flex:1;line-height:1.45"><small style="display:block;color:#d9b36a;font-size:12px">' + (before ? '1월 3일(주일) 0시 오픈 · 1/3 ~ 1/30 · 28일' : '1/3 ~ 1/30 · 매일 한 문장') + '</small><b style="font-size:17px">2027 착한이웃 호담완애 말씀선포</b><span style="display:block;font-size:13px;color:#d3dbeb">오늘의 말씀을 다섯 번 선포하고 하트를 채워요</span></span><span style="font-size:14px;font-weight:700;color:#f08a98;white-space:nowrap">' + (before ? '미리 보기 →' : '시작하기 →') + '</span>';
+    hero.after(a);
+  }
+})();
+
 /* 예수님 소개 메뉴 링크 (모든 페이지 공통) */
 (function () {
   var ul = document.querySelector('.gnb ul');
