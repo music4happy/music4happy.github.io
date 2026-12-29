@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2027 착한이웃 호담완애 말씀선포 | 착한이웃교회</title>
+<meta name="description" content="1월 3일(주일)부터 1월 30일(토)까지 28일, 매일 한 문장을 다섯 번 소리 내어 선포하고 하트를 채워요. 착한이웃교회 2027 호담완애 말씀선포.">
+<link rel="canonical" href="https://music4happy.github.io/hodam2027/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="착한이웃교회">
+<meta property="og:title" content="2027 착한이웃 호담완애 말씀선포">
+<meta property="og:description" content="서로 짐을 지어 사랑을 완성하다 · 매일 한 문장, 다섯 번 선포하고 하트를 채워요 (1/3~1/30)">
+<meta property="og:image" content="https://music4happy.github.io/hodam2027/og.jpg">
+<meta property="og:url" content="https://music4happy.github.io/hodam2027/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b2347">
+<link rel="icon" type="image/png" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* 색은 여기만 바꾸면 전체가 바뀝니다 */
+:root{
+  --deep:#1b2347;      /* 남색: 머리, 글자 */
+  --purple:#1f5c45;    /* 초록(1~3월 먼저 짐을 지신 예수님): 버튼 */
+  --lav:#e6f0ea;       /* 연초록: 말씀 칸 */
+  --bg:#faf7ef;        /* 크림 바탕 */
+  --gold:#e5566b;      /* 하트, 진행 */
+  --gold-d:#b83a4e;
+  --sun:#d9b36a;       /* 금색 포인트 */
+  --muted:#6b7389;
+  --line:#e4dfd2;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--deep);font-family:'Noto Sans KR',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 0 40px}
+
+/* 머리 */
+.hero{background:var(--deep);color:#faf7ef;padding:18px 20px 20px;position:relative;overflow:hidden}
+.hero .back{font-size:12px;color:#c9d3e6;text-decoration:none}
+.hero .sub{color:var(--sun);font-size:12.5px;margin-top:14px;word-break:keep-all;letter-spacing:-.01em}
+.hero h1{margin:4px 0 2px;font-size:25px;font-weight:900;letter-spacing:-.03em;line-height:1.25}
+.hero h1 em{font-style:normal;color:#f08a98}
+.hero .period{font-size:12.5px;color:#d3dbeb}
+.candles{position:absolute;right:16px;top:16px;display:flex;gap:5px;align-items:center}
+.candle{width:18px;height:18px;display:block;background:none}.candle svg{width:100%;height:100%;display:block}.candle path{fill:none;stroke:#4a5683;stroke-width:8}
+.candle.lit path{fill:var(--gold);stroke:var(--gold)}.candle.lit{animation:beat 1.6s ease-in-out infinite}
+
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}}
+.prog{display:flex;gap:3px;margin-top:16px}
+.prog{gap:1px;align-items:center}
+.prog svg{flex:1;min-width:0;max-width:18px;height:auto;aspect-ratio:1}
+.prog .s-fut path{fill:none;stroke:rgba(255,255,255,.28);stroke-width:7}
+.prog .s-ok path{fill:var(--gold);stroke:var(--gold);stroke-width:5}
+.prog .s-open path{fill:none;stroke:#fff;stroke-width:9}
+.prog .s-miss line{stroke:#ff5a4e;stroke-width:16;stroke-linecap:round}
+.progtxt{display:flex;justify-content:space-between;font-size:12px;color:#d3dbeb;margin-top:8px}
+.progtxt b{color:#f08a98}
+
+/* 이름 */
+.namebar{margin:14px 16px 0;background:#efe3c8;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:13px;color:#4b3a2a}
+.namebar span{flex:1;line-height:1.4}
+.namebar b{color:#a0731a}
+.namebar input{width:96px;border:0;border-bottom:1.5px solid #a0731a;background:transparent;font:inherit;font-size:15px;font-weight:700;color:var(--deep);padding:2px 0;outline:none}
+
+/* 오늘 카드 */
+.card{margin:14px 16px 0;background:var(--white);border-radius:20px;padding:20px 18px 18px;border:1px solid var(--line)}
+.week{font-size:12px;color:var(--gold-d);font-weight:700}
+.dayline{display:flex;align-items:baseline;gap:8px;margin-top:2px}
+.dayline .d{font-size:20px;font-weight:900;letter-spacing:-.02em}
+.dayline .d.sun{color:#b3352a}
+.dayline .tag{font-size:11.5px;color:var(--muted)}
+.declsub{font-size:15px;line-height:1.6;color:var(--muted);margin:-8px 0 14px;word-break:keep-all}
+.decl{font-family:'Noto Serif KR',serif;font-size:24px;font-weight:700;line-height:1.45;letter-spacing:-.03em;margin:14px 0 16px;word-break:keep-all}
+.verse{background:var(--lav);border-radius:14px;padding:14px 15px}
+.verse .ref{font-size:12.5px;font-weight:700;color:var(--purple);display:flex;justify-content:space-between;align-items:center}
+.verse .ref small{font-weight:400;color:var(--muted);font-size:11px}
+.verse p{margin:8px 0 0;font-size:16px;line-height:1.8;word-break:keep-all;color:#243049}
+.verse p .w{transition:color .2s,background .2s;border-radius:4px;padding:0 1px}
+.verse p.reading .w{color:#a5b0c4}
+.verse p.reading .w.done{color:#243049}
+.verse p.reading .w.now{color:#fff;background:var(--purple)}
+.follow{display:flex;gap:8px;margin-top:12px}
+.follow button{flex:1;border:1.5px solid var(--purple);background:transparent;color:var(--purple);border-radius:12px;padding:10px 6px;font-size:14px;font-weight:700}
+.follow button.on{background:var(--purple);color:#fff}
+
+.shout{margin-top:18px;text-align:center}
+.shout .guide{font-size:13px;color:var(--muted);margin-bottom:10px;word-break:keep-all}
+.bigbtn{display:block;width:100%;border:0;border-radius:18px;padding:18px 10px;font-size:19px;font-weight:900;letter-spacing:-.02em;background:var(--purple);color:#fff;box-shadow:0 4px 0 var(--deep);transition:transform .08s,box-shadow .08s}
+.bigbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--deep)}
+.bigbtn.done{background:var(--gold);color:#fff;box-shadow:0 4px 0 var(--gold-d)}
+.bigbtn.closed{background:#dde2ea;color:#6b7389;box-shadow:none;cursor:default}
+.bigbtn.closed:active{transform:none}
+.dots.miss span{border-color:#dde2ea}
+.deadline{display:inline-block;margin-top:2px;font-size:12.5px;font-weight:700;color:#b3352a}
+.remind{display:none;margin:14px 16px 0;background:#fff4e0;border:1.5px solid var(--gold);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5;color:#5a4214;word-break:keep-all}
+.remind.show{display:block}
+.remind button{margin-top:8px;border:0;background:var(--gold);color:#fff;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:700}
+.row.miss .st path{stroke:#dde2ea;stroke-dasharray:4 4}
+.row .lt{font-size:10px;border-radius:6px;padding:1px 4px;flex:none}
+.row .lt.ms{color:#97a0b3;border:1px solid #cfd5e0}
+.row .lt.op{color:#fff;background:#b3352a}
+.bigbtn small{display:block;font-size:12px;font-weight:500;opacity:.85;margin-top:2px}
+.dots{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.dots span{width:16px;height:16px;border-radius:50%;border:2.5px solid var(--purple);transition:all .2s}
+.dots span.on{background:var(--gold);border-color:var(--gold);transform:scale(1.15)}
+.extra{font-size:12px;color:var(--gold-d);margin-top:6px;min-height:16px}
+.bigstar{margin:12px auto 0;width:92px;height:92px;position:relative}
+.bigstar svg{width:100%;height:100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.bigstar path{fill:none;stroke:#e9c3ca;stroke-width:3;stroke-linejoin:round;transition:fill .5s,stroke .5s}
+.bigstar.on svg{transform:scale(1.15)}
+.bigstar.on path{fill:var(--gold);stroke:var(--gold-d)}
+.bigstar.pop::after{content:"";position:absolute;inset:-20px;border-radius:50%;border:3px solid var(--gold);animation:ring .8s ease-out forwards}
+@keyframes ring{from{opacity:1;transform:scale(.5)}to{opacity:0;transform:scale(1.5)}}
+.donemsg{font-size:15px;font-weight:700;color:var(--gold-d);margin-top:8px;min-height:22px;word-break:keep-all}
+
+.video{margin-top:16px;display:none}
+.video.has{display:block}
+.video h3{font-size:13px;margin:0 0 8px;color:var(--purple)}
+.video .frame{position:relative;width:100%;border-radius:14px;overflow:hidden;background:#141a36}
+.video .frame.short{max-width:300px;margin:0 auto;aspect-ratio:9/16}
+.video .frame.wide{aspect-ratio:16/9}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+.navrow{display:flex;gap:8px;margin-top:18px}
+.navrow button{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--deep);border-radius:12px;padding:11px 4px;font-size:13.5px;font-weight:500}
+.navrow button:disabled{opacity:.35}
+.share{margin-top:10px;width:100%;border:0;background:transparent;color:var(--purple);font-size:13.5px;font-weight:700;padding:8px;text-decoration:underline;text-underline-offset:3px}
+
+/* 달력 */
+.sect{margin:26px 16px 0}
+.sect h2{font-size:17px;margin:0 0 4px;letter-spacing:-.02em}
+.sect .hint{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.wk{background:var(--white);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.wk-h{background:var(--deep);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+.wk-h b{font-size:15px}
+.wk-h span{font-size:12px;color:#f08a98}
+.wk-h .cnt{font-size:12px;color:#d3dbeb}
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid #efeae0;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;color:inherit;font:inherit}
+.row:first-of-type{border-top:0}
+.row.sun{background:#faf3e3}
+.row.cur{box-shadow:inset 4px 0 0 var(--purple)}
+.row .st{width:22px;height:22px;flex:none}
+.row .st path{fill:none;stroke:#b7bfcf;stroke-width:2.2;stroke-linejoin:round}
+.row.ok .st path{fill:var(--gold);stroke:var(--gold-d)}
+.row .dt{width:62px;flex:none;font-size:12.5px;font-weight:700}
+.row.sun .dt{color:#b3352a}
+.row .tx{flex:1;font-size:13.5px;line-height:1.4;word-break:keep-all}
+.row .tx small{display:block;color:var(--gold-d);font-size:11px;font-weight:700}
+.row.lock{opacity:.45}
+.row.lock .tx{filter:blur(0)}
+.row .vd{font-size:10px;color:var(--purple);border:1px solid var(--purple);border-radius:6px;padding:1px 4px;flex:none}
+
+/* 완주 */
+.finish{margin:16px;background:var(--deep);color:#fff;border-radius:20px;padding:22px 18px;text-align:center;display:none}
+.finish.show{display:block}
+.finish h2{margin:6px 0;font-size:22px;color:#f08a98}
+.finish p{font-size:14px;line-height:1.7;color:#e6dcef;margin:0 0 14px;word-break:keep-all}
+.finish button{border:0;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:700;background:var(--gold);color:#fff}
+
+/* 이름 인사 */
+.hello{display:none;align-items:center;gap:10px;width:100%}
+.hello b.nm{font-size:17px;color:var(--deep)}
+.hello .chg{background:none;border:0;color:#a0731a;font-size:12px;text-decoration:underline;padding:4px}
+.namebar.saved .hello{display:flex}
+.namebar.saved .ask{display:none}
+.ask{display:flex;align-items:center;gap:8px;width:100%;flex-wrap:wrap}
+.ask span{flex:1 1 160px}
+.ask .nmsave{border:0;background:var(--purple);color:#fff;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:700}
+.whose{font-size:13px;color:var(--purple);font-weight:700;margin-top:12px}
+
+/* 기다림 노트 */
+.note{margin-top:22px;border-top:1px dashed var(--line);padding-top:18px}
+.note h3{margin:0 0 2px;font-size:17px;letter-spacing:-.02em}
+.note .hint{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.note label{display:block;font-size:14px;font-weight:700;margin:12px 0 6px;color:var(--deep)}
+.note label small{font-weight:400;color:var(--muted);font-size:12px}
+.note textarea{width:100%;min-height:76px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;line-height:1.6;color:var(--deep);background:#fdfbf6;resize:vertical;outline:none}
+.note textarea:focus{border-color:var(--purple);background:#fff}
+.saved-ind{font-size:12px;color:var(--muted);text-align:right;margin-top:6px;min-height:16px}
+.sendrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.sendrow button{flex:1 1 140px;word-break:keep-all;line-height:1.35;border:0;border-radius:12px;padding:13px 8px;font-size:14.5px;font-weight:700}
+.sendrow .pr{background:var(--deep);color:#fff}
+.sendrow .qs{background:#efe3c8;color:#5a4214}
+
+/* 보내기 시트 */
+.sheet-bg{position:fixed;inset:0;background:rgba(16,22,48,.55);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.sheet-bg.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 4px;font-size:18px}
+.sheet p{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.6;word-break:keep-all}
+.sheet textarea{width:100%;min-height:150px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;line-height:1.6;color:var(--deep);outline:none}
+.sheet .opt{display:flex;align-items:center;gap:6px;font-size:13.5px;margin:10px 0 0}
+.sheet .btns{display:flex;gap:8px;margin-top:14px}
+.sheet .btns button{flex:1;border:0;border-radius:12px;padding:14px;font-size:15px;font-weight:700}
+.sheet .go{background:var(--purple);color:#fff}
+.sheet .cancel{background:var(--bg);color:var(--deep)}
+
+/* 모아보기 */
+.diary{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 14px}
+.diary .it{padding:12px 0;border-top:1px solid #efeae0}
+.diary .it:first-child{border-top:0}
+.diary .it .h{font-size:12.5px;font-weight:700;color:var(--gold-d)}
+.diary .it .dc{font-size:13.5px;font-weight:700;margin:2px 0 6px}
+.diary .it p{margin:2px 0;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:keep-all}
+.diary .it p b{color:var(--purple);font-size:12.5px;margin-right:4px}
+.diary .empty{padding:16px 0;font-size:13.5px;color:var(--muted);text-align:center}
+.row .nt{font-size:10px;color:#a0731a;border:1px solid #a0731a;border-radius:6px;padding:1px 4px;flex:none}
+
+/* 처음 화면 */
+#play[hidden],#intro[hidden]{display:none}
+.sum{margin:14px 16px 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 18px;text-align:center}
+.sum .who{font-size:14px;color:var(--muted)}
+.sum .who b{color:var(--deep)}
+.sum .big{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 2px}
+.sum .big svg{width:46px;height:46px}
+.sum .big svg path{fill:var(--gold);stroke:var(--gold-d);stroke-width:3;stroke-linejoin:round}
+.sum .big .num{font-size:52px;font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--deep)}
+.sum .big .of{font-size:18px;color:var(--muted);font-weight:500;align-self:flex-end;margin-bottom:6px}
+.sum .stat{display:flex;justify-content:center;gap:14px;font-size:13px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.sum .stat b{color:var(--deep)}
+.sum .stat .x{color:#d63a2f}
+.sum .today{margin-top:14px;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.55;word-break:keep-all}
+.sum .today .dl{display:block;font-size:12.5px;color:#b3352a;font-weight:700;margin-top:2px}
+.how{margin:14px 16px 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}
+.how h2{margin:0 0 10px;font-size:16px}
+.how ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.how li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.55;margin-bottom:9px;word-break:keep-all}
+.how li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;background:var(--purple);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.how .rule{margin-top:6px;background:#fff1ef;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.6;color:#8a2a22;word-break:keep-all}
+.how .rule b{color:#b3352a}
+.legend{display:flex;gap:14px;justify-content:center;margin-top:10px;font-size:12px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend svg{width:16px;height:16px}
+.legend .s-ok path{fill:var(--gold);stroke:var(--gold-d);stroke-width:5}
+.legend .s-open path{fill:none;stroke:var(--purple);stroke-width:8}
+.legend .s-miss line{stroke:#d63a2f;stroke-width:14;stroke-linecap:round}
+.startbar{position:sticky;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,rgba(250,247,239,0));margin-top:10px;z-index:5}
+.startbar .bigbtn{font-size:20px}
+.startbar .sub2{display:block;width:100%;margin-top:8px;border:1.5px solid var(--gold-d);background:#fff4e0;color:#5a4214;border-radius:14px;padding:12px;font-size:15px;font-weight:700}
+.backbar{margin:12px 16px 0}
+.backbar button{border:0;background:#fff;border:1px solid var(--line);color:var(--deep);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700}
+.row .st.xm line{stroke:#d63a2f;stroke-width:14;stroke-linecap:round}
+
+.promo{margin:14px 16px 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px}
+.promo h2{margin:0 0 2px;font-size:16px}
+.promo p{margin:0 0 10px;font-size:12.5px;color:var(--muted)}
+.promo video{display:block;width:100%;max-width:300px;margin:0 auto;aspect-ratio:9/16;border-radius:14px;background:#141a36;object-fit:cover}
+/* 시크릿 선물 */
+.gift{margin:14px 16px 0;background:var(--deep);border-radius:18px;padding:16px 16px 14px;color:#fff}
+.gift h2{margin:0;font-size:16px;letter-spacing:-.02em}
+.gift h2 em{font-style:normal;color:#f08a98}
+.gift .gsub{font-size:12.5px;color:#d3dbeb;margin:3px 0 12px;word-break:keep-all}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tier{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 6px 10px;text-align:center;border:1.5px solid transparent;position:relative}
+.tier .gi{font-size:26px;line-height:1;color:#9aa6c0}
+.tier .tn{font-size:13px;font-weight:700;margin-top:6px}
+.tier .tp{font-size:11.5px;color:#c9d3e6;margin-top:2px}
+.tier .bar{height:5px;border-radius:3px;background:rgba(255,255,255,.15);margin:8px 6px 0;overflow:hidden}
+.tier .bar i{display:block;height:100%;background:var(--gold);border-radius:3px}
+.tier.got{border-color:var(--gold);background:rgba(229,86,107,.18)}
+.tier.got .gi{color:var(--gold);animation:wob 2.4s ease-in-out infinite}
+.tier.got .tp{color:var(--gold);font-weight:700}
+@keyframes wob{0%,100%{transform:rotate(0)}10%{transform:rotate(-12deg)}20%{transform:rotate(10deg)}30%{transform:rotate(0)}}
+.gift .gnote{font-size:12px;color:#d3dbeb;margin-top:10px;text-align:center;word-break:keep-all}
+.gift .gnote b{color:var(--gold)}
+
+.foot{margin:28px 16px 0;text-align:center;font-size:13px;color:var(--muted);line-height:1.7}
+.foot b{display:block;color:var(--deep);font-size:15px;margin-top:10px}
+.foot .small{font-size:11px;margin-top:14px}
+.foot .restore{display:block;margin:14px auto 4px;background:#fdecef;border:1.5px solid #e5566b;color:#a3283d;font-weight:700;font-size:14px;border-radius:999px;padding:10px 18px}
+.foot .printlink{display:block;margin:14px auto 0;max-width:320px;background:#fff;border:1.5px solid var(--line);color:var(--deep);font-weight:700;font-size:14px;border-radius:999px;padding:10px 18px;text-decoration:none}
+.foot .reset{background:none;border:0;color:#b7bfcf;font-size:11px;text-decoration:underline;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--deep);color:#fff;padding:10px 16px;border-radius:20px;font-size:13.5px;transition:transform .3s;z-index:9;max-width:90%;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.burst{position:fixed;pointer-events:none;z-index:8;font-size:18px;color:var(--gold);animation:fly 1.2s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <a class="back" href="/">← 착한이웃교회 홈</a>
+    <div class="sub">互擔完愛 · 서로 짐을 지어 사랑을 완성하다</div>
+    <h1>2027 착한이웃<br><em>호담완애</em> 말씀선포</h1>
+    <div class="period">1월 3일(주일) ~ 1월 30일(토) · 28일</div>
+    <div class="candles" id="candles" aria-hidden="true"><i class="candle"><svg viewBox="0 0 100 100"><path d="M50 90C47 87 8 62 8 34 8 19 19 9 32 9c8 0 14 4 18 11 4-7 10-11 18-11 13 0 24 10 24 25 0 28-39 53-42 56z"/></svg></i><i class="candle"><svg viewBox="0 0 100 100"><path d="M50 90C47 87 8 62 8 34 8 19 19 9 32 9c8 0 14 4 18 11 4-7 10-11 18-11 13 0 24 10 24 25 0 28-39 53-42 56z"/></svg></i><i class="candle"><svg viewBox="0 0 100 100"><path d="M50 90C47 87 8 62 8 34 8 19 19 9 32 9c8 0 14 4 18 11 4-7 10-11 18-11 13 0 24 10 24 25 0 28-39 53-42 56z"/></svg></i><i class="candle"><svg viewBox="0 0 100 100"><path d="M50 90C47 87 8 62 8 34 8 19 19 9 32 9c8 0 14 4 18 11 4-7 10-11 18-11 13 0 24 10 24 25 0 28-39 53-42 56z"/></svg></i></div>
+    <div class="prog" id="prog"></div>
+    <div class="progtxt"><span id="progL"></span><span>하트 <b id="starCnt">0</b> / 28</span></div>
+  </header>
+
+  <div id="intro">
+  <div class="namebar" id="namebar">
+    <div class="ask">
+      <span>매일 <b>한 문장</b>을 <b>5번 이상</b> 소리 내어 선포하고 ♡를 채워요</span>
+      <input id="name" placeholder="내 이름" maxlength="10" aria-label="이름">
+      <button class="nmsave" id="nameSave">저장</button>
+    </div>
+    <div class="hello">
+      <span style="flex:1;line-height:1.45"><b class="nm" id="helloName"></b>님, 오늘도 함께 선포해요!</span>
+      <button class="chg" id="nameChange">이름 바꾸기</button>
+    </div>
+  </div>
+
+  <section class="sum" id="sum"></section>
+
+  <section class="how">
+    <h2>이렇게 해요</h2>
+    <ol>
+      <li>오늘의 말씀을 읽고 [선포문 따라 읽기]로 함께 읽어요</li>
+      <li>선포문을 큰 소리로 5번 외치며 버튼을 눌러요</li>
+      <li>5번을 채우면 오늘의 하트가 빨갛게 채워져요</li>
+      <li>짐 나눔 노트에 주님께 맡길 짐과 기도를 적어요</li>
+    </ol>
+    <div class="rule"><b>오늘 말씀은 다음날 오전까지 열리고 닫힙니다.</b><br>(그날 0시 ~ 다음날 낮 12시) 놓친 날은 빨간 X로 남아요.</div>
+    <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.6;word-break:keep-all">※ 하트를 채우면 <b>이름과 날짜</b>가 교회(담임목사님)로 전달돼요. 시크릿 선물 확인에 쓰여요. 짐 나눔 노트와 기도는 전달되지 않아요.</p>
+    <div class="legend"><span><svg class="s-ok" viewBox="0 0 100 100" style=""><path d="M50 90C47 87 8 62 8 34 8 19 19 9 32 9c8 0 14 4 18 11 4-7 10-11 18-11 13 0 24 10 24 25 0 28-39 53-42 56z"/></svg>선포 완료</span><span><svg class="s-miss" viewBox="0 0 100 100" style=""><line x1="22" y1="22" x2="78" y2="78"/><line x1="78" y1="22" x2="22" y2="78"/></svg>놓친 날</span><span><svg class="s-open" viewBox="0 0 100 100" style=""><path d="M50 90C47 87 8 62 8 34 8 19 19 9 32 9c8 0 14 4 18 11 4-7 10-11 18-11 13 0 24 10 24 25 0 28-39 53-42 56z"/></svg>열려 있음</span></div>
+  </section>
+
+  <section class="gift" id="gift">
+    <h2>하트를 모으면 <em>시크릿 선물</em></h2>
+    <div class="gsub">하트 10개, 20개, 28개를 모을 때마다 시크릿 선물이 기다려요. 무엇인지는 비밀!</div>
+    <div class="tiers" id="tiers"></div>
+    <div class="gnote" id="gnote"></div>
+  </section>
+
+  <section class="finish" id="finish">
+    <div style="font-size:32px;color:var(--gold)">♥</div>
+    <h2>28일 말씀선포 완주!</h2>
+    <p id="finishTxt">28개의 하트를 모두 채웠습니다.<br>예수님은 세상 끝날까지 나와 함께 계십니다!</p>
+    <button id="certBtn">완주 카드 저장하기</button>
+  </section>
+
+  <div class="startbar" id="startbar"></div>
+  </div><!-- /intro -->
+
+  <div id="play" hidden>
+  <div class="backbar"><button id="backBtn">← 처음 화면 (내 하트 보기)</button></div>
+
+  <div class="remind" id="remind"></div>
+
+  <main class="card" id="card">
+    <div class="week" id="wkName"></div>
+    <div class="dayline"><span class="d" id="dDate"></span><span class="tag" id="dTag"></span></div>
+    <div class="whose" id="whose"></div>
+    <div class="decl" id="decl" style="margin-top:4px"></div>
+    <div class="declsub" id="declSub"></div>
+    <div class="follow" style="margin:-4px 0 16px"><button id="declReadBtn">선포문 따라 읽기</button></div>
+
+    <div class="verse">
+      <div class="ref"><span id="vRef"></span><small>개역개정</small></div>
+      <p id="vText"></p>
+    </div>
+
+    <div class="shout">
+      <div class="guide" id="guide">선포문을 큰 소리로 외치고, 한 번 외칠 때마다 버튼을 눌러요</div>
+      <button class="bigbtn" id="shoutBtn"></button>
+      <div class="dots" id="dots"></div>
+      <div class="extra" id="extra"></div>
+      <div class="bigstar" id="bigstar"><svg viewBox="0 0 100 100"><path d="M50 90C47 87 8 62 8 34 8 19 19 9 32 9c8 0 14 4 18 11 4-7 10-11 18-11 13 0 24 10 24 25 0 28-39 53-42 56z"/></svg></div>
+      <div class="donemsg" id="donemsg"></div>
+    </div>
+
+    <div class="video" id="video"><h3>오늘의 묵상 영상</h3><div class="frame" id="vframe"></div></div>
+
+    <div class="note" id="noteBox">
+      <h3>나의 짐 나눔 노트</h3>
+      <p class="hint" id="noteHint">매일 짧게 적어요. 이 휴대폰에만 저장돼요.</p>
+      <label for="nWait">오늘 주님께 맡기는 내 짐 <small>마음에 무거운 일이 있나요?</small></label>
+      <textarea id="nWait" placeholder="예) 새 학기 걱정을 주님께 맡겨요"></textarea>
+      <label for="nPray">오늘의 기도</label>
+      <textarea id="nPray" placeholder="예) 주님, 제 짐을 함께 져 주시니 감사합니다. 저도 이웃의 짐을 함께 지게 해 주세요"></textarea>
+      <div class="saved-ind" id="savedInd"></div>
+      <div class="sendrow">
+        <button class="pr" id="sendPray">기도제목 담임목사님께 보내기</button>
+        <button class="qs" id="sendQ">질문 담임목사님께 보내기</button>
+      </div>
+    </div>
+
+    <div class="navrow">
+      <button id="prevBtn">◀ 어제</button>
+      <button id="todayBtn">오늘</button>
+      <button id="nextBtn">내일 ▶</button>
+    </div>
+    <button class="share" id="shareBtn">오늘의 선포 함께 나누기</button>
+  </main>
+
+  <section class="sect">
+    <h2>나의 짐 나눔 노트 모아보기</h2>
+    <p class="hint">날마다 적은 짐과 기도가 여기 쌓여요. 28일 뒤에 돌아보면 주님이 함께 지신 흔적이 보일 거예요.</p>
+    <div class="diary" id="diary"></div>
+  </section>
+
+  <section class="sect">
+    <h2>28일 하트 달력</h2>
+    <p class="hint"><b>오늘 말씀은 다음날 오전까지 열리고 닫힙니다.</b> (그날 0시 ~ 다음날 낮 12시) 시간이 지나면 그날 하트는 채울 수 없어요.</p>
+    <div id="cal"></div>
+  </section>
+  </div><!-- /play -->
+
+  <footer class="foot">
+    우리는 서로의 짐을 함께 지는 사람들입니다
+    <b>착한이웃교회</b>LOVE GOD, LOVE PEOPLE!
+    <div class="small">하트를 채운 기록(이름, 날짜)은 교회로 전달되고, 짐 나눔 노트는 이 휴대폰에만 저장돼요.<br>성경 본문: 개역개정판 (대한성서공회)</div>
+    <a class="printlink" href="/hodam2027/print.pdf" target="_blank" rel="noopener">🖨 휴대폰이 없는 분을 위한 A4 출력본 (PDF)</a>
+    <button class="restore" id="restoreBtn">♥ 하트가 사라졌나요? 교회 기록으로 하트 복구</button>
+    <button class="reset" id="resetBtn">기록 초기화</button>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<div class="sheet-bg" id="sheetBg">
+  <div class="sheet" role="dialog" aria-label="담임목사님께 보내기">
+    <h3 id="shTitle">기도제목 보내기</h3>
+    <p id="shDesc"></p>
+    <textarea id="shText"></textarea>
+    <label class="opt"><input type="checkbox" id="shName" checked> 내 이름 함께 보내기</label>
+    <div class="btns"><button class="cancel" id="shCancel">닫기</button><button class="go" id="shGo">보내기</button></div>
+  </div>
+</div>
+
+<script>
+const DAYS = [{"key":"01-03","m":1,"dd":3,"dow":"주일","week":1,"ref":"갈라디아서 6장 2절","refFull":"갈라디아서 6장 2절","decl":"우리는 서로의 짐을 함께 집니다!","sub":"그리스도의 법은 함께 지는 사랑입니다.","verse":"너희가 짐을 서로 지라 그리하여 그리스도의 법을 성취하라"},{"key":"01-04","m":1,"dd":4,"dow":"월","week":1,"ref":"신명기 1장 9절","refFull":"신명기 1장 9절","decl":"혼자 지지 않아도 됩니다!","sub":"모세 곁에 함께 짐을 질 사람들을 세우신 하나님이 내 곁에도 사람을 두십니다.","verse":"그 때에 내가 너희에게 말하여 이르기를 나는 홀로 너희의 짐을 질 수 없도다"},{"key":"01-05","m":1,"dd":5,"dow":"화","week":1,"ref":"갈라디아서 6장 1절","refFull":"갈라디아서 6장 1절","decl":"넘어진 형제를 온유함으로 세웁니다!","sub":"정죄하기보다 바로 세우고, 나 자신도 살핍니다.","verse":"형제들아 사람이 만일 무슨 범죄한 일이 드러나거든 신령한 너희는 온유한 심령으로 그러한 자를 바로잡고 너 자신을 살펴보아 너도 시험을 받을까 두려워하라"},{"key":"01-06","m":1,"dd":6,"dow":"수","week":1,"ref":"전도서 4장 10절","refFull":"전도서 4장 10절","decl":"넘어지면 붙들어 일으키는 동무가 되겠습니다!","sub":"둘이 하나보다 낫습니다.","verse":"혹시 그들이 넘어지면 하나가 그 동무를 붙들어 일으키려니와 홀로 있어 넘어지고 붙들어 일으킬 자가 없는 자에게는 화가 있으리라"},{"key":"01-07","m":1,"dd":7,"dow":"목","week":1,"ref":"로마서 15장 1절","refFull":"로마서 15장 1절","decl":"강한 사람이 약한 사람의 짐을 담당합니다!","sub":"나를 기쁘게 하기보다 이웃을 세웁니다.","verse":"믿음이 강한 우리는 마땅히 믿음이 약한 자의 약점을 담당하고 자기를 기쁘게 하지 아니할 것이라"},{"key":"01-08","m":1,"dd":8,"dow":"금","week":1,"ref":"출애굽기 17장 12절","refFull":"출애굽기 17장 12절","decl":"지친 손을 붙들어 올립니다!","sub":"아론과 훌처럼 기도로 서로의 손을 붙듭니다.","verse":"모세의 팔이 피곤하매 그들이 돌을 가져다가 모세의 아래에 놓아 그가 그 위에 앉게 하고 아론과 훌이 한 사람은 이쪽에서, 한 사람은 저쪽에서 모세의 손을 붙들어 올렸더니 그 손이 해가 지도록 내려오지 아니한지라"},{"key":"01-09","m":1,"dd":9,"dow":"토","week":1,"ref":"갈라디아서 6장 9절","refFull":"갈라디아서 6장 9절","decl":"선을 행하다 낙심하지 않습니다!","sub":"포기하지 않으면 때가 이르러 거둡니다.","verse":"우리가 선을 행하되 낙심하지 말지니 포기하지 아니하면 때가 이르매 거두리라"},{"key":"01-10","m":1,"dd":10,"dow":"주일","week":2,"ref":"신명기 1장 31절","refFull":"신명기 1장 31절","decl":"하나님이 나를 안고 여기까지 오셨습니다!","sub":"아버지가 아들을 안듯, 걸어온 길마다 안아 주셨습니다.","verse":"광야에서도 너희가 당하였거니와 사람이 자기의 아들을 안는 것 같이 너희의 하나님 여호와께서 너희가 걸어온 길에서 너희를 안으사 이 곳까지 이르게 하셨느니라"},{"key":"01-11","m":1,"dd":11,"dow":"월","week":2,"ref":"마태복음 11장 28절","refFull":"마태복음 11장 28절","decl":"무거운 짐 진 그대로 예수님께 갑니다!","sub":"\"다 내게로 오라\" 하신 주님이 쉬게 하십니다.","verse":"수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라"},{"key":"01-12","m":1,"dd":12,"dow":"화","week":2,"ref":"마태복음 11장 29절","refFull":"마태복음 11장 29절","decl":"예수님께 배우면 마음이 쉼을 얻습니다!","sub":"온유하고 겸손하신 주님의 멍에를 함께 멥니다.","verse":"나는 마음이 온유하고 겸손하니 나의 멍에를 메고 내게 배우라 그리하면 너희 마음이 쉼을 얻으리니"},{"key":"01-13","m":1,"dd":13,"dow":"수","week":2,"ref":"마태복음 11장 30절","refFull":"마태복음 11장 30절","decl":"주님의 멍에는 쉽고, 주님의 짐은 가볍습니다!","sub":"주님과 함께 지는 짐은 혼자 지는 짐과 다릅니다.","verse":"이는 내 멍에는 쉽고 내 짐은 가벼움이라 하시니라"},{"key":"01-14","m":1,"dd":14,"dow":"목","week":2,"ref":"이사야 46장 4절","refFull":"이사야 46장 4절","decl":"백발이 되기까지 하나님이 나를 품으십니다!","sub":"나를 지으신 하나님이 끝까지 업고 품고 구하십니다.","verse":"너희가 노년에 이르기까지 내가 그리하겠고 백발이 되기까지 내가 너희를 품을 것이라 내가 지었은즉 내가 업을 것이요 내가 품고 구하여 내리라"},{"key":"01-15","m":1,"dd":15,"dow":"금","week":2,"ref":"신명기 1장 30절","refFull":"신명기 1장 30절","decl":"하나님이 나보다 먼저 가십니다!","sub":"내 앞의 싸움을 하나님이 싸워 주십니다.","verse":"너희보다 먼저 가시는 너희의 하나님 여호와께서 애굽에서 너희를 위하여 너희 목전에서 모든 일을 행하신 것 같이 이제도 너희를 위하여 싸우실 것이며"},{"key":"01-16","m":1,"dd":16,"dow":"토","week":2,"ref":"시편 68편 19절","refFull":"시편 68편 19절","decl":"날마다 내 짐을 지시는 주님을 찬송합니다!","sub":"오늘 내 짐도 주님이 함께 지고 계십니다.","verse":"날마다 우리 짐을 지시는 주 곧 우리의 구원이신 하나님을 찬송할지로다 (셀라)"},{"key":"01-17","m":1,"dd":17,"dow":"주일","week":3,"ref":"베드로전서 5장 7절","refFull":"베드로전서 5장 7절","decl":"염려를 다 주께 맡깁니다!","sub":"주님이 나를 돌보고 계십니다.","verse":"너희 염려를 다 주께 맡기라 이는 그가 너희를 돌보심이라"},{"key":"01-18","m":1,"dd":18,"dow":"월","week":3,"ref":"신명기 8장 2절","refFull":"신명기 8장 2절","decl":"광야 길도 하나님이 함께 걸으신 길입니다!","sub":"지나온 길을 기억하며 내 마음을 주님께 보여 드립니다.","verse":"네 하나님 여호와께서 이 사십 년 동안에 네게 광야 길을 걷게 하신 것을 기억하라 이는 너를 낮추시며 너를 시험하사 네 마음이 어떠한지 그 명령을 지키는지 지키지 않는지 알려 하심이라"},{"key":"01-19","m":1,"dd":19,"dow":"화","week":3,"ref":"신명기 8장 3절","refFull":"신명기 8장 3절","decl":"나는 하나님의 말씀으로 삽니다!","sub":"떡보다 먼저 말씀으로 하루를 엽니다.","verse":"너를 낮추시며 너를 주리게 하시며 또 너도 알지 못하며 네 조상들도 알지 못하던 만나를 네게 먹이신 것은 사람이 떡으로만 사는 것이 아니요 여호와의 입에서 나오는 모든 말씀으로 사는 줄을 네가 알게 하려 하심이니라"},{"key":"01-20","m":1,"dd":20,"dow":"수","week":3,"ref":"신명기 8장 4절","refFull":"신명기 8장 4절","decl":"옷도 해어지지 않게, 발도 부르트지 않게 지키셨습니다!","sub":"보이지 않는 곳까지 돌보시는 하나님을 믿습니다.","verse":"이 사십 년 동안에 네 의복이 해어지지 아니하였고 네 발이 부르트지 아니하였느니라"},{"key":"01-21","m":1,"dd":21,"dow":"목","week":3,"ref":"베드로전서 5장 6절","refFull":"베드로전서 5장 6절","decl":"하나님의 능하신 손 아래에서 겸손히 기다립니다!","sub":"때가 되면 높이실 하나님을 신뢰합니다.","verse":"그러므로 하나님의 능하신 손 아래에서 겸손하라 때가 되면 너희를 높이시리라"},{"key":"01-22","m":1,"dd":22,"dow":"금","week":3,"ref":"시편 55편 22절","refFull":"시편 55편 22절","decl":"내 짐을 여호와께 맡깁니다!","sub":"맡기면 주님이 나를 붙드십니다.","verse":"네 짐을 여호와께 맡기라 그가 너를 붙드시고 의인의 요동함을 영원히 허락하지 아니하시리로다"},{"key":"01-23","m":1,"dd":23,"dow":"토","week":3,"ref":"빌립보서 4장 6절","refFull":"빌립보서 4장 6절","decl":"염려 대신 감사로 기도합니다!","sub":"구할 것을 감사함으로 하나님께 아룁니다.","verse":"아무 것도 염려하지 말고 다만 모든 일에 기도와 간구로, 너희 구할 것을 감사함으로 하나님께 아뢰라"},{"key":"01-24","m":1,"dd":24,"dow":"주일","week":4,"ref":"신명기 31장 8절","refFull":"신명기 31장 8절","decl":"하나님은 나를 떠나지 않으시고 버리지 않으십니다!","sub":"내 앞에서 가시며 함께하십니다.","verse":"그리하면 여호와 그가 네 앞에서 가시며 너와 함께 하사 너를 떠나지 아니하시며 버리지 아니하시리니 너는 두려워하지 말라 놀라지 말라"},{"key":"01-25","m":1,"dd":25,"dow":"월","week":4,"ref":"신명기 31장 6절","refFull":"신명기 31장 6절","decl":"강하고 담대하게 오늘을 삽니다!","sub":"하나님이 나와 함께 가십니다.","verse":"너희는 강하고 담대하라 두려워하지 말라 그들 앞에서 떨지 말라 이는 네 하나님 여호와 그가 너와 함께 가시며 결코 너를 떠나지 아니하시며 버리지 아니하실 것임이라 하고"},{"key":"01-26","m":1,"dd":26,"dow":"화","week":4,"ref":"히브리서 13장 5절","refFull":"히브리서 13장 5절","decl":"있는 것으로 족합니다!","sub":"주님이 나를 떠나지 않으시니 부족함이 없습니다.","verse":"돈을 사랑하지 말고 있는 바를 족한 줄로 알라 그가 친히 말씀하시기를 내가 결코 너희를 버리지 아니하고 너희를 떠나지 아니하리라 하셨느니라"},{"key":"01-27","m":1,"dd":27,"dow":"수","week":4,"ref":"히브리서 13장 6절","refFull":"히브리서 13장 6절","decl":"주는 나를 돕는 분이십니다!","sub":"사람을 두려워하지 않습니다.","verse":"그러므로 우리가 담대히 말하되 주는 나를 돕는 이시니 내가 무서워하지 아니하겠노라 사람이 내게 어찌하리요 하노라"},{"key":"01-28","m":1,"dd":28,"dow":"목","week":4,"ref":"이사야 41장 10절","refFull":"이사야 41장 10절","decl":"하나님의 의로운 오른손이 나를 붙드십니다!","sub":"굳세게 하시고 참으로 도와주십니다.","verse":"두려워하지 말라 내가 너와 함께 함이라 놀라지 말라 나는 네 하나님이 됨이라 내가 너를 굳세게 하리라 참으로 너를 도와 주리라 참으로 나의 의로운 오른손으로 너를 붙들리라"},{"key":"01-29","m":1,"dd":29,"dow":"금","week":4,"ref":"여호수아 1장 9절","refFull":"여호수아 1장 9절","decl":"어디로 가든지 하나님이 함께하십니다!","sub":"집에서도, 학교에서도, 일터에서도 그렇습니다.","verse":"내가 네게 명령한 것이 아니냐 강하고 담대하라 두려워하지 말며 놀라지 말라 네가 어디로 가든지 네 하나님 여호와가 너와 함께 하느니라 하시니라"},{"key":"01-30","m":1,"dd":30,"dow":"토","week":4,"ref":"마태복음 28장 20절","refFull":"마태복음 28장 20절","decl":"예수님은 세상 끝날까지 나와 함께 계십니다!","sub":"28일을 마치며, 오늘도 내일도 항상 함께하실 주님을 선포합니다.","verse":"내가 너희에게 분부한 모든 것을 가르쳐 지키게 하라 볼지어다 내가 세상 끝날까지 너희와 항상 함께 있으리라 하시니라"}];
+/* 묵상 영상: 날짜(MM-DD)에 유튜브 주소를 넣으면 하트 아래에 나타납니다 */
+const VIDEOS = {
+  // "11-29": "https://youtube.com/shorts/XXXXXXXXXXX",
+};
+const WEEKS = [
+  {n:1, range:"1.3 – 1.9", theme:"서로 짐을 지는 우리"},
+  {n:2, range:"1.10 – 1.16", theme:"나를 안고 가시는 하나님"},
+  {n:3, range:"1.17 – 1.23", theme:"내 짐을 주님께 맡겨요"},
+  {n:4, range:"1.24 – 1.30", theme:"떠나지 않으시는 하나님"}
+];
+/* 담임목사님께 보내기: 카카오톡 채널(1:1 채팅) 또는 오픈채팅 주소를 넣으면 바로 그 채팅으로 연결됩니다.
+   비워 두면 휴대폰 공유창(카카오톡, 문자 등)이 열려 받는 사람을 고를 수 있습니다. */
+const PASTOR = { name: "정진 목사", kakao: "https://pf.kakao.com/_nlwxmj/chat" };
+/* 참여 기록: 하트를 채우면 이름·날짜가 교회 구글 시트로 전달됩니다 (짐 나눔 노트는 보내지 않음) */
+const RECORD_URL = "https://script.google.com/macros/s/AKfycbxRwRyl1HZOMaa9XruoyxquBGnOQo8SxUvAwZ66cvIw_pdss9S1qz0PNi7NpbMsoj4W1Q/exec";
+const GOAL = 5, KEY = "gn_hodam2027", N = 28;
+const $ = id => document.getElementById(id);
+const SP = 'M50 90C47 87 8 62 8 34 8 19 19 9 32 9c8 0 14 4 18 11 4-7 10-11 18-11 13 0 24 10 24 25 0 28-39 53-42 56z';
+const STAR = `<svg class="st" viewBox="0 0 100 100"><path d="${SP}"/></svg>`;
+const XMARK = '<svg class="st xm" viewBox="0 0 100 100"><line x1="22" y1="22" x2="78" y2="78"/><line x1="78" y1="22" x2="22" y2="78"/></svg>';
+/* 상태별 아이콘: 완료=빨간 하트, 놓침=X, 열림=흰 테두리 하트, 앞으로=회색 하트 */
+function dayState(i){ return isDone(i) ? "ok" : status(i) === "closed" ? "miss" : status(i) === "open" ? "open" : "fut"; }
+function icon(st){ return st === "miss" ? `<svg class="s-miss" viewBox="0 0 100 100"><line x1="22" y1="22" x2="78" y2="78"/><line x1="78" y1="22" x2="22" y2="78"/></svg>` : `<svg class="s-${st}" viewBox="0 0 100 100"><path d="${SP}"/></svg>`; }
+
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) {}
+store.counts = store.counts || {};
+store.notes = store.notes || {};
+store.sent = store.sent || {};
+if (!store.dev) { store.dev = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e) {} };
+
+function seoulToday(){
+  const p = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  return p; // YYYY-MM-DD
+}
+function todayIdx(){
+  const t = seoulToday();
+  if (t < "2027-01-03") return -1;           // 시작 전
+  const i = DAYS.findIndex(d => "2027-" + d.key === t);
+  return i >= 0 ? i : 99;                    // 끝난 뒤
+}
+const TI = todayIdx();
+/* 선포 시간: 그날 0시 ~ 다음날 낮 12시 (한국 시간, 36시간) */
+const OPEN_HOURS = 36;
+const nowK = () => Date.now() + 9 * 3600e3;
+const startOf = i => Date.UTC(2027, DAYS[i].m - 1, DAYS[i].dd);
+/* 특별 연장이 필요하면 날짜를 넣습니다. 예) { "01-03": 48 } */
+const EXTEND_HOURS = {};
+/* 오픈: 2027년 1월 3일(주일) 0시 (한국 시간) */
+const OPEN_AT = Date.UTC(2027, 0, 3);
+const isExt = i => !!EXTEND_HOURS[DAYS[i].key];
+const endOf = i => startOf(i) + (EXTEND_HOURS[DAYS[i].key] || OPEN_HOURS) * 3600e3;
+function status(i){ const n = nowK(); return n < startOf(i) ? "future" : n < endOf(i) ? "open" : "closed"; }
+const unlocked = i => status(i) !== "future";
+const canShout = i => status(i) === "open";
+function deadlineTxt(i){ const e = new Date(endOf(i) - 1); const dw = ["일","월","화","수","목","금","토"][e.getUTCDay()]; return `${e.getUTCMonth()+1}/${e.getUTCDate()}(${dw}) ${new Date(endOf(i)).getUTCHours() === 12 ? "낮 12시" : "밤 12시"}`; }
+let cur = (() => {
+  const q = new URLSearchParams(location.search).get("day");
+  if (q && +q >= 1 && +q <= N && unlocked(+q - 1)) return +q - 1;
+  return TI < 0 ? 0 : Math.min(TI, N - 1);
+})();
+const cnt = i => store.counts[DAYS[i].key] || 0;
+const isDone = i => cnt(i) >= GOAL;
+const doneCount = () => DAYS.filter((d,i) => isDone(i)).length;
+
+function sendRecord(i){
+  const d = DAYS[i];
+  if (!RECORD_URL || store.sent[d.key] || !isDone(i)) return;
+  const body = JSON.stringify({ name: store.name || "", dev: store.dev, key: d.key, day: i + 1, count: cnt(i), total: doneCount() });
+  fetch(RECORD_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body })
+    .then(() => { store.sent[d.key] = 1; save(); }).catch(() => {});
+}
+function flushRecords(){ DAYS.forEach((d,i) => { if (isDone(i) && !store.sent[d.key]) sendRecord(i); }); }
+let STATS = null;
+function loadStats(){
+  if (!RECORD_URL) return;
+  fetch(RECORD_URL).then(r => r.json()).then(s => { STATS = s; renderHeader(); renderShout(false); }).catch(() => {});
+}
+function todayTogether(i){ return STATS && STATS.byDay ? (STATS.byDay[DAYS[i].key] || 0) : null; }
+function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove("show"),2200); }
+
+function renderHeader(){
+  $("prog").innerHTML = DAYS.map((d,i) => icon(dayState(i))).join("");
+  const n = doneCount();
+  renderIntro(n);
+  $("starCnt").textContent = n;
+  const wk = TI < 0 ? 0 : (TI === 99 ? 4 : DAYS[TI].week);
+  document.querySelectorAll(".candle").forEach((c,i)=>c.classList.toggle("lit", i < wk));
+  $("progL").textContent = TI < 0 ? "1월 3일(주일) 0시에 열려요" : TI === 99 ? "28일 여정을 마쳤어요" : `오늘은 Day ${TI+1} · ${DAYS[TI].week}주`;
+  $("finish").classList.toggle("show", n === N);
+  renderGift(n);
+  if (n === N) $("finishTxt").innerHTML = `${store.name ? esc(store.name)+"님, " : ""}28개의 하트를 모두 채웠습니다.<br>예수님은 세상 끝날까지 나와 함께 계십니다!`;
+}
+/* 처음 화면: 지금까지 하트 + 시작 버튼 */
+function renderIntro(n){
+  const miss = DAYS.filter((d,i) => dayState(i) === "miss").length;
+  const passed = DAYS.filter((d,i) => unlocked(i)).length;
+  let today = "";
+  if (TI < 0) today = `호담완애 말씀선포는 <b>2027년 1월 3일(주일) 0시</b>에 열려요.<span class="dl" id="countdown">${countdownTxt()}</span>`;
+  else if (TI === 99) today = "28일의 말씀선포 여정이 끝났어요. 함께해 주셔서 고마워요!";
+  else { const d = DAYS[TI];
+    today = isDone(TI) ? `오늘(${d.m}/${d.dd}) 선포 완료! 아멘!` : `오늘(${d.m}/${d.dd}) 선포를 기다리고 있어요<span class="dl">마감: ${deadlineTxt(TI)}</span>`; }
+  $("sum").innerHTML =
+    `<div class="who">${store.name ? `<b>${esc(store.name)}</b>님이` : "지금까지"} 모은 하트</div>` +
+    `<div class="big"><svg viewBox="0 0 100 100"><path d="${SP}"/></svg><span class="num">${n}</span><span class="of">/ 28</span></div>` +
+    `<div class="stat"><span>지난 날 <b>${passed}</b>일</span><span>선포 <b>${n}</b>일</span><span class="x">놓친 날 <b class="x">${miss}</b>일</span></div>` +
+    `<div class="today">${today}${TI >= 0 && TI < N && todayTogether(TI) ? `<span style="display:block;font-size:12.5px;color:var(--muted);margin-top:2px">오늘 ${todayTogether(TI)}명이 함께 선포했어요</span>` : ""}</div>`;
+  // 시작 버튼
+  const y = DAYS.findIndex((d,i) => canShout(i) && !isDone(i) && i !== TI && i < (TI === 99 ? N : TI));
+  let main;
+  if (TI < 0) main = `<button class="bigbtn" disabled style="opacity:.7">1월 3일(주일) 0시에 열려요<small>미리 이름을 저장해 두세요</small></button>`;
+  else if (TI === 99) main = `<button class="bigbtn" data-go="${N-1}">말씀 다시 보기</button>`;
+  else main = `<button class="bigbtn${isDone(TI)?" done":""}" data-go="${TI}">${isDone(TI) ? "오늘 말씀 다시 보기" : "오늘의 챌린지 시작하기"}<small>Day ${TI+1} · ${DAYS[TI].ref}</small></button>`;
+  $("startbar").innerHTML = main + (y >= 0 ? `<button class="sub2" data-go="${y}">어제(${DAYS[y].m}/${DAYS[y].dd}) 선포 먼저 하기 · ${deadlineTxt(y)} 마감</button>` : "");
+}
+function show(view, push){
+  $("intro").hidden = view !== "intro";
+  $("play").hidden = view !== "play";
+  if (push) history.pushState({v:view}, "", view === "play" ? "#play" : location.pathname + location.search);
+  window.scrollTo(0, 0);
+}
+$("startbar").addEventListener("click", e => {
+  const b = e.target.closest("[data-go]"); if (!b) return;
+  if (!store.name) { toast("먼저 이름을 적고 [저장]을 눌러 주세요"); $("namebar").classList.remove("saved"); $("name").focus(); window.scrollTo({top:0, behavior:"smooth"}); return; }
+  cur = +b.dataset.go; renderDay(); show("play", true);
+});
+$("backBtn").onclick = () => { if (history.state && history.state.v === "play") history.back(); else { renderHeader(); show("intro", false); history.replaceState(null, "", location.pathname + location.search); } };
+window.addEventListener("popstate", () => { renderHeader(); show(location.hash === "#play" ? "play" : "intro", false); });
+
+const TIERS = [{n:10, name:"하트 10개"}, {n:20, name:"하트 20개"}, {n:28, name:"하트 28개"}];
+function renderGift(n){
+  $("tiers").innerHTML = TIERS.map(t => {
+    const got = n >= t.n, pct = Math.min(100, Math.round(n / t.n * 100));
+    return `<div class="tier${got?" got":""}"><div class="gi">${got?"♥":"?"}</div><div class="tn">${t.name}</div><div class="tp">${got?"달성!":`${n} / ${t.n}`}</div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+  }).join("");
+  const next = TIERS.find(t => n < t.n);
+  const got = TIERS.filter(t => n >= t.n).length;
+  $("gnote").innerHTML = got
+    ? `<b>${store.name ? esc(store.name)+"님, " : ""}시크릿 선물 ${got}단계 달성!</b> 선물 받는 날은 교회에서 알려 드려요.` + (next ? ` 다음 선물까지 하트 ${next.n - n}개!` : "")
+    : `첫 선물까지 하트 <b>${next.n - n}개</b> 남았어요`;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function words(el, text){
+  el.innerHTML = text.split(" ").map(w => `<span class="w">${esc(w)}</span>`).join(" ");
+}
+
+function renderDay(){
+  stopRead();
+  const d = DAYS[cur], w = WEEKS[d.week-1];
+  $("wkName").textContent = `${w.n}주 · ${w.theme}`;
+  $("dDate").textContent = `${d.m}/${d.dd} ${d.dow}`;
+  $("dDate").className = "d" + (d.dow === "주일" ? " sun" : "");
+  $("dTag").textContent = `Day ${cur+1} / ${N}` + (cur === TI ? " · 오늘" : "");
+  $("decl").textContent = d.decl;
+  $("declSub").textContent = d.sub || "";
+  $("whose").textContent = store.name ? `${store.name}님의 오늘 선포` : "오늘의 선포";
+  const nt = store.notes[d.key] || {};
+  $("nWait").value = nt.wait || ""; $("nPray").value = nt.pray || "";
+  $("savedInd").textContent = nt.at ? "저장됨" : "";
+  $("vRef").textContent = d.refFull;
+  words($("vText"), d.verse);
+  renderShout(false);
+  // video
+  const url = VIDEOS[d.key], v = $("video"), f = $("vframe");
+  if (url) {
+    const m = url.match(/(?:shorts\/|youtu\.be\/|v=|live\/|embed\/)([\w-]{11})/);
+    const short = /shorts\//.test(url);
+    f.className = "frame " + (short ? "short" : "wide");
+    f.innerHTML = m ? `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" title="오늘의 묵상 영상" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>` : "";
+    v.classList.toggle("has", !!m);
+  } else { v.classList.remove("has"); f.innerHTML = ""; }
+  $("prevBtn").disabled = cur === 0;
+  $("nextBtn").disabled = cur === N - 1 || !unlocked(cur+1);
+  $("todayBtn").disabled = TI < 0 || TI === 99 || cur === TI;
+  renderHeader(); renderCal(); renderDiary(); renderRemind();
+}
+
+let shownStatus = null;
+function renderShout(anim){
+  const c = cnt(cur), done = c >= GOAL, st = status(cur), open = st === "open";
+  shownStatus = st;
+  const b = $("shoutBtn");
+  b.disabled = !open;
+  b.className = "bigbtn" + (!open ? " closed" : done ? " done" : "");
+  if (!open) b.innerHTML = done ? `아멘! ${c}번 선포한 날이에요<small>선포 시간이 끝났어요</small>` : `선포 시간이 지났어요<small>${deadlineTxt(cur)}에 닫혔어요</small>`;
+  else b.innerHTML = done ? `아멘! 한 번 더 선포하기<small>${c}번 선포했어요</small>`
+                     : `소리 내어 선포하기 (${c}/${GOAL})<small>외친 다음 눌러요</small>`;
+  $("guide").innerHTML = open
+    ? `선포문을 큰 소리로 외치고, 한 번 외칠 때마다 버튼을 눌러요<br><span class="deadline">${isExt(cur) ? "홍보 기간 특별 연장! 이 말씀은 오늘 밤 12시까지 열려 있어요" : cur === TI ? "오늘 말씀은 다음날 오전까지 열리고 닫힙니다" : "이 말씀은 오늘 오전까지 열리고 닫힙니다"}</span><br><small style="color:var(--muted)">마감: ${deadlineTxt(cur)}</small>`
+    : (done ? "이날의 하트를 채웠어요" : "이날은 선포 시간이 지나 하트를 채울 수 없어요. 말씀은 읽을 수 있어요.");
+  $("dots").className = "dots" + (!open && !done ? " miss" : "");
+  $("dots").innerHTML = Array.from({length:GOAL},(_,i)=>`<span class="${i<c?'on':''}"></span>`).join("");
+  $("extra").textContent = c > GOAL ? `+${c-GOAL}번 더 선포!` : "";
+  const s = $("bigstar"); s.classList.toggle("on", done);
+  if (anim && c === GOAL) { s.classList.remove("pop"); void s.offsetWidth; s.classList.add("pop"); burst(); }
+  const tg = todayTogether(cur);
+  $("donemsg").innerHTML = (done ? "하트를 채웠어요!" : (!open ? "오늘 선포는 꼭 함께해요!" : "")) + (tg ? `<br><small style="font-weight:500;color:var(--muted)">이날 ${tg}명이 함께 선포했어요</small>` : "");
+}
+
+/* 어제 선포를 아직 안 했고, 아직 낮 12시 전이면 알려 줌 */
+function renderRemind(){
+  const r = $("remind");
+  const y = DAYS.findIndex((d,i) => canShout(i) && !isDone(i) && i !== TI && i < (TI === 99 ? N : TI));
+  if (y < 0 || y === cur) { r.classList.remove("show"); return; }
+  r.innerHTML = `어제(${DAYS[y].m}/${DAYS[y].dd}) 선포를 아직 못 하셨어요.<br><b>${deadlineTxt(y)}까지</b>는 하트를 채울 수 있어요!<br><button id="goY">어제 선포하러 가기</button>`;
+  r.classList.add("show");
+  $("goY").onclick = () => { cur = y; renderDay(); scrollCard(); };
+}
+
+/* 페이지를 열어 둔 채로 시간이 지나도 닫힘/열림이 바로 반영되도록 */
+setInterval(() => {
+  if (status(cur) !== shownStatus) { renderShout(false); renderCal(); renderRemind(); }
+  if (todayIdx() !== TI) location.reload();
+}, 30000);
+
+$("shoutBtn").addEventListener("click", () => {
+  if (!canShout(cur)) { renderShout(false); toast("선포 시간이 지났어요"); return; }
+  const k = DAYS[cur].key;
+  store.counts[k] = (store.counts[k] || 0) + 1; save();
+  if (navigator.vibrate) navigator.vibrate(store.counts[k] === GOAL ? [60,40,120] : 30);
+  renderShout(true); renderHeader(); renderCal();
+  if (store.counts[k] === GOAL) {
+    sendRecord(cur);
+    if (STATS && STATS.byDay) { STATS.byDay[k] = (STATS.byDay[k] || 0) + 1; renderShout(false); }
+    const n = doneCount();
+    toast(n === N ? "28개의 하트를 모두 채웠어요! 시크릿 선물 3단계 달성!" : (n === 10 || n === 20) ? `하트 ${n}개! 시크릿 선물 ${n/10}단계 달성!` : `하트 ${n}개째! ${DAYS[cur].decl}`);
+
+    if (n === N) setTimeout(()=>{ renderHeader(); show("intro", false); history.replaceState(null, "", location.pathname); }, 1500);
+  }
+});
+
+function burst(){
+  const r = $("bigstar").getBoundingClientRect();
+  for (let i=0;i<14;i++){
+    const e=document.createElement("span"); e.className="burst"; e.textContent="♥";
+    const a=Math.PI*2*i/14, dist=70+Math.random()*50;
+    e.style.left=(r.left+r.width/2-8)+"px"; e.style.top=(r.top+r.height/2-10)+"px";
+    e.style.setProperty("--x",Math.cos(a)*dist+"px"); e.style.setProperty("--y",Math.sin(a)*dist+"px");
+    document.body.appendChild(e); setTimeout(()=>e.remove(),1300);
+  }
+}
+
+/* 따라 읽기: 한 어절씩 밝혀 줌. 화면을 보며 함께 소리 내어 읽기 */
+let readT = null, readEl = null, readBtnEl = null;
+function stopRead(){
+  clearTimeout(readT); readT = null;
+  if (readEl) { readEl.classList.remove("reading"); readEl.querySelectorAll(".w").forEach(w=>w.classList.remove("now","done")); }
+  document.querySelectorAll(".follow button").forEach(b=>b.classList.remove("on"));
+  $("declReadBtn").textContent = "선포문 따라 읽기";
+  if (readEl && readEl.id === "decl") $("decl").textContent = DAYS[cur].decl;
+  readEl = null;
+}
+function startRead(el, btn, label){
+  if (readEl === el) { stopRead(); return; }
+  stopRead();
+  if (el.id === "decl") { words(el, DAYS[cur].decl); el.classList.add("verse-like"); }
+  readEl = el; btn.classList.add("on"); btn.textContent = "멈추기";
+  el.classList.add("reading");
+  if (el.id === "decl") el.querySelectorAll(".w").forEach(w=>w.style.transition="color .2s,background .2s");
+  const ws = [...el.querySelectorAll(".w")]; let i = 0;
+  if (el.id === "decl") ws.forEach(w=>{w.style.color="#a5b0c4";});
+  const step = () => {
+    if (i > 0) { ws[i-1].classList.remove("now"); ws[i-1].classList.add("done"); if (el.id==="decl") { ws[i-1].style.color=""; ws[i-1].style.background=""; } }
+    if (i >= ws.length) { readT = setTimeout(()=>{ stopRead(); toast(label); }, 700); return; }
+    ws[i].classList.add("now");
+    if (el.id === "decl") { ws[i].style.color="#fff"; ws[i].style.background="var(--purple)"; ws[i].style.borderRadius="6px"; }
+    const len = ws[i].textContent.length;
+    i++; readT = setTimeout(step, 380 + len * 110);
+  };
+  step();
+}
+$("declReadBtn").addEventListener("click", () => startRead($("decl"), $("declReadBtn"), "이제 큰 소리로 다섯 번 선포해요!"));
+
+$("prevBtn").onclick = () => { if (cur>0){ cur--; renderDay(); scrollCard(); } };
+$("nextBtn").onclick = () => { if (cur<N-1 && unlocked(cur+1)){ cur++; renderDay(); scrollCard(); } };
+$("todayBtn").onclick = () => { if (TI>=0 && TI<N){ cur=TI; renderDay(); scrollCard(); } };
+function scrollCard(){ $("card").scrollIntoView({behavior:"smooth", block:"start"}); }
+
+function renderCal(){
+  $("cal").innerHTML = WEEKS.map(w => {
+    const ds = DAYS.map((d,i)=>[d,i]).filter(([d])=>d.week===w.n);
+    const ok = ds.filter(([d,i])=>isDone(i)).length;
+    return `<div class="wk"><div class="wk-h"><div><b>${w.n}주</b> <span>${w.theme}</span></div><div class="cnt">${ok}/${ds.length}</div></div>` +
+      ds.map(([d,i]) => {
+        const lk = !unlocked(i), st = status(i), miss = st === "closed" && !isDone(i);
+        const lt = miss ? '<span class="lt ms">지남</span>' : (st === "open" && !isDone(i) && i !== TI) ? (isExt(i) ? '<span class="lt op">자정까지</span>' : '<span class="lt op">정오까지</span>') : "";
+        return `<button class="row${d.dow==="주일"?" sun":""}${isDone(i)?" ok":""}${miss?" miss":""}${i===cur?" cur":""}${lk?" lock":""}" data-i="${i}">${miss ? XMARK : STAR}<span class="dt">${d.m}/${d.dd} ${d.dow}</span><span class="tx"><small>${d.ref}</small>${esc(d.decl)}</span>${lt}${hasNote(d.key)?'<span class="nt">노트</span>':''}${VIDEOS[d.key]?'<span class="vd">영상</span>':''}</button>`;
+      }).join("") + `</div>`;
+  }).join("");
+}
+$("cal").addEventListener("click", e => {
+  const r = e.target.closest(".row"); if (!r) return;
+  const i = +r.dataset.i;
+  if (!unlocked(i)) { toast(`${DAYS[i].m}/${DAYS[i].dd} 0시에 열려요. 그날을 기다려요!`); return; }
+  cur = i; renderDay(); scrollCard();
+});
+
+/* 이름 */
+function renderName(){
+  $("namebar").classList.toggle("saved", !!store.name);
+  $("helloName").textContent = store.name || "";
+  $("name").value = store.name || "";
+  $("whose").textContent = store.name ? `${store.name}님의 오늘 선포` : "오늘의 선포";
+}
+function saveName(){
+  const v = $("name").value.trim();
+  if (!v) { toast("이름을 적어 주세요"); $("name").focus(); return; }
+  store.name = v; save(); renderName(); renderHeader(); toast(`${v}님, 반가워요! 매일 이 화면에서 만나요`);
+}
+$("nameSave").onclick = saveName;
+$("name").addEventListener("keydown", e => { if (e.key === "Enter") saveName(); });
+$("nameChange").onclick = () => { $("namebar").classList.remove("saved"); $("name").focus(); $("name").select(); };
+renderName();
+
+/* 기다림 노트 */
+function hasNote(k){ const n = store.notes[k]; return !!(n && (n.wait || n.pray)); }
+let noteT = null;
+function onNote(){
+  const k = DAYS[cur].key;
+  store.notes[k] = { wait: $("nWait").value, pray: $("nPray").value, at: Date.now() };
+  if (!hasNote(k)) delete store.notes[k];
+  $("savedInd").textContent = "저장 중...";
+  clearTimeout(noteT);
+  noteT = setTimeout(() => { save(); $("savedInd").textContent = hasNote(k) ? "저장됨" : ""; renderDiary(); renderCal(); }, 600);
+}
+$("nWait").addEventListener("input", onNote);
+$("nPray").addEventListener("input", onNote);
+
+function renderDiary(){
+  const items = DAYS.map((d,i)=>[d,i]).filter(([d]) => hasNote(d.key)).reverse();
+  $("diary").innerHTML = items.length ? items.map(([d,i]) => {
+    const n = store.notes[d.key];
+    return `<div class="it"><div class="h">${d.m}/${d.dd} ${d.dow} · Day ${i+1}</div><div class="dc">${esc(d.decl)}</div>` +
+      (n.wait ? `<p><b>맡기는 짐</b>${esc(n.wait)}</p>` : "") + (n.pray ? `<p><b>기도</b>${esc(n.pray)}</p>` : "") + `</div>`;
+  }).join("") : `<div class="empty">아직 적은 노트가 없어요. 오늘 주님께 맡길 짐부터 적어 보세요.</div>`;
+}
+
+/* 담임목사님께 보내기 */
+let shMode = "pray";
+function openSheet(mode){
+  shMode = mode;
+  const d = DAYS[cur];
+  $("shTitle").textContent = mode === "pray" ? "기도제목 담임목사님께 보내기" : "질문 담임목사님께 보내기";
+  $("shDesc").textContent = mode === "pray"
+    ? "오늘 적은 짐과 기도를 담았어요. 고쳐서 보내도 돼요. 목사님이 함께 기도하실게요."
+    : "말씀이나 신앙에 대해 궁금한 것을 편하게 적어 주세요.";
+  if (mode === "pray") {
+    const w = $("nWait").value.trim(), p = $("nPray").value.trim();
+    $("shText").value = [w && `맡기는 짐: ${w}`, p && `기도제목: ${p}`].filter(Boolean).join("\n");
+    $("shText").placeholder = "함께 기도해 주셨으면 하는 제목을 적어 주세요";
+  } else {
+    $("shText").value = "";
+    $("shText").placeholder = `예) 오늘 말씀 ${d.refFull}에서 궁금한 점이 있어요...`;
+  }
+  $("shName").checked = true;
+  $("sheetBg").classList.add("on");
+  setTimeout(() => $("shText").focus(), 50);
+}
+$("sendPray").onclick = () => openSheet("pray");
+$("sendQ").onclick = () => openSheet("q");
+$("shCancel").onclick = () => $("sheetBg").classList.remove("on");
+$("sheetBg").addEventListener("click", e => { if (e.target === $("sheetBg")) $("sheetBg").classList.remove("on"); });
+$("shGo").onclick = async () => {
+  const body = $("shText").value.trim();
+  if (!body) { toast("내용을 적어 주세요"); return; }
+  const d = DAYS[cur];
+  const who = $("shName").checked && store.name ? store.name : "(이름 없이)";
+  const msg = `[호담완애 말씀선포 · ${shMode === "pray" ? "기도제목" : "질문"}]\n보낸 사람: ${who}\n날짜: ${d.m}/${d.dd} ${d.dow} (Day ${cur+1}) · ${d.refFull}\n\n${body}`;
+  $("sheetBg").classList.remove("on");
+  if (PASTOR.kakao) {
+    try { await navigator.clipboard.writeText(msg); } catch(e) {}
+    toast("내용을 복사했어요. 채팅창에 붙여넣어 보내 주세요");
+    setTimeout(() => { location.href = PASTOR.kakao; }, 900);
+    return;
+  }
+  if (navigator.share) {
+    try { await navigator.share({ title: `${PASTOR.name}님께`, text: msg }); toast("카카오톡에서 정진 목사님을 골라 보내 주세요"); return; } catch(e) { if (e && e.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(msg); toast("복사했어요. 카카오톡이나 문자로 정진 목사님께 붙여넣어 보내 주세요"); }
+  catch(e) { prompt("아래 내용을 복사해서 정진 목사님께 보내 주세요", msg); }
+};
+
+$("shareBtn").onclick = async () => {
+  const d = DAYS[cur];
+  const url = `https://music4happy.github.io/hodam2027/?day=${cur+1}`;
+  const text = `[착한이웃 호담완애 말씀선포 Day ${cur+1}]\n${d.decl}\n(${d.refFull})\n\n오늘 함께 다섯 번 선포해요!`;
+  if (navigator.share) { try { await navigator.share({title:"2027 착한이웃 호담완애 말씀선포", text, url}); } catch(e) {} }
+  else { try { await navigator.clipboard.writeText(text + "\n" + url); toast("복사했어요. 카톡에 붙여넣어 나눠요"); } catch(e) { prompt("아래 내용을 복사해 나눠요", text + "\n" + url); } }
+};
+
+$("restoreBtn").onclick = async () => {
+  const nm = (prompt("하트를 채울 때 쓰던 이름을 그대로 적어 주세요", store.name || "") || "").trim();
+  if (!nm) return;
+  toast("교회 기록을 찾고 있어요…");
+  try {
+    const r = await fetch(RECORD_URL + "?restore=1&name=" + encodeURIComponent(nm), { credentials: "omit" });
+    const j = await r.json();
+    const days = (j && j.days) || [];
+    if (!days.length) { toast(nm + "님 이름으로 된 기록이 없어요. 이름을 확인해 주세요"); return; }
+    let added = 0;
+    days.forEach(k => { if (!DAYS.some(d => d.key === k)) return; if ((store.counts[k] || 0) < GOAL) { store.counts[k] = GOAL; added++; } store.sent[k] = 1; });
+    if (!store.name) store.name = nm;
+    save(); renderName(); renderDay();
+    toast(added ? "하트 " + added + "개를 되찾았어요! (교회 기록 " + days.length + "일)" : "이미 하트가 모두 채워져 있어요");
+  } catch (e) { toast("인터넷 연결을 확인하고 다시 눌러 주세요"); }
+};
+
+$("resetBtn").onclick = () => { if (confirm("이 휴대폰의 선포 기록과 하트를 모두 지울까요?")) { store = {counts:{}, notes:{}}; save(); renderName(); renderDay(); toast("기록을 지웠어요"); } };
+
+/* 완주 카드 이미지 */
+$("certBtn").onclick = async () => {
+  await document.fonts.ready;
+  const c = document.createElement("canvas"); c.width=1080; c.height=1350; const x=c.getContext("2d");
+  x.fillStyle="#1b2347"; x.fillRect(0,0,1080,1350);
+  x.textAlign="center";
+  x.fillStyle="#d9b36a"; x.font="500 34px 'Noto Sans KR'"; x.fillText("2027 착한이웃 호담완애 말씀선포",540,150);
+  const heart=(cx,cy,s,fill)=>{x.save();x.translate(cx-s/2,cy-s/2);x.scale(s/100,s/100);x.fillStyle=fill;x.fill(new Path2D(SP));x.restore();};
+  heart(540,330,230,"#e5566b");
+  x.fillStyle="#fff"; x.font="900 84px 'Noto Sans KR'"; x.fillText("28일 완주",540,560);
+  x.font="700 56px 'Noto Sans KR'"; x.fillText(store.name ? store.name : "", 540, 660);
+  for(let k=0;k<28;k++){ const col=k%14,rw=Math.floor(k/14); heart(118+col*65, 780+rw*75, 50, "#e5566b"); }
+  x.fillStyle="#faf7ef"; x.font="700 44px 'Noto Serif KR'";
+  x.fillText("예수님은 세상 끝날까지",540,1010); x.fillText("나와 함께 계십니다!",540,1075);
+  x.fillStyle="#c9d3e6"; x.font="400 28px 'Noto Sans KR'"; x.fillText("볼지어다 내가 세상 끝날까지 너희와 항상 함께 있으리라",540,1150); x.fillText("(마태복음 28장 20절)",540,1192);
+  x.fillStyle="#d9b36a"; x.font="700 32px 'Noto Sans KR'"; x.fillText("착한이웃교회 · LOVE GOD, LOVE PEOPLE!",540,1285);
+  c.toBlob(async b => {
+    const file = new File([b], "호담완애_말씀선포_완주.png", {type:"image/png"});
+    if (navigator.canShare && navigator.canShare({files:[file]})) { try { await navigator.share({files:[file], title:"호담완애 말씀선포 완주"}); return; } catch(e) {} }
+    const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=file.name; a.click();
+  }, "image/png");
+};
+
+/* 오픈 전 카운트다운 */
+function countdownTxt(){
+  const ms = OPEN_AT - nowK(); if (ms <= 0) return "";
+  const d = Math.floor(ms/864e5), hh = Math.floor(ms%864e5/36e5), mm = Math.floor(ms%36e5/6e4);
+  return "오픈까지 " + (d ? d + "일 " : "") + hh + "시간 " + mm + "분";
+}
+setInterval(() => { const el = $("countdown"); if (el) el.textContent = countdownTxt(); if (TI < 0 && nowK() >= OPEN_AT) location.reload(); }, 20000);
+
+renderDay();
+flushRecords(); loadStats();
+show((location.hash === "#play" || new URLSearchParams(location.search).get("day")) ? "play" : "intro", false);
+</script>
+</body>
+</html>
