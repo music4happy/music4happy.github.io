@@ -74,12 +74,19 @@
 .ns .tt b{color:#c8641f;min-width:5.2em}
 .ns-no{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e8833a;color:#fff;font-weight:700;margin-right:8px;vertical-align:middle}
 .ns-hint{text-align:center;color:#888;font-size:.95rem;margin:0 0 18px}
+.ns-arc{margin-top:8px;border-top:1px solid var(--line);padding-top:28px}
+.ns-arc h2{font-family:'Noto Serif KR',serif;font-size:clamp(1.35rem,5vw,1.7rem);margin:0 0 14px}
+.ns-arc ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.ns-arc a{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink);font-size:clamp(1.1rem,4.4vw,1.2rem);font-weight:700}
+.ns-arc a span{color:#c8641f;font-size:.9em;white-space:nowrap}
+.ns-arc a.now{background:#fff6ee;border-color:#f2c9a5}
 @media (prefers-reduced-motion:reduce){.ns,.ns figure img{transition:none;opacity:1;transform:none}}
 </style>
-<section class="page-hero ns-hero"><div class="wrap"><p class="crumb">교회 소식 · News</p><h1>이번 주 교회 소식</h1><p id="nsDate"></p></div></section>
+<section class="page-hero ns-hero"><div class="wrap"><p class="crumb">교회 소식 · News</p><h1 id="nsTitle">이번 주 교회 소식</h1><p id="nsDate"></p></div></section>
 <section class="block"><div class="wrap" style="max-width:860px">
   <p class="ns-hint">아래로 내리면 소식이 한 장씩 나타납니다 · 그림을 누르면 크게 보입니다</p>
   <div class="ns-list" id="nsList"></div>
+  <div class="ns-arc" id="nsArc" hidden><h2>지난 교회 소식</h2><ul id="nsArcList"></ul></div>
 </div></section>
 <section class="block"><div class="wrap"><div class="sec-head"><div><p class="sec-label">선교지 소식</p><h2 class="sec-title">함께 기도하는 선교지</h2></div><a class="more" href="/missions.html">자세히 ›</a></div><div class="m-flags"><a class="m-flag" href="/missions.html#jp"><img src="/img/flag/jp.png" alt="일본 국기"><b>일본</b><span>윤건희 · 전지은 선교사 가정</span></a><a class="m-flag" href="/missions.html#la"><img src="/img/flag/la.png" alt="라오스 국기"><b>라오스</b><span>ㅂㅈㅂ 선교사</span></a><a class="m-flag" href="/missions.html#ro"><img src="/img/flag/ro.png" alt="루마니아 국기"><b>루마니아</b><span>백우진 · 이혜인 선교사</span></a><a class="m-flag" href="/missions.html#ph"><img src="/img/flag/ph.png" alt="필리핀 국기"><b>필리핀</b><span>박연룡 선교사 · 이성민 목사</span></a><a class="m-flag" href="/missions.html#kh"><img src="/img/flag/kh.png" alt="캄보디아 국기"><b>캄보디아</b><span>장석후 목사</span></a><a class="m-flag" href="/missions.html#th"><img src="/img/flag/th.png" alt="태국 국기"><b>태국</b><span>조은영 선교사</span></a></div></div></section>
 <script>
@@ -97,7 +104,16 @@
     var items=list.querySelectorAll('.ns');
     if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.18,rootMargin:'0px 0px -8% 0px'});items.forEach(function(x){io.observe(x)})}else items.forEach(function(x){x.classList.add('in')});
   }
-  var s=document.createElement('script');s.src='/news/current.js?t='+Date.now();s.onload=function(){if(window.NEWS)render(window.NEWS)};document.currentScript.parentNode.appendChild(s);
+  var me=document.currentScript.parentNode;
+  function load(src,cb){var s=document.createElement('script');s.src=src+'?t='+Date.now();s.onload=cb;s.onerror=cb;me.appendChild(s)}
+  var m=/[?&]week=(\d{4}-\d{2}-\d{2})/.exec(location.search);var week=m?m[1]:'';
+  function arc(curDate){load('/news/weeks.js',function(){var W=window.NEWS_WEEKS||[];if(!W.length)return;var latest=W[0].date;var html='';
+    if(week&&week!==latest)html+='<li><a class="now" href="/news.html">이번 주 교회 소식 보기<span>›</span></a></li>';
+    W.forEach(function(w){if(w.date===curDate||(!week&&w.date===latest))return;html+='<li><a href="/news.html?week='+w.date+'">'+esc(w.label||w.date)+'<span>보기 ›</span></a></li>'});
+    if(html){document.getElementById('nsArcList').innerHTML=html;document.getElementById('nsArc').hidden=false}})}
+  load(week?'/news/'+week+'/data.js':'/news/current.js',function(){
+    if(window.NEWS&&(!week||window.NEWS.date===week)){if(week){document.getElementById('nsTitle').textContent='지난 교회 소식';document.title='지난 교회 소식 · '+(window.NEWS.label||week)+' | 착한이웃교회'}render(window.NEWS);arc(window.NEWS.date)}
+    else{document.getElementById('nsDate').textContent='해당 주의 교회 소식을 찾지 못했습니다.';arc('')}});
 })();
 </script>
 </main>
